@@ -393,9 +393,9 @@ const CONTENT = {
       title: "St. Theresa's Cathedral Website",
       category: "Web design",
       image: "assets/projects/cathedral-website.jpg",
-      description: "Designed and built a modern, mobile-friendly website for the cathedral: Mass times, office hours, contacts and directions.",
+      description: "Designed and built a modern, mobile-friendly website for the cathedral: Mass times, office hours, contacts and directions. I manage it on an ongoing basis.",
       outcome: "Parishioners find service times and directions on any phone.",
-      link: "",
+      link: "https://sttheresascathedralkibuye.org/",
     },
     {
       title: "2025–2026 Cathedral Renovation",
@@ -408,7 +408,7 @@ const CONTENT = {
   ],
   /* Web & photography. Each photo may also have (all optional, only true details):
        story: "one line in your words", camera: "Canon EOS R100", lens: "...", settings: "f/5.6 · 1/125 s · ISO 200", taken: "14 September 2025" */
-  photographyIntro: "Church photographer for St. Theresa's Cathedral · shooting on a Canon EOS R100 since August 2025.",
+  photographyIntro: "Church photographer for St. Theresa's Cathedral · shooting on a Canon EOS R100 with an RF-S18-45mm lens since August 2025.",
   photos: [
     { src: "assets/photos/on-set-02.jpg", caption: "Assistant camera operator at a live liturgical event, April 2022" },
     { src: "assets/photos/photo-01.jpg", caption: "The Marian grotto" },
