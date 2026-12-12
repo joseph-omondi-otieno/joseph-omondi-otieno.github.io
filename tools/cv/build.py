@@ -218,6 +218,8 @@ def main():
     for c in cards:
         subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-singlefile", "-jpeg", "-r", "55",
                         os.path.join(ROOT, c["pdf"]), os.path.join(ROOT, c["preview"])[:-4]], check=True)
+        # both pages, for the on-site preview viewer
+        subprocess.run(["pdftoppm", "-jpeg", "-r", "110", "-jpegopt", "quality=80", os.path.join(ROOT, c["pdf"]), os.path.join(ROOT, c["preview"])[:-4] + "-page"], check=True)
     for _, pdf in pairs:
         info = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
         print(next(x for x in info.splitlines() if x.startswith("Pages")).split()[-1], "pages", os.path.basename(pdf))

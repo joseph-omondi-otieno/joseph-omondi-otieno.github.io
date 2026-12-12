@@ -70,7 +70,7 @@
         ${(ST.symbols || []).map((w) => `<a class="statue__hot" href="${esc(w.href)}" style="left:${w.x}%;top:${w.y}%;width:${w.w}%;height:${w.h}%" aria-label="${esc(w.label)}"><span>${esc(w.label)}</span></a>`).join("")}
       </div>
       <figcaption>
-        <p class="eyebrow"><span>✦</span> In one picture</p>
+        <p class="eyebrow"><span>✦</span> The Legacy Gallery</p>
         <h3>${esc(ST.title)}</h3>
         <p class="statue__cap">${esc(ST.caption)}</p>
         <p class="statue__hint">Select a symbol on the marble to visit that work, or choose a tailored view:</p>
@@ -156,27 +156,11 @@
   $("#toolkit-list").addEventListener("focusin", (e) => showTip(e.target.closest(".bar")));
   $("#toolkit-list").addEventListener("focusout", hideTip);
 
-  /* ----- films (Google Drive, loaded only when played) ----- */
-  const films = C.films || [];
-  if (!films.length) { $("#films")?.remove(); $('a[href="#films"]')?.remove(); }
+  /* ----- films: the screening room itself is built in interior.js ----- */
+  if (!(C.films || []).length) { $("#films")?.remove(); $('a[href="#films"]')?.remove(); }
   html("#films-pitch", esc(C.filmsPitch || ""));
   const ytCta = $("#yt-cta");
   if (ytCta) { if ((C.contact || {}).youtube) ytCta.href = C.contact.youtube; else ytCta.remove(); }
-  html("#film-list", films.map((f, i) => `
-    <article class="film reveal" style="--d:${i * 100}ms">
-      <button class="film__frame" data-id="${esc(f.id)}" aria-label="Play ${esc(f.title)}">
-        <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w1000" alt="" loading="lazy" onerror="this.remove()">
-        <span class="film__play" aria-hidden="true">▶</span>
-      </button>
-      <div class="film__meta">${f.role ? `<span class="film__role">My role: ${esc(f.role)}</span>` : ""}<span class="film__no">${String(i + 1).padStart(2, "0")}${f.tag ? ` · ${esc(f.tag)}` : ""}</span><h3>${esc(f.title)}</h3><p>${esc(f.note || "")}</p>
-        <a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener">Open in Drive ↗</a></div>
-    </article>`).join(""));
-  $("#film-list")?.addEventListener("click", (e) => {
-    const b = e.target.closest(".film__frame"); if (!b) return;
-    const wrap = b.closest(".film");
-    b.outerHTML = `<div class="film__frame"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(b.dataset.id)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(b.getAttribute("aria-label"))}"></iframe></div>`;
-    wrap?.querySelector(".film__meta")?.insertAdjacentHTML("afterbegin", `<p class="film__hint">Press the ▶ inside the player above to start it</p>`);
-  });
 
   html("#further", (C.furtherWork || []).map((f) => `<div class="control"${/M-Pesa/.test(f.title) ? ' id="mpesa"' : /Budget/.test(f.title) ? ' id="budget"' : ""}><b class="plain">${esc(f.title)}</b><span>${esc(f.text)}</span><em class="fig">${esc(f.figure)}</em></div>`).join(""));
   html("#workbooks-note", esc(C.workbooksNote));
@@ -201,63 +185,8 @@
   const M = C.media || {};
   const yt = (C.contact || {}).youtube;
   html("#media-blurb", esc(M.blurb) + (yt ? `<br><a class="btn btn--small" style="margin-top:1rem" href="${esc(yt)}" target="_blank" rel="noopener">Watch my videos on YouTube ↗</a>` : ""));
-  html("#media-feature", M.feature
-    ? `<figure class="media-feature"><img src="${esc(M.feature)}" alt="On set filming a liturgical celebration" loading="lazy"><figcaption><b>${esc(M.company)}</b>${M.featureNote ? ` · ${esc(M.featureNote)}` : ""}</figcaption></figure>` : "");
-  const av = C.avPhotos || [];
-  html("#av-title", av.length ? esc(C.avTitle || "") : "");
-  if (!av.length) $("#av-title")?.remove();
-  html("#projects", (C.projects || []).map((p) => `
-    <article class="project">
-      <div class="project__media">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ""}</div>
-      <div class="project__body">
-        <div class="project__cat">${esc(p.category)}</div>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.description)}</p>
-        ${p.outcome ? `<p class="project__outcome">${esc(p.outcome)}</p>` : ""}
-        ${p.link ? `<a class="project__link" href="${esc(p.link)}" target="_blank" rel="noopener">Visit the site ↗</a>` : ""}
-      </div>
-    </article>`).join(""));
-
-  /* AV cards + gallery share one lightbox */
-  const gallery = C.photos || [];
-  const frameStart = av.length + gallery.length;
-  // a gallery photo's details: title, optional story, and camera settings when the file had them
-  const camLine = (p) => [p.camera, p.lens, p.settings, p.taken].filter(Boolean).join(" · ");
-  const photoCap = (p) => [p.caption, p.story, camLine(p)].filter(Boolean).join(" — ");
   html("#photo-intro", esc(C.photographyIntro || ""));
   if (!C.photographyIntro) $("#photo-intro")?.remove();
-  const photos = av.concat(gallery.map((p) => ({ ...p, caption: photoCap(p) })), (C.careerFrames || []).map((f) => ({ src: f.src, caption: `${f.caption} · ${f.date}` })));
-  const pad = (n) => String(n).padStart(2, "0");
-  html("#av-grid", av.map((p, i) => `
-    <button class="av-card" data-i="${i}" aria-label="Open photo: ${esc(p.caption)}">
-      <img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><span><em>${pad(i + 1)} / ${pad(av.length)}</em>${esc(p.caption)}</span>
-    </button>`).join(""));
-  const A = C.avArchive;
-  html("#av-archive", A && A.photos?.length ? `
-    <div class="archive__head"><h3>${esc(A.title)}</h3><span>${esc(A.date)}</span></div>
-    <div class="archive__pair">${A.photos.map((src, i) => `<figure><img src="${esc(src)}" alt="${esc(A.caption)}" loading="lazy"></figure>`).join("")}</div>
-    <p class="archive__caption">${esc(A.caption)}</p>` : "");
-  const R = C.firstRig;
-  html("#av-firstrig", R && R.photos?.length ? `
-    <div class="archive__head"><h3>${esc(R.title)}</h3></div>
-    <div class="archive__pair">${R.photos.map((p) => `<figure><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>
-    <p class="archive__caption">${esc(R.caption)}</p>` : "");
-  if (!R || !R.photos?.length) $("#av-firstrig")?.remove();
-  html("#gallery", gallery.map((p, i) => `
-    <button data-i="${av.length + i}" aria-label="Open photo: ${esc(p.caption)}">
-      <img src="${esc(p.src)}" alt="${esc(p.caption)}">
-      <span class="ph-info"><b>${esc(p.caption)}</b>${p.story ? `<i>${esc(p.story)}</i>` : ""}${camLine(p) ? `<small>${esc(camLine(p))}</small>` : ""}</span>
-    </button>`).join(""));
-  const lb = $("#lightbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb);
-  let cur = 0;
-  const show = (i) => { cur = (i + photos.length) % photos.length; lbImg.src = photos[cur].src; lbImg.alt = photos[cur].caption; lbCap.textContent = photos[cur].caption; };
-  ["#gallery", "#av-grid"].forEach((sel) => $(sel)?.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); lb.showModal(); }));
-  $("#frames")?.addEventListener("click", (e) => { const b = e.target.closest(".frame"); if (!b || window.__framesDragged) return; show(frameStart + +b.dataset.i); lb.showModal(); });
-  $(".lightbox__close", lb).onclick = () => lb.close();
-  $(".lightbox__prev", lb).onclick = () => show(cur - 1);
-  $(".lightbox__next", lb).onclick = () => show(cur + 1);
-  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
 
   /* ----- audio (hidden when empty) ----- */
   const tracks = C.audio || [];
@@ -280,7 +209,7 @@
   ].filter(Boolean).map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join(""));
   const FR = C.careerFrames || [];
   html("#frames", FR.length ? `<div class="frames__track">${FR.map((f, i) => `
-    <button class="frame" data-i="${i}" aria-label="Open photo: ${esc(f.caption)}, ${esc(f.date)}">
+    <button class="frame" data-lb="frames" data-src="${esc(f.src)}" data-cap="${esc(`${f.caption} · ${f.date}`)}" aria-label="Open photo: ${esc(f.caption)}, ${esc(f.date)}">
       <span class="frame__img"><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" draggable="false"></span>
       <span class="frame__meta"><b>${esc(f.date)}</b>${esc(f.caption)}</span>
     </button>`).join("")}</div>
@@ -371,7 +300,7 @@
   ].filter(Boolean);
   html("#contact-links", links.map(([href, text]) =>
     href ? `<li><a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(text)}</a></li>` : `<li class="plain">${esc(text)}</li>`).join(""));
-  $("#footer-reach")?.insertAdjacentHTML("beforeend", links.filter(([h]) => h).map(([href, text]) =>
+  $("#footer-reach")?.insertAdjacentHTML("beforeend", links.filter(([h]) => h && h !== C.cv).map(([href, text]) =>
     `<a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(text)}</a>`).join(""));
   const fclock = $("#footer-clock");
   const tick = () => { if (fclock) fclock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Africa/Nairobi", hour: "2-digit", minute: "2-digit" }); };
@@ -388,12 +317,6 @@
     toggle.setAttribute("aria-expanded", open); menu.classList.toggle("is-open", open);
   });
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) { toggle.setAttribute("aria-expanded", "false"); menu.classList.remove("is-open"); } });
-
-  /* ----- cinematic "focus pull": photos sharpen as they scroll into view ----- */
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const fo = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in-focus"); fo.unobserve(en.target); } }), { threshold: 0.35 });
-    document.querySelectorAll(".natural .gallery button, .natural .project__media, .archive figure").forEach((el) => { el.classList.add("focus-pull"); fo.observe(el); });
-  }
 
   /* ----- tailored version: keep only its sections, in its order ----- */
   if (V) {

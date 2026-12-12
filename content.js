@@ -60,7 +60,7 @@ const CONTENT = {
      x, y, w, h = where the word sits on the picture, in % (only change these if you change the picture). */
   statue: {
     src: "assets/art/marble-statue.jpg",
-    title: "Everything I do, in one picture",
+    title: "Five disciplines. One commitment.",
     caption: "AI-generated artwork of my five fields: service, administration, finance, media and faith.",
     symbols: [
       { label: "Ledger: finance", href: "#finance", x: 13.6, y: 61, w: 22, h: 10 },
@@ -326,7 +326,7 @@ const CONTENT = {
     { id: "1Et_isAUNUVD9XtQwAe4Kb1ncZnZJMY8Y", title: "The Upriser", note: "Taekwondo tournament coverage", tag: "Sport" },
     { id: "1N41iroiaGLKeuxLlFVFPzeQcSH9mu18J", title: "St. Charles Lwanga Secondary School", note: "School feature", tag: "Education" },
     { id: "1egX0rsHbaJr1X_xFKYcUoyRNUpqpLumt", title: "Jaramogi Oginga Odinga Teaching & Referral Hospital", note: "Hospital feature", tag: "Health" },
-    { id: "1zbABeFptYYnKGIXN2BUfbIi3VPS_qVpW", title: "New Year Countdown", note: "Motion graphics rendered for the cathedral's LED screen, customized from an After Effects template", tag: "Motion graphics" },
+    { id: "1zbABeFptYYnKGIXN2BUfbIi3VPS_qVpW", title: "New Year Countdown", note: "Motion graphics rendered for the cathedral's LED screen, customized from an After Effects template", tag: "Motion graphics", role: "Motion graphics customisation" },
     // "A Day at the Control Room" (1O-bhisCOPm2gfn5RqNdrbpOCBdfloIe1) waits here until it's shared
     // as "Anyone with the link" in Google Drive — add its line back once that's done.
   ],
@@ -365,72 +365,44 @@ const CONTENT = {
 
   /* ---------- 5. MEDIA & VISUAL ---------- */
   media: {
-    company: "Assistant camera operator",
-    featureNote: "capturing a live liturgical event for editing, April 2022",
     blurb: "I started behind the camera as an assistant camera operator, capturing live events for the edit. Today I run the cathedral's sound and video desk for Sunday Masses and big celebrations, and I cover live liturgies on camera.",
-    feature: "assets/photos/on-set-01.jpg",
   },
 
-  /* From the archive: shown as a two-photo spread under the desk photos */
-  avArchive: {
-    title: "From the archive",
-    date: "21 March 2021",
-    caption: "In the old control room with a colleague: running the mixer and projecting the hymn lyrics live during Mass.",
-    photos: ["assets/av/control-room-2021-a.jpg", "assets/av/control-room-2021-b.jpg"],
-  },
-  /* The gear it started on, before the TASSO/Midas upgrade shown above */
-  firstRig: {
-    title: "Where it started",
-    caption: "Before the Midas M32 and the TASSO system, this Yamaha MG166Cx mixer and this XP5000 power amplifier were the first equipment I ran in the control room.",
+
+  /* ---------- CATHEDRAL RENOVATION: the administration case study ---------- */
+  renovation: {
+    title: "2025–2026 Cathedral Renovation",
+    summary: "The cathedral was rebuilt around daily parish life. My part was the paperwork and the money trail: every contractor quotation registered as it came in and followed to payment.",
+    image: "assets/renovation/nave-renovated.jpg",
+    figures: [["27", "contractor quotations registered"], ["395", "item lines recorded"], ["KSh 6,902,897", "quotation total"], ["Nil", "balance outstanding"]],
+    work: [
+      ["Register", "Numbered and recorded each quotation as it arrived."],
+      ["Track", "Followed every quotation through to payment."],
+      ["Reconcile", "All 27 are recorded as paid, with a nil balance."],
+    ],
+    evidence: "The quotations workbook can be shown at interview, with names hidden.",
+    evidenceLink: ["See the quotations system", "#case-07"],
     photos: [
-      { src: "assets/av/first-amplifier.jpg", caption: "The first power amplifier: an XP5000" },
-      { src: "assets/av/first-mixer.jpg", caption: "The first mixing desk: a Yamaha MG166Cx" },
+      { src: "assets/renovation/nave-renovated.jpg", caption: "The renovated nave" },
+      { src: "assets/renovation/grotto-after.jpg", caption: "The Shrine of the Blessed Virgin Mary during the works", camera: "Canon EOS R100", lens: "RF-S18-45mm F4.5-6.3 IS STM", settings: "f/9 · 1/160 s · ISO 100", taken: "8 May 2025" },
+      { src: "assets/renovation/grotto-before.jpg", caption: "Construction under way: temporary timber props" },
+      { src: "assets/renovation/hall-walkway.jpg", caption: "The walkway at the parish hall and arena during paving works" },
     ],
   },
-
-  /* The cathedral's sound & video desk (shown as captioned cards) */
-  avTitle: "The sound & video desk I run",
-  avPhotos: [
-    { src: "assets/av/live-coverage.jpg", caption: "Covering a live liturgy celebrated by the Archdiocese of Kisumu's priests and two bishops" },
-    { src: "assets/av/sound-desk.jpg", caption: "At the desk: Midas M32 digital console and the TASSO equipment rack" },
-    { src: "assets/av/midas-console.jpg", caption: "Midas M32 digital mixing console" },
-    { src: "assets/av/midas-rear.jpg", caption: "Rear of the Midas M32: microphone inputs and speaker outputs" },
-    { src: "assets/av/equipment-rack.jpg", caption: "TASSO wireless-mic receivers, MagnImage LED screen processor, 8-channel power control and DSP controller" },
-    { src: "assets/av/amplifiers.jpg", caption: "Three TASSO PA3250 four-channel amplifiers driving the cathedral speakers" },
-    { src: "assets/av/video-switcher.jpg", caption: "HDMI video switcher: cutting between camera feeds live, with preview and auto/cut transitions" },
-    { src: "assets/av/ptz-controller.jpg", caption: "Dahua PTZ joystick, for panning, tilting and zooming the ceiling cameras during a service" },
-    { src: "assets/av/ptz-camera.jpg", caption: "One of the ceiling-mounted PTZ cameras I operate" },
-    { src: "assets/av/line-array-speaker.jpg", caption: "TASSO line-array column speaker, wall-mounted for even coverage across the nave" },
-    { src: "assets/av/wireless-mics.jpg", caption: "TASSO P-920 handheld wireless microphones" },
-    { src: "assets/av/team.jpg", caption: "With the TASSO engineers, a colleague and the contractor in the control room" },
-  ],
-  projects: [
-    {
-      title: "2025–2026 Cathedral Renovation",
-      category: "Administration",
-      image: "assets/renovation/nave-renovated.jpg",
-      description: "Registered every contractor quotation for the renovation works as it came in, tracked to payment, while the cathedral itself was rebuilt around daily parish life.",
-      outcome: "27 quotations and 395 item lines worth KSh 6,902,897, all recorded as paid with a nil balance.",
-      link: "",
-    },
-  ],
   /* Web & photography. Each photo may also have (all optional, only true details):
        story: "one line in your words", camera: "Canon EOS R100", lens: "...", settings: "f/5.6 · 1/125 s · ISO 200", taken: "14 September 2025" */
   photographyIntro: "Church photographer for St. Theresa's Cathedral · shooting on a Canon EOS R100 with an RF-S18-45mm lens since August 2025.",
+  /* "set" is the collection a photo belongs to in the gallery */
   photos: [
-    { src: "assets/photos/on-set-02.jpg", caption: "Assistant camera operator at a live liturgical event, April 2022" },
-    { src: "assets/photos/photo-01.jpg", caption: "The Marian grotto" },
-    { src: "assets/photos/photo-04.jpg", caption: "Statue of the Baptism of Jesus" },
-    { src: "assets/photos/on-set-03.jpg", caption: "Behind the camera, April 2022" },
-    { src: "assets/photos/photo-02.jpg", caption: "St. Theresa's Cathedral, Kibuye" },
-    { src: "assets/photos/photo-05.jpg", caption: "The church chandelier" },
-    { src: "assets/photos/photo-06.jpg", caption: "The sanctuary" },
-    { src: "assets/renovation/grotto-before.jpg", caption: "The Marian grotto, under construction" },
-    { src: "assets/renovation/grotto-after.jpg", caption: "The finished Marian grotto", camera: "Canon EOS R100", lens: "RF-S18-45mm F4.5-6.3 IS STM", settings: "f/9 · 1/160 s · ISO 100", taken: "8 May 2025" },
-    { src: "assets/renovation/nave-aisle.jpg", caption: "The sanctuary, from the aisle" },
-    { src: "assets/renovation/sanctuary-altar.jpg", caption: "The altar and sanctuary" },
-    { src: "assets/renovation/nave-renovated.jpg", caption: "The renovated nave" },
-    { src: "assets/renovation/hall-walkway.jpg", caption: "The newly paved walkway at the parish hall and arena" },
+    { src: "assets/photos/photo-02.jpg", caption: "St. Theresa's Cathedral, Kibuye", set: "Sacred Architecture" },
+    { src: "assets/photos/photo-06.jpg", caption: "The sanctuary", set: "Sacred Architecture" },
+    { src: "assets/renovation/nave-aisle.jpg", caption: "The sanctuary, from the aisle", set: "Sacred Architecture" },
+    { src: "assets/renovation/sanctuary-altar.jpg", caption: "The altar and sanctuary", set: "Sacred Architecture" },
+    { src: "assets/photos/photo-01.jpg", caption: "The Marian grotto", set: "Sacred Architecture" },
+    { src: "assets/photos/photo-05.jpg", caption: "The church chandelier", set: "Light & Texture" },
+    { src: "assets/photos/photo-04.jpg", caption: "Statue of the Baptism of Jesus", set: "Light & Texture" },
+    { src: "assets/photos/on-set-02.jpg", caption: "Assistant camera operator at a live liturgical event, April 2022", set: "Behind the Lens" },
+    { src: "assets/photos/on-set-03.jpg", caption: "Behind the camera, April 2022", set: "Behind the Lens" },
   ],
   audio: [],
 
@@ -601,21 +573,24 @@ const CONTENT = {
 
   /* ---------- CREDENTIALS (never add certificate or ID numbers) ---------- */
   credentials: [
-    { group: "Maritime", items: [
+    { group: "Maritime readiness", icon: "anchor", items: [
       { title: "STCW Basic Safety Training for Seafarers", org: "Kenya Maritime Authority · trained at Kenya Railways Marine School, Kisumu", when: "Issued 17 November 2026" },
       { title: "Security Awareness Training for Seafarers", org: "STCW Regulation VI/6", when: "Issued 17 November 2026" },
       { title: "Seafarer's Medical Certificate", org: "Held", when: "Issued 26 October 2026 · valid to 25 October 2028" },
       { title: "Continuous Discharge Certificate (CDC)", org: "Seaman's Book", when: "In hand" },
-    ] },
-    { group: "Professional training", items: [
-      { title: "Certificate in Accounting and Management Skills (CAMS), Graduate", org: "KASNEB", when: "Level I May 2021 · Level II April 2022" },
-      { title: "Cisco Networking Academy: CCNA Routing & Switching, three modules (coursework)", org: "KCA University, Kisumu", when: "2018–19" },
-      { title: "Operating Systems using Linux Server Environment", org: "East Africa Institute of Certified Studies", when: "2021" },
-      { title: "Kenya Certificate of Secondary Education", org: "St. Charles Lwanga Secondary School", when: "2016" },
-    ] },
-    { group: "Available on request", items: [
-      { title: "Police Clearance Certificate", org: "Directorate of Criminal Investigations", when: "October 2026" },
       { title: "Passport", org: "Kenyan", when: "Valid to 2030" },
+      { title: "Police Clearance Certificate", org: "Directorate of Criminal Investigations", when: "October 2026", detail: "Available to employers on request." },
+    ] },
+    { group: "Professional qualifications", icon: "award", items: [
+      { title: "Certificate in Accounting and Management Skills (CAMS), Graduate", org: "KASNEB", when: "Level I May 2021 · Level II April 2022",
+        detail: "Level I, May 2021 sitting: entrepreneurship and management, law and ethics, ICT skills and business mathematics. Level II, April 2022: foundations of accounting, elements of taxation, and marketing and communication. All papers passed." },
+      { title: "Cisco Networking Academy: CCNA Routing & Switching, three courses", org: "KCA University, Kisumu", when: "September 2018 – July 2019",
+        detail: "Introduction to Networks (September 2018), Routing and Switching Essentials (January 2019) and Connecting Networks (July 2019). Course completions, not the CCNA certification exam." },
+      { title: "Operating Systems using Linux Server Environment", org: "East Africa Institute of Certified Studies", when: "6 August – 6 September 2021",
+        detail: "Course attended, covering filesystems, RAID and LVM, user accounts, packages, backup and recovery, firewalls and troubleshooting." },
+    ] },
+    { group: "Education", icon: "doc", items: [
+      { title: "Kenya Certificate of Secondary Education", org: "St. Charles Lwanga Secondary School", when: "2016" },
     ] },
   ],
 
@@ -627,6 +602,36 @@ const CONTENT = {
     { title: "Financial workflow improvements", text: "Draft outline: the old way, what changed, what it saves." },
     { title: "Lessons from nine months of worship under tents", text: "Draft outline: the problem, the setup, what I would do again." },
     { title: "Preparing for a first contract at sea", text: "Draft outline: training, documents, what I learned." },
+  ],
+
+  /* ---------- CV FOLDERS: ids match tools/cv/data.json ---------- */
+  cvFolders: [
+    { id: "sea", icon: "anchor", title: "Maritime & Guest Services", about: "For cruise lines, hotels and front-of-house roles.", ids: ["cruise", "guest"] },
+    { id: "office", icon: "coins", title: "Finance & Administration", about: "Bookkeeping, treasury and office management.", ids: ["finance", "admin"] },
+    { id: "tech", icon: "monitor", title: "Technology & Entertainment", about: "ICT support, live audiovisual and stage work.", ids: ["it", "av", "stage"] },
+    { id: "profile", icon: "camera", title: "Photography & Professional Profile", about: "Media work, and the all-round record.", ids: ["photography", "general"] },
+  ],
+
+  /* ---------- AUDIOVISUAL SHOWCASE: what each photograph shows I do ---------- */
+  avShowcase: [
+    { title: "Midas M32 sound", part: "I mix the cathedral's sound on the digital console for Sunday Masses and large celebrations.", photos: [["assets/av/sound-desk.jpg", "At the desk: Midas M32 console and the TASSO equipment rack"], ["assets/av/midas-console.jpg", "Midas M32 digital mixing console"]] },
+    { title: "PTZ cameras", part: "I pan, tilt and zoom the ceiling cameras from the joystick controller during services.", photos: [["assets/av/ptz-controller.jpg", "Dahua PTZ joystick controller"], ["assets/av/ptz-camera.jpg", "One of the ceiling-mounted PTZ cameras I operate"]] },
+    { title: "Live video switching", part: "I cut between camera feeds live, using preview and auto or cut transitions.", photos: [["assets/av/video-switcher.jpg", "HDMI video switcher for live streaming and screens"]] },
+    { title: "OBS & EasyWorship", part: "I run presentation and streaming: hymn lyrics and readings on screen, and the live stream.", photos: [["assets/av/live-coverage.jpg", "Covering a live liturgy celebrated by the Archdiocese of Kisumu's priests and two bishops"]] },
+    { title: "LED display systems", part: "I manage what the LED screen shows, fed through the screen processor in the rack.", photos: [["assets/av/equipment-rack.jpg", "Wireless-mic receivers, MagnImage LED screen processor, power control and DSP controller"]] },
+    { title: "Technical cabling", part: "I maintain the venue's signal cabling: microphone inputs and speaker outputs.", photos: [["assets/av/midas-rear.jpg", "Rear of the Midas M32"]] },
+    { title: "Troubleshooting", part: "When sound or signal fails, I trace it through microphones, desk, amplifiers and speakers.", photos: [["assets/av/amplifiers.jpg", "Three TASSO PA3250 four-channel amplifiers"], ["assets/av/line-array-speaker.jpg", "TASSO line-array column speaker in the nave"], ["assets/av/wireless-mics.jpg", "TASSO P-920 handheld wireless microphones"]] },
+    { title: "Camera installations", part: "I look after the installed cameras and worked alongside the engineers in the control room.", photos: [["assets/av/team.jpg", "With the TASSO engineers, a colleague and the contractor in the control room"]] },
+    { title: "Outdoor live production", part: "I filmed outdoor celebrations as an assistant camera operator, and led sound and video for nine months of worship under tents in 2025.", photos: [["assets/photos/on-set-01.jpg", "Assistant camera operator at an outdoor liturgical event, April 2022"]] },
+  ],
+
+  /* ---------- THE EVOLUTION OF MY CRAFT: only dates that are on record ---------- */
+  timeline: [
+    { date: "June 2018", title: "Helping people with technology", text: "Cyber café attendant at Harmony Entertainment: ICT help, research and billing records.", photos: [["assets/career/2018-cyber-cafe.jpg", "At work in the Harmony Entertainment cyber café, 19 June 2018"]] },
+    { date: "From October 2019", title: "First control room", text: "Head of AV and ICT. A Yamaha MG166Cx mixer and an XP5000 amplifier were the first equipment I ran. (The equipment photographs are undated.)", photos: [["assets/av/first-mixer.jpg", "The first mixing desk: a Yamaha MG166Cx"], ["assets/av/first-amplifier.jpg", "The first power amplifier: an XP5000"]] },
+    { date: "21 March 2021", title: "Lyrics live on screen", text: "In the old control room with a colleague, running the mixer and projecting hymn lyrics live during Mass.", photos: [["assets/av/control-room-2021-a.jpg", "The old control room, 21 March 2021"], ["assets/av/control-room-2021-b.jpg", "Mixing and projecting during Mass, 21 March 2021"], ["assets/career/2021-canon.jpg", "With a Canon camera, 21 January 2021"]] },
+    { date: "April 2022", title: "Behind the camera", text: "Assistant camera operator with NewDawn Media Creations, capturing live liturgical events for editing.", photos: [["assets/photos/on-set-02.jpg", "Operating a tripod-mounted camera, April 2022"]] },
+    { date: "Today", title: "Digital sound and video", text: "Midas M32, PTZ cameras, live switching, OBS and EasyWorship for five Sunday Masses and large celebrations.", photos: [["assets/av/sound-desk.jpg", "At the Midas M32 desk"], ["assets/av/live-coverage.jpg", "Live liturgy coverage"]] },
   ],
 
   languages: "English, Kiswahili, Dholuo",

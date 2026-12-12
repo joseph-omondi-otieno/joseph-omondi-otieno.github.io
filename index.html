@@ -38,7 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261212m" />
+  <link rel="stylesheet" href="styles.css?v=20261212n" />
+  <link rel="stylesheet" href="interior.css?v=20261212n" />
 </head>
 <body id="top">
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
@@ -210,6 +211,7 @@
         </header>
         <ul class="admin" id="admin-list"></ul>
         <div class="also" id="admin-also"></div>
+        <div id="renovation"></div>
       </div>
     </section>
 
@@ -220,17 +222,14 @@
         <header class="sec-head sec-head--row">
           <div>
             <p class="eyebrow"><span></span> Entertainment, AV &amp; broadcast</p>
-            <h2>In the control room, <em>behind the camera</em></h2>
+            <h2>Behind Every <em>Live Experience</em></h2>
           </div>
           <p class="sec-lede" id="media-blurb"></p>
         </header>
         <div class="av-fit" id="av-fit"></div>
         <div id="showreel"></div>
-        <div id="media-feature"></div>
-        <h3 class="sub" id="av-title"></h3>
-        <div class="av-grid" id="av-grid"></div>
-        <div class="archive" id="av-archive"></div>
-        <div class="archive" id="av-firstrig"></div>
+        <div class="rigs" id="av-show"></div>
+        <div class="craft" id="craft"></div>
       </div>
     </section>
 
@@ -251,10 +250,10 @@
             <p class="eyebrow"><span></span> Photography</p>
             <h2>Light, stone <em>&amp; detail</em></h2>
           </div>
-          <p class="sec-lede">The cathedral I work in, seen slowly: its grotto, statues, sanctuary and light, and its 2025–2026 renovation.</p>
+          <p class="sec-lede">The cathedral I work in, seen slowly: its architecture, statues, sanctuary and light. These are photographs, not generated artwork.</p>
         </header>
         <p class="photo-intro" id="photo-intro"></p>
-        <div class="projects" id="projects"></div>
+        <div class="filters" id="gallery-filters" role="group" aria-label="Photo collections"></div>
         <div class="gallery" id="gallery"></div>
       </div>
     </section>
@@ -265,11 +264,11 @@
         <header class="sec-head sec-head--row">
           <div>
             <p class="eyebrow"><span></span> Films</p>
-            <h2>Videos I've <em>worked on</em></h2>
+            <h2>The <em>screening room</em></h2>
           </div>
-          <p class="sec-lede"><span id="films-pitch"></span><em>Press play, then press play once more inside the player to start it. Films stream from Google Drive and load only when you start them.</em></p>
+          <p class="sec-lede"><span id="films-pitch"></span><em>Films load only when you start them.</em></p>
         </header>
-        <div class="films" id="film-list"></div>
+        <div id="screening"></div>
         <div class="film-cta reveal">
           <p><b>Have an event worth remembering?</b> <span>Liturgies, school days, tournaments, launches. I can help capture it.</span></p>
           <div class="film-cta__btns"><a class="btn btn--light" href="#contact">Start a conversation <span aria-hidden="true">→</span></a><a class="btn btn--ghost" id="yt-cta" href="#" target="_blank" rel="noopener">More on YouTube ↗</a></div>
@@ -293,7 +292,7 @@
           <p class="sec-lede">Certificate and identity numbers are not published. Originals are available to recruiters on request.</p>
         </header>
         <p class="creds__cv"><a class="btn btn--ghost" data-cruise-cv href="assets/docs/Joseph_Omondi_Otieno_Cruise_CV.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Download Cruise CV</span></a></p>
-        <div id="cred-groups"></div>
+        <div class="vaults" id="cred-groups"></div>
       </div>
     </section>
 
@@ -301,10 +300,11 @@
       <div class="wrap">
         <header class="sec-head">
           <p class="eyebrow"><span></span> CV library</p>
-          <h2>Choose the CV that <em>fits the role</em></h2>
-          <p class="sec-lede">Nine two-page PDFs built from the same record. Referees' details are sent on request.</p>
+          <h2>The document <em>library</em></h2>
+          <p class="sec-lede">Nine two-page PDFs in four folders, built from the same record. Open a folder to preview or download. Referees' details are sent on request.</p>
         </header>
-        <ul class="cvs" id="cv-cards"></ul>
+        <div class="folders" id="cv-folders"></div>
+        <div id="cv-drawers"></div>
       </div>
     </section>
 
@@ -345,31 +345,42 @@
   <aside class="version-note" id="version-note" hidden></aside>
 
   <footer class="footer">
-    <div class="wrap footer__grid">
-      <div class="footer__brand">
-        <span class="footer__mark" data-bind="initials"></span>
-        <p><span data-bind="name"></span><br><small data-bind="role"></small></p>
+    <div class="wrap">
+      <p class="footer__statement">Experience without borders.</p>
+      <p class="footer__role">Operations · Administration · Finance · ICT · Audiovisual</p>
+      <div class="footer__rule" aria-hidden="true"><i></i></div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <span class="footer__mark" data-bind="initials">JO</span>
+          <p><span data-bind="name">Joseph Omondi Otieno</span><br><small data-bind="location">Kisumu, Kenya</small></p>
+          <p class="footer__clock"><span id="footer-clock"></span><small>Kisumu local time · EAT (UTC+3)</small></p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#toolkits">Projects</a><a href="#entertainment">Entertainment &amp; AV</a><a href="#photography">Photography</a><a href="#credentials">Credentials</a><a href="#downloads">CV Library</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="footer__col" id="footer-reach"></div>
       </div>
-      <nav class="footer__col" aria-label="Footer">
-        <h3>Index</h3>
-        <a href="#finance">Finance</a><a href="#administration">Administration</a><a href="#entertainment">Entertainment &amp; AV</a><a href="#technology">Technology</a><a href="#photography">Photography</a><a href="#credentials">Credentials</a>
-      </nav>
-      <div class="footer__col" id="footer-reach"><h3>Reach</h3></div>
-      <div class="footer__col">
-        <h3>Local time</h3>
-        <p class="footer__clock"><span id="footer-clock"></span><small>Kisumu · EAT (UTC+3)</small></p>
+      <details class="footer__credits">
+        <summary>Design &amp; Image Credits</summary>
+        <ul>
+          <li>The sunset, beadwork, woven-pattern and marble monument artwork is AI-generated.</li>
+          <li>The portrait is my photograph, restyled with AI.</li>
+          <li>Other photographs are real; camera details are shown only where the original file records them.</li>
+          <li>The site was built in HTML, CSS and JavaScript with Claude AI assistance.</li>
+        </ul>
+      </details>
+      <div class="footer__base">
+        <span>© <span id="year"></span> <span data-bind="name">Joseph Omondi Otieno</span></span>
       </div>
     </div>
-    <p class="wrap footer__art">The sunset, beadwork and pattern artwork is AI-generated. The portrait is my photograph, restyled with AI.</p>
-    <div class="wrap footer__base">
-      <span>© <span id="year"></span> <span data-bind="name"></span> · <span data-bind="location"></span></span>
-      <span class="footer__built">Hand-built in HTML, CSS &amp; JavaScript · no templates</span>
-      <a href="#top" class="footer__top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-    <p class="footer__word" aria-hidden="true">Rooted in Kenya</p>
   </footer>
 
   <a href="#top" class="to-top" id="to-top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="to-top__track"/><circle cx="24" cy="24" r="21" class="to-top__ring" id="to-top-ring"/><path d="M24 31V17m-6 6 6-6 6 6"/></svg></a>
+
+  <dialog class="pdfview" id="pdfview" aria-labelledby="pdfview-title">
+    <div class="pdfview__bar"><h3 id="pdfview-title">CV</h3><a id="pdfview-open" href="#" target="_blank" rel="noopener">Open the PDF ↗</a><a class="btn btn--gold" id="pdfview-dl" href="#" download><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a><button type="button" class="pdfview__close" id="pdfview-close" aria-label="Close preview">×</button></div>
+    <div class="pdfview__pages" id="pdfview-pages" tabindex="0"></div>
+  </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
     <button class="lightbox__close" aria-label="Close">×</button>
@@ -378,10 +389,11 @@
     <button class="lightbox__nav lightbox__next" aria-label="Next photo">›</button>
   </dialog>
 
-  <script src="content.js?v=20261212m"></script>
-  <script src="assets/docs/cv-list.js?v=20261212m"></script>
-  <script src="versions.js?v=20261212m"></script>
-  <script src="sections.js?v=20261212m"></script>
-  <script src="script.js?v=20261212m"></script>
+  <script src="content.js?v=20261212n"></script>
+  <script src="assets/docs/cv-list.js?v=20261212n"></script>
+  <script src="versions.js?v=20261212n"></script>
+  <script src="sections.js?v=20261212n"></script>
+  <script src="interior.js?v=20261212n"></script>
+  <script src="script.js?v=20261212n"></script>
 </body>
 </html>
