@@ -1,0 +1,159 @@
+{
+ "person": {
+  "name": "Joseph Omondi Otieno",
+  "location": "Kisumu, Kenya",
+  "phone": "+254 740 339 124",
+  "email": "omondijose58@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/joseph-omondi-otieno",
+  "portfolio": "https://joseph-omondi-otieno.github.io/",
+  "photo": "assets/photos/cv-photo.jpg",
+  "languages": "English, Kiswahili, Dholuo"
+ },
+ "jobs": {
+  "book": { "title": "Bookkeeper / Treasurer", "org": "St. Theresa's Cathedral, Kibuye · Kisumu", "when": "August 2023 – present", "bullets": {
+    "cash": "Personally accountable for parish cash: count every collection, receipt, bank and report weekly to the parish priest and Cathedral Administrator.",
+    "mpesa": "Reconcile M-Pesa Paybill against the bank statement: 19,017 payments worth KSh 9,047,607 in 12 months.",
+    "reports": "Sole preparer of the cathedral's financial reports, weekly and monthly across six departments; every payment is approved from my figures.",
+    "system": "Merged separate finance workbooks into one Excel/VBA system (7 entry forms, 8 reports, M-Pesa import, live budget posting); its checks prevented a KSh 224,880 double count.",
+    "time": "Cut weekly report preparation from 30–35 minutes to about 10, printing included.",
+    "appeal": "Set the KSh 1,000,000 roof appeal target and tracked it to KSh 1,161,928 (116%) with nil variance.",
+    "budget": "Built the parish annual expenditure budget (KSh 8,217,625; six departments, 43 costed lines) and track the two-account budget against actuals.",
+    "payroll": "Prepare the monthly payroll and bills schedule with NSSF, NITA and Housing Levy: KSh 6,414,128 billed January–September 2026, each line traced to its cheque."
+  } },
+  "admin": { "title": "Administrative Secretary", "org": "St. Theresa's Cathedral, Kibuye · Kisumu", "when": "October 2022 – present", "bullets": {
+    "desk": "Run reception and the cathedral office; visitor numbers range from a handful to a waiting room of 30 to 50.",
+    "vip": "Receive visitors of every rank, including the Apostolic Nuncio, bishops from Uganda, Rwanda and Nigeria, and senior government officials.",
+    "complaints": "Take ownership of complaints and requests: record the details, follow up personally and report until each is closed.",
+    "comms": "Handle correspondence by email, telephone, SMS and WhatsApp; screen and route calls and draft replies for the Cathedral Administrator.",
+    "records": "Issue official records and letters (baptism, marriage, membership), up to 13–15 documents on the heaviest days, with accuracy and confidentiality.",
+    "writing": "Write Sunday announcements (40 in 2026), meeting minutes, recommendation letters and official correspondence.",
+    "files": "Prepare marriage files (19 in 2026), sacrament registers and parish and deanery election paperwork.",
+    "stalls": "Moved stall rent from Word into an Excel ledger for 43 stalls with 10 automatic checks, showing the Parish Pastoral Council KSh 1,230,500 of unpaid rent for the first time.",
+    "quotes": "Registered 27 contractor quotations (KSh 6,902,897) for the 2026 renovation works, each numbered and tracked to payment."
+  } },
+  "av": { "title": "Head of Audio Visual and ICT", "org": "St. Theresa's Cathedral, Kibuye · Kisumu", "when": "October 2019 – present", "bullets": {
+    "masses": "Lead sound and video for five Sunday Masses and major celebrations; about 2,000 people attend each Sunday.",
+    "desk": "Operate the Midas M32 digital console, TASSO amplifiers and wireless microphones, the video switcher and LED screen processor.",
+    "video": "Switch live video, operate PTZ cameras and run EasyWorship and OBS for presentation and streaming.",
+    "tents": "Kept sound and video running outdoors under tents for nine months (February–October 2025) while the cathedral was reconstructed.",
+    "faults": "Trace and fix live technical faults under time pressure; maintain cameras, venue cabling and the digital archive.",
+    "train": "Trained a colleague to operate the system to the required standard.",
+    "motion": "Produce LED-screen countdown graphics in Adobe After Effects, customised from templates.",
+    "ict": "Sole ICT support for the parish office: computers, network and office equipment.",
+    "web": "Built and manage the cathedral website, sttheresascathedralkibuye.org."
+  } },
+  "exu": { "title": "Accounts and ICT duties", "org": "Exuviance Professionals · Nairobi", "when": "September 2021 – February 2022", "bullets": {
+    "qb": "Generated receipts, keyed client purchases in QuickBooks and produced monthly financial reports.",
+    "crm": "Maintained the client database and built an Excel client-record and stock-expiry tracker for the marketing team.",
+    "clients": "Handled client payments and face-to-face enquiries."
+  } },
+  "cam": { "title": "Assistant camera operator (freelance)", "org": "NewDawn Media Creations · Kisumu", "when": "2022", "bullets": {
+    "dslr": "Captured live liturgical events on a tripod-mounted DSLR for editing."
+  } },
+  "cyber": { "title": "Cyber café attendant", "org": "Harmony Entertainment · Kisumu", "when": "January 2018 – December 2019", "bullets": {
+    "help": "Served walk-in customers with computer tasks and research; recorded usage and billing accurately."
+  } }
+ },
+ "quals": {
+  "cams": "Certificate in Accounting and Management Skills (CAMS), Graduate. KASNEB; Level I May 2021, Level II April 2022",
+  "linux": "Operating Systems using Linux Server Environment. East Africa Institute of Certified Studies, Nairobi; August–September 2021",
+  "cisco": "Cisco Networking Academy, CCNA Routing and Switching: three modules, course credit (not the CCNA certification). KCA University, Kisumu; September 2018 – July 2019",
+  "kcse": "Kenya Certificate of Secondary Education. St. Charles Lwanga Secondary School, Kisumu; 2016",
+  "stcw": "STCW Basic Safety Training. Kenya Maritime Authority; issued 17 November 2026",
+  "sat": "Security Awareness Training for Seafarers (Regulation VI/6, para. 1); issued 17 November 2026",
+  "medical": "Seafarer Medical Certificate; issued 26 October 2026, valid to 25 October 2028",
+  "cdc": "Seaman's Book / Continuous Discharge Certificate (CDC)",
+  "police": "Police Clearance Certificate, Directorate of Criminal Investigations; October 2026"
+ },
+ "versions": [
+  { "id": "general", "file": "General", "title": "General Professional CV", "field": "Operations · Administration · Technology", "icon": "layers",
+    "about": "The all-round record: finance, office, guest relations, AV and ICT.",
+    "headline": "Operations, Administration and Audiovisual Professional",
+    "summary": "Operations professional with seven years at St. Theresa's Cathedral, Kibuye, combining cash accountability and financial reporting, a busy front office, and live audiovisual and ICT work. CAMS graduate (KASNEB). I build the Excel systems that make routine work accurate and quick.",
+    "highlights": [["19,017", "payments reconciled in 12 months"], ["KSh 224,880", "double count prevented"], ["~2,000", "people attending each Sunday"]],
+    "skills": [["Finance", "cash handling, M-Pesa and bank reconciliation, reporting, budgeting, payroll schedules"], ["Administration", "reception, correspondence, minutes, records, procurement administration"], ["Audiovisual and ICT", "Midas M32, live video, troubleshooting, computer and network support, website management"], ["Software", "Excel (formulas, validation, linked workbooks), Word, QuickBooks, Claude AI, ChatGPT, Google Gemini"]],
+    "jobs": [["book", ["cash", "mpesa", "system", "appeal", "budget"]], ["admin", ["desk", "vip", "complaints", "stalls", "quotes"]], ["av", ["masses", "desk", "tents", "ict", "web"]], ["exu", ["qb", "crm"]], ["cam", ["dslr"]], ["cyber", ["help"]]],
+    "projects": [["Parish finance toolkit", "one Excel/VBA system for mission and council accounts. I designed it and test it on live data; Claude AI wrote the formulas and code to my specification."], ["Cathedral website", "built and managed for the parish: sttheresascathedralkibuye.org."]],
+    "quals": ["cams", "linux", "cisco", "kcse", "stcw", "police"] },
+
+  { "id": "cruise", "file": "Cruise", "title": "Cruise Ship CV", "field": "Shipboard guest services, administration and AV", "icon": "anchor",
+    "about": "For first shipboard contracts, with STCW and maritime documents.",
+    "headline": "Guest Services · Front Office Administration · Audio Visual Operations",
+    "summary": "Front-office administrator, cash-accountable treasurer and AV technician seeking a first shipboard contract in guest services, purser's office support or stage crew. I receive visitors of every rank and nationality, close complaints, account for cash and run live sound and video. STCW Basic Safety Training and documents in place. No previous service at sea.",
+    "highlights": [["STCW", "Basic Safety and Security Awareness"], ["~2,000", "people attending each Sunday"], ["5", "Sunday Masses of live AV"]],
+    "skills": [["Guest services", "front desk, meeting and greeting, telephone screening, complaint handling, service recovery"], ["Cash and accounts", "float and receipting, payment handling, reconciliation, weekly and monthly reports"], ["Audiovisual", "Midas M32, live video switching, PTZ cameras, installation, cabling, EasyWorship, OBS"], ["Working conditions", "willing to relocate and to work rotations and night shifts; valid passport to 2030"]],
+    "jobs": [["admin", ["desk", "vip", "complaints", "comms", "records"]], ["book", ["cash", "mpesa", "reports", "time"]], ["av", ["masses", "desk", "video", "tents", "train"]], ["exu", ["clients", "qb"]], ["cam", ["dslr"]], ["cyber", ["help"]]],
+    "projects": [],
+    "quals": ["stcw", "sat", "medical", "cdc", "police", "cams", "linux", "cisco", "kcse"], "qualsTitle": "Maritime documents and education", "qualsFirst": true },
+
+  { "id": "guest", "file": "Guest_Services", "title": "Guest Services CV", "field": "Reception, front office and hospitality", "icon": "users",
+    "about": "Front desk, visitor care, complaints and discreet records.",
+    "headline": "Guest Services and Front Office Professional",
+    "summary": "The first person visitors meet at St. Theresa's Cathedral, Kibuye. Since 2022 I have run its reception and secretary's desk, from parishioners with a question to the Apostolic Nuncio and visiting bishops. I stay calm, follow complaints through and keep records confidential. English, Kiswahili and Dholuo.",
+    "highlights": [["30–50", "visitors waiting on busy days"], ["13–15", "official documents on heavy days"], ["3", "languages"]],
+    "skills": [["Guest care", "welcoming, front desk, telephone screening, complaint handling, service recovery, VIP visitors"], ["Front office", "records, official letters, correspondence, confidentiality, cash receipting"], ["Communication", "English, Kiswahili, Dholuo; email, telephone, SMS and WhatsApp"], ["Software", "Word, Excel, QuickBooks, Outlook, Google Workspace, Zoom"]],
+    "jobs": [["admin", ["desk", "vip", "complaints", "comms", "records", "writing"]], ["book", ["cash", "mpesa"]], ["exu", ["clients", "crm"]], ["cyber", ["help"]], ["av", ["masses", "tents"]], ["cam", ["dslr"]]],
+    "projects": [["Parish office records", "moved hand-built lists into searchable Excel ledgers, including rent records for 43 market stalls."]],
+    "quals": ["cams", "cisco", "kcse", "stcw", "sat", "police"] },
+
+  { "id": "finance", "file": "Finance", "title": "Finance and Bookkeeping CV", "field": "Bookkeeping, treasury and reconciliation", "icon": "coins",
+    "about": "Reconciliation, reporting, budgets and controls with figures.",
+    "headline": "Bookkeeper / Treasurer · Reconciliation and Financial Reporting",
+    "summary": "Bookkeeper and Treasurer at St. Theresa's Cathedral, Kibuye (Archdiocese of Kisumu). I count the parish's cash, reconcile it against M-Pesa and the bank, prepare all of its financial reports and design the Excel controls that keep the figures right. CAMS graduate (KASNEB) with QuickBooks experience.",
+    "highlights": [["KSh 9.05M", "M-Pesa payments reconciled, 12 months"], ["116%", "of the roof appeal target"], ["10 min", "weekly report, from 30–35"]],
+    "skills": [["Accounting operations", "cash control, banking, M-Pesa and bank reconciliation, income and expenditure, receivables and arrears"], ["Planning and payroll", "annual budgets, projected versus actual, payroll schedules with NSSF, NITA and Housing Levy"], ["Controls", "two-way tie-outs, checks before printing, audit trail, daily backup"], ["Software", "Excel and VBA tools (specified and tested by me, built with Claude AI), QuickBooks, M-Pesa Paybill, Word"]],
+    "jobs": [["book", ["cash", "reports", "mpesa", "system", "time", "appeal", "budget", "payroll"]], ["admin", ["stalls", "quotes"]], ["exu", ["qb", "crm"]], ["av", ["ict"]], ["cyber", ["help"]]],
+    "projects": [["Stall rent ledger", "43 stalls, general ledger, trial balance and receivables aging; all 10 integrity checks pass."], ["Tithe envelope reconciliation", "KSh 4,560,101 recorded January–October 2026; June to October banked with nil variance."], ["Contractor quotations register", "27 quotations and 395 item lines, all recorded as paid with a nil balance."]],
+    "quals": ["cams", "linux", "cisco", "kcse", "police"] },
+
+  { "id": "admin", "file": "Administration", "title": "Administration CV", "field": "Office management and secretarial", "icon": "briefcase",
+    "about": "Running a busy office: letters, minutes, registers and procurement.",
+    "headline": "Administrative Secretary · Office and Records Management",
+    "summary": "Administrative Secretary at St. Theresa's Cathedral, Kibuye, since 2022. I run the office for the resident priest: correspondence, minutes, registers, official records, procurement and visitors. When paper was slow and easy to lose, I moved it into checked Excel registers. CAMS graduate (KASNEB).",
+    "highlights": [["43", "stalls on the rent ledger I built"], ["27", "quotations tracked to payment"], ["40", "announcements written in 2026"]],
+    "skills": [["Office management", "reception, visitor handling, call screening, correspondence for the Administrator"], ["Records", "registers, marriage and sacrament files, official letters, election paperwork, minutes"], ["Procurement and finance", "quotation registers, cash handling, budgets, payroll schedules"], ["Software", "Word, Excel, QuickBooks, Outlook, Google Workspace, Claude AI"]],
+    "jobs": [["admin", ["desk", "vip", "comms", "writing", "files", "records", "stalls", "quotes"]], ["book", ["reports", "budget", "payroll", "cash"]], ["exu", ["qb", "crm"]], ["cyber", ["help"]], ["av", ["ict"]]],
+    "projects": [["Paper to searchable registers", "rent ledger and numbered quotation register with automatic checks."]],
+    "quals": ["cams", "linux", "cisco", "kcse", "police"] },
+
+  { "id": "it", "file": "ICT", "title": "ICT Support CV", "field": "IT support and office systems", "icon": "monitor",
+    "about": "User support, AV systems, website and Excel automation.",
+    "headline": "ICT Support and Audiovisual Systems Technician",
+    "summary": "Sole ICT support for a busy parish office since 2019 and Head of Audio Visual and ICT at St. Theresa's Cathedral, Kibuye. I keep computers, network and AV equipment running, built and manage the cathedral website, and turn manual documents into Excel tools. Linux and networking coursework.",
+    "highlights": [["7 years", "ICT and AV support"], ["1", "cathedral website built and managed"], ["2,478", "Paybill rows held in the finance system"]],
+    "skills": [["Support", "computer and office equipment troubleshooting, user help, sole on-site support"], ["Systems", "Linux server coursework, networking basics (Cisco course credit), website management"], ["AV systems", "installation, cabling, Midas M32, video switching, OBS"], ["Automation", "Excel and VBA tools specified and tested by me, built with Claude AI; ChatGPT, Google Gemini"]],
+    "jobs": [["av", ["ict", "web", "faults", "desk", "train", "tents"]], ["book", ["system", "time"]], ["exu", ["crm", "qb"]], ["cyber", ["help"]], ["admin", ["stalls", "quotes"]], ["cam", ["dslr"]]],
+    "projects": [["Cathedral website", "built and managed: sttheresascathedralkibuye.org."], ["Parish finance toolkit", "entry forms, reports, M-Pesa import and integrity checks in Excel/VBA, specified and tested by me; code written by Claude AI."], ["Professional portfolio", "a multi-section website published on GitHub Pages, built with AI assistance to my direction."]],
+    "quals": ["linux", "cisco", "cams", "kcse", "police"] },
+
+  { "id": "av", "file": "AV", "title": "Entertainment and Audiovisual CV", "field": "Live sound, video and events", "icon": "video",
+    "about": "Sound desk, live switching, screens and streaming.",
+    "headline": "Audiovisual Technician · Live Sound and Video",
+    "summary": "Head of Audio Visual at St. Theresa's Cathedral, Kibuye, since 2019. I run sound and live video for five Sunday Masses and major celebrations for a congregation of around 2,000, including nine months outdoors under tents. Background as an assistant camera operator; motion graphics for the LED screen.",
+    "highlights": [["5", "Sunday Masses every week"], ["9 months", "of outdoor tented services"], ["~2,000", "people in the congregation"]],
+    "skills": [["Sound", "Midas M32 digital mixing, wireless microphones, TASSO amplification, earlier Yamaha analogue desk"], ["Video", "live switching, PTZ cameras, LED screen processor, EasyWorship, OBS"], ["Content", "Adobe After Effects, Adobe Lightroom Classic, photography and videography"], ["Crew work", "set-up outdoors, cabling, fault finding, training a colleague"]],
+    "jobs": [["av", ["masses", "desk", "video", "tents", "faults", "motion", "train"]], ["cam", ["dslr"]], ["admin", ["vip", "complaints"]], ["book", ["cash"]], ["exu", ["clients"]], ["cyber", ["help"]]],
+    "projects": [["Event and feature films", "coverage for a taekwondo tournament, a secondary school and a teaching and referral hospital."], ["New Year countdown", "motion graphics for the cathedral LED screen, customised from an After Effects template."]],
+    "quals": ["cisco", "linux", "cams", "kcse", "stcw", "police"] },
+
+  { "id": "stage", "file": "Stage_Crew", "title": "Stage Crew CV", "field": "Entry-level stage and technical crew, sea or land", "icon": "calendar",
+    "about": "Hands-on set-up, cabling, live operation and safety training.",
+    "headline": "Stage Crew · Sound and Video Operations",
+    "summary": "Live sound and video technician applying for entry-level stage crew work, at sea or on land. I set up, run and troubleshoot audio and video every week for a congregation of around 2,000. My background is sound and video rather than theatrical lighting or rigging, and I am ready to learn those on the job. STCW trained; no previous shipboard or theatre service.",
+    "highlights": [["7 years", "running live AV"], ["STCW", "Basic Safety Training"], ["9 months", "outdoor set-ups"]],
+    "skills": [["Set-up", "equipment installation, cabling, outdoor tented set-ups for sound and video"], ["Operation", "Midas M32, live video switching, PTZ cameras, EasyWorship, OBS"], ["Reliability", "live fault finding, maintenance, training a colleague"], ["Availability", "willing to relocate, work rotations and night shifts; valid passport to 2030"]],
+    "jobs": [["av", ["masses", "tents", "desk", "video", "faults", "train", "motion"]], ["cam", ["dslr"]], ["admin", ["desk", "complaints"]], ["book", ["cash"]], ["exu", ["clients"]], ["cyber", ["help"]]],
+    "projects": [],
+    "quals": ["stcw", "sat", "medical", "cdc", "police", "linux", "cisco", "kcse"], "qualsTitle": "Safety documents and education" },
+
+  { "id": "photography", "file": "Photography", "title": "Photography and Media CV", "field": "Photography, video and church media", "icon": "camera",
+    "about": "Event photography, camera work, films and screen graphics.",
+    "headline": "Photographer and Media Assistant · Events and Live Liturgy",
+    "summary": "Church photographer for St. Theresa's Cathedral, Kibuye, and its Head of Audio Visual. I photograph parish life and events, cover live liturgies on camera and prepare screen graphics. I started as a freelance assistant camera operator in 2022.",
+    "highlights": [["2022", "started as camera assistant"], ["4", "films and graphics on my portfolio"], ["2025–26", "cathedral renovation photographed"]],
+    "skills": [["Cameras", "Canon EOS R100 (RF-S 18–45mm), Canon EOS 60D, tripod and event work"], ["Editing and graphics", "Adobe Lightroom Classic, Adobe After Effects"], ["Live media", "video switching, PTZ cameras, OBS streaming"], ["Working with people", "events with clergy and official guests"]],
+    "jobs": [["av", ["video", "motion", "masses", "tents", "web"]], ["cam", ["dslr"]], ["admin", ["vip", "writing"]], ["book", ["appeal"]], ["exu", ["crm"]], ["cyber", ["help"]]],
+    "projects": [["Films", "taekwondo tournament coverage (The Upriser), a school feature and a hospital feature; view them on the portfolio."], ["Renovation record", "before-and-after photographs of the cathedral grotto, nave and walkways."]],
+    "quals": ["cisco", "linux", "cams", "kcse", "police"] }
+ ]
+}

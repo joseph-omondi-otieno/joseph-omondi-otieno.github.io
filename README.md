@@ -16,7 +16,7 @@ No frameworks and nothing to install. It's plain HTML, CSS and JavaScript.
 | What | Put it in | Then in `content.js` |
 |---|---|---|
 | Your portrait | `assets/photos/me.jpg` | `portrait: "assets/photos/me.jpg"` |
-| Your CV (PDF) | `assets/docs/Your-Name-CV.pdf` | `cv: "assets/docs/Your-Name-CV.pdf"` |
+| Your CV (PDF) | `assets/docs/Your_Name_CV.pdf` | `cv: "assets/docs/Your_Name_CV.pdf"` |
 | Photography | `assets/photos/` | add to the `photos` list |
 | Project screenshots | `assets/projects/` | `image:` on that project |
 | Audio (.mp3) | `assets/audio/` | `src:` on that track |
@@ -63,9 +63,7 @@ The same site can show only what fits one kind of job. Send the matching link wi
 4. Optional check (catches typos): in the VS Code terminal run `node --test tests/`. All tests should pass.
 5. Publish as usual. Your link is `https://joseph-omondi-otieno.github.io/?for=hotel-av`.
 
-**Rebuilding the CV PDFs** (Claude normally does this): start the local preview, then run
-`node tools/build-cvs.cjs` and check them with `node tools/check-cvs.cjs`. The CV page `cv.html` uses
-`data-for="..."` labels the same way `content.js` uses `for:`.
+**Rebuilding the CVs**: edit `tools/cv/data.json`, then run `python tools/cv/build.py` (needs Microsoft Word).
 
 ## If visitors still see the old version
 
@@ -74,17 +72,12 @@ At the bottom of `index.html` (and in the `<head>` for the stylesheet), each fil
 `?v=20261127`. After a change, set that number to today's date in all four places so every
 visitor gets the new files.
 
-## Updating your CV
+## Updating your CVs
 
-The CV is the page `cv.html`. Edit its text in VS Code, then rebuild the PDF the
-"Download CV" button serves (with Live Server or the preview running on port 5500):
-
-```powershell
-& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --no-pdf-header-footer --print-to-pdf="assets\docs\Joseph-Omondi-Otieno-CV.pdf" "http://localhost:5500/cv.html"
-```
-
-Or open `cv.html` in your browser, press **Ctrl+P**, choose **Save as PDF**, untick
-**Headers and footers**, and save it over `assets/docs/Joseph-Omondi-Otieno-CV.pdf`.
+All nine CVs come from one file, `tools/cv/data.json`. Change a date, figure or qualification there,
+then run `python tools/cv/build.py`. It writes the PDFs into `assets/docs`, and the Word copies
+(plus the versions with referees) into `../private/cvs`, which is never published.
+Running it again replaces the Word copies, so hand-edit a copy under another name.
 
 ## 3. Tips that make recruiters come back
 

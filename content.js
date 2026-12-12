@@ -25,11 +25,11 @@ const CONTENT = {
     "CAMS graduate (KASNEB) with QuickBooks experience.",
   location: "Kisumu, Kenya",
   portrait: "assets/photos/portrait-studio.webp",   // transparent background version
-  cv: "assets/docs/Joseph-Omondi-Otieno-CV.pdf",   // made from cv.html, see README to update it
+  cv: "assets/docs/Joseph_Omondi_Otieno_General_CV.pdf",   // made by tools/cv/build.py, see README
   heroTitle: "Operations, Guest Services & Audiovisual Professional",
   heroIntro: "A Kenyan operations professional with practical experience in administration, financial management, guest relations, ICT and live audiovisual production. Bringing established professional skills to international and shipboard opportunities.",
   signature: "People. Numbers. Technology.",
-  cruiseCv: "assets/docs/Joseph-Omondi-Otieno-CV-cruise.pdf",
+  cruiseCv: "assets/docs/Joseph_Omondi_Otieno_Cruise_CV.pdf",
   heroCreds: "CAMS graduate (KASNEB) · Excel & QuickBooks · 7 years at St. Theresa's Cathedral, Kibuye",
   aboutPhoto: "assets/photos/headshot.jpg",
   availability: "Open to International & Shipboard Opportunities",
@@ -128,7 +128,7 @@ const CONTENT = {
         "Hand-built documents were slow and easy to get wrong, so I designed a family of Excel toolkits to replace them. I decide what each one must record, check and print; Claude AI writes the formulas and VBA to my specification; I test every result against real cash counts and bank records, and I run them with live data every week.",
       ],
       sections: ["profile", "toolkits", "experience"],
-      cv: "assets/docs/Joseph-Omondi-Otieno-CV-finance.pdf",
+      cv: "assets/docs/Joseph_Omondi_Otieno_Finance_CV.pdf",
     },
     {
       id: "admin",
@@ -145,7 +145,7 @@ const CONTENT = {
         "When paper records were slow and easy to lose, I moved them into Excel: a 43-stall rent ledger with automatic checks and a numbered register of every renovation quotation, each tracked to payment.",
       ],
       sections: ["profile", "administration", "toolkits", "experience"],
-      cv: "assets/docs/Joseph-Omondi-Otieno-CV-admin.pdf",
+      cv: "assets/docs/Joseph_Omondi_Otieno_Administration_CV.pdf",
     },
     {
       id: "guest",
@@ -161,7 +161,7 @@ const CONTENT = {
         "I have served customers since my first job at a cyber café in Kisumu, where I helped people with computers and research and kept their billing accurate. I speak English, Kiswahili and Dholuo.",
       ],
       sections: ["profile", "administration", "experience"],
-      cv: "assets/docs/Joseph-Omondi-Otieno-CV-guest.pdf",
+      cv: "assets/docs/Joseph_Omondi_Otieno_Guest_Services_CV.pdf",
     },
     {
       id: "it",
@@ -177,7 +177,7 @@ const CONTENT = {
         "I studied Linux server administration and took Cisco CCNA coursework, and I started out helping customers with computers at a cyber café. I also design Excel tools that automate the office's work; Claude AI writes the VBA to my specification and I test every result.",
       ],
       sections: ["profile", "experience", "technology", "photography", "toolkits"],
-      cv: "assets/docs/Joseph-Omondi-Otieno-CV-it.pdf",
+      cv: "assets/docs/Joseph_Omondi_Otieno_ICT_CV.pdf",
     },
     {
       id: "stage",
@@ -193,7 +193,7 @@ const CONTENT = {
         "During the 2025 cathedral construction we held worship outdoors under tents for nine months, so I set up and ran the sound and video outside, week after week. I have also worked on event and feature films for sport, schools and a hospital.",
       ],
       sections: ["media", "films", "experience", "profile"],
-      cv: "assets/docs/Joseph-Omondi-Otieno-CV-stage.pdf",
+      cv: "assets/docs/Joseph_Omondi_Otieno_Stage_Crew_CV.pdf",
     },
   ],
 
@@ -567,7 +567,7 @@ const CONTENT = {
     { id: "sea", icon: "anchor", title: "Maritime Readiness",
       items: ["STCW Basic Safety Training", "Security Awareness Training", "Continuous Discharge Certificate", "Seafarer's Medical Certificate"],
       story: "Trained and documented for a first contract at sea. My experience so far is on land.",
-      links: [["Credentials", "#credentials"]] },
+      links: [["Cruise CV (PDF)", "assets/docs/Joseph_Omondi_Otieno_Cruise_CV.pdf"], ["Credentials", "#credentials"]] },
   ],
 
   /* ---------- CASE STUDY METHOD (keyed like dashboards) ---------- */

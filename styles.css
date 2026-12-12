@@ -93,7 +93,6 @@ p { margin: 0 0 var(--s2); }
   linear-gradient(180deg, rgba(20, 10, 4, .88) 0, rgba(20, 10, 4, .35) 24%, transparent 50%);
   -webkit-mask: linear-gradient(0deg, rgba(0, 0, 0, .12) 0, rgba(0, 0, 0, .4) 9%, #000 24%); mask: linear-gradient(0deg, rgba(0, 0, 0, .12) 0, rgba(0, 0, 0, .4) 9%, #000 24%); }
 .hero::before { content: ""; position: absolute; left: 0; top: 0; width: clamp(48px, 7vw, 135px); height: 72%; z-index: -1; background: url("assets/bg/beadwork.webp") left top / 100% auto no-repeat; }
-.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__grid { position: static; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); width: min(1600px, 100% - 2.5rem); margin-inline: auto; min-height: clamp(560px, 100svh - 248px, 780px); }
 .hero__text { align-self: center; padding: calc(var(--nav) + .5rem) 0 4.5rem clamp(0px, 6vw, 110px); }
 .hero__kicker { font: 500 .72rem var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--ivory); margin-bottom: .6rem; }
@@ -445,7 +444,7 @@ p { margin: 0 0 var(--s2); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .rise { opacity: 1; transform: none; }
 }
-@media print { .hero__sky, .nav, .to-top, .progress, .hero__canvas { display: none; } .reveal, .rise { opacity: 1; transform: none; } }
+@media print { .hero__sky, .nav, .to-top, .progress { display: none; } .reveal, .rise { opacity: 1; transform: none; } }
 
 /* ---------- finish: brighter gold, larger scale and framing bands, as in the approved design ---------- */
 .btn--gold { background: linear-gradient(180deg, #ffe9ab, #f8c455 55%, #e9a531); box-shadow: 0 0 22px rgba(233, 174, 72, .45), inset 0 1px 0 #fff3cc; }
@@ -479,11 +478,33 @@ p { margin: 0 0 var(--s2); }
 }
 @media (min-width: 1280px) { .hero__slot { margin-right: 14%; } }
 
-/* ---------- studio portrait: the photo stays still and clear; the gold squares live behind it ---------- */
-.hero__canvas { z-index: 1; }
+/* ---------- studio portrait: still and clear ---------- */
 .hero__text { position: relative; z-index: 3; }
 .hero__slot { position: relative; z-index: 2; cursor: default; }
 .hero__slot img { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); pointer-events: none; user-select: none;
   filter: drop-shadow(0 -1px 1px rgba(255, 224, 160, .6)) drop-shadow(0 0 28px rgba(233, 174, 72, .42)); }
 @media (min-width: 1280px) { .hero__slot { margin-right: 6%; } }
 @media (min-width: 960px) { .hero__slot { height: calc(100% - var(--nav) + 2px); } }
+
+/* ---------- CV library ---------- */
+.cvs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); }
+.cvcard { display: grid; grid-template-columns: 112px 1fr; gap: 1rem; padding: 1rem; border: 1px solid rgba(201, 164, 92, .35); border-radius: 16px; background: linear-gradient(160deg, rgba(233, 174, 72, .07), rgba(20, 10, 4, .35)); transition: border-color .3s, box-shadow .3s, transform .3s; }
+.cvcard:hover { border-color: var(--gold); box-shadow: var(--lit); transform: translateY(-3px); }
+.cvcard__page { align-self: start; border-radius: 6px; overflow: hidden; border: 1px solid rgba(201, 164, 92, .4); background: #fff; }
+.cvcard__page img { display: block; width: 100%; height: auto; }
+.cvcard__body { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.cvcard__body > .ico { width: 26px; height: 26px; color: var(--glow); }
+.cvcard h3 { margin: 0; font-size: 1.15rem; }
+.cvcard p { margin: 0; font-size: .86rem; }
+.cvcard__field { color: var(--champagne); font-weight: 600; }
+.cvcard__date { opacity: .7; font-size: .76rem !important; }
+.cvcard__actions { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin-top: auto !important; padding-top: .5rem; }
+.cvcard__actions .btn { padding: .5rem .95rem; font-size: .86rem; }
+.creds__cv { margin: 0 0 1.5rem; }
+@media (max-width: 420px) { .cvcard { grid-template-columns: 1fr; } .cvcard__page { max-width: 150px; } }
+
+/* soft image reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slot img { animation: portrait-in 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes portrait-in { from { opacity: 0; transform: translateX(-50%) translateY(14px); } to { opacity: 1; transform: translateX(-50%); } }
+}

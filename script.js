@@ -26,8 +26,7 @@
   $("#hero-lead").textContent = V ? C.intro : C.heroIntro;
   $("#hero-sign").textContent = V ? C.heroCreds : C.signature;
   const cv = $("#cv-link");
-  if (V) { if (C.cv) { cv.href = C.cv; cv.querySelector("span").textContent = "Download CV"; } else cv.remove(); }
-  else cv.href = C.cruiseCv;
+  if (V && C.cv) { cv.href = C.cv; cv.setAttribute("download", ""); }   // a tailored page downloads its own CV
   document.querySelectorAll("[data-cruise-cv]").forEach((a) => { if (V && V.id !== "stage" && V.id !== "guest") a.remove(); else a.href = RAW.cruiseCv; });
 
   /* ----- social pills (hero) + nav counts ----- */
@@ -428,6 +427,10 @@
     e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); a.blur();
   }));
 
+  // gentle background parallax behind the hero
+  const sky = $(".hero__sky");
+  if (sky && !reduce) addEventListener("scroll", () => { if (scrollY < innerHeight * 1.2) sky.style.transform = `translate3d(0, ${(scrollY * 0.12).toFixed(1)}px, 0)`; }, { passive: true });
+
   // scroll progress (top bar + ring on the back-to-top button) and frame parallax
   const bar = $("#progress"), ring = $("#to-top-ring"), toTop = $("#to-top");
   const RING = 2 * Math.PI * 21;
@@ -479,7 +482,7 @@
   // headings rise; most blocks fade up with a short stagger
   if (!reduce) {
     document.querySelectorAll("main h2").forEach((h) => { h.classList.add("rise"); h.parentElement.classList.add("rise-host"); });
-    const auto = [".sec-head .eyebrow", ".sec-lede", ".lead", ".prose p", ".about-photo", ".comp", ".flow__step", ".tk", ".control", ".office .admin li", ".av-card", ".media-feature", ".project", ".frames", ".edu li", ".contact__sub", ".contact__card", ".figures__head", ".record__meta div"];
+    const auto = [".sec-head .eyebrow", ".sec-lede", ".lead", ".prose p", ".about-photo", ".comp", ".flow__step", ".tk", ".control", ".office .admin li", ".av-card", ".media-feature", ".project", ".frames", ".edu li", ".contact__sub", ".contact__card", ".figures__head", ".record__meta div", ".cvcard"];
     const sel = auto.join(",");
     document.querySelectorAll(sel).forEach((el) => {
       if (el.classList.contains("reveal")) return;

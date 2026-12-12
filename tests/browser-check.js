@@ -23,7 +23,7 @@ async function checkVersionPage() {
     await new Promise((r) => setTimeout(r, 800));
     const cv = document.getElementById("cv-link")?.getAttribute("href");
     const exists = v.cv ? (await fetch(v.cv, { method: "HEAD" })).ok : false;
-    const wantCv = exists ? v.cv : C.cv;
+    const wantCv = exists ? v.cv : C.cv;   // general page: the CV library
     if (cv !== wantCv) problems.push(`cv link ${cv} != ${wantCv}`);
     if (document.querySelector(".hero__title")?.textContent !== v.heroTitle) problems.push("hero title");
   } else if (note && !note.hidden) problems.push("version note shown on full site");

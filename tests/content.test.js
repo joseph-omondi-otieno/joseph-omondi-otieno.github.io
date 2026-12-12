@@ -67,7 +67,7 @@ test("each version's CV is its own file (a copied cv: line would offer the wrong
     if (!v.cv) continue;
     assert.ok(!seen.has(v.cv), `two versions share the CV file ${v.cv}. Delete the cv: line in the copied version`);
     seen.add(v.cv);
-    assert.ok(v.cv.endsWith(`-${v.id}.pdf`), `version "${v.id}" points at ${v.cv}. Delete that cv: line (the full CV is offered until Claude makes yours)`);
+    assert.match(v.cv, /^assets\/docs\/Joseph_Omondi_Otieno_[A-Za-z_]+_CV\.pdf$/, `version "${v.id}" points at ${v.cv}`);
   }
 });
 
@@ -86,4 +86,14 @@ test("photos with a camera also have their settings (true details only)", () => 
   (CONTENT.photos || []).forEach((p, i) => {
     if (p.camera) assert.ok(p.settings, `photo ${i} "${p.caption}" names a camera but has no settings; take both from the original file or leave both out`);
   });
+});
+
+test("every CV in the library exists, with its preview, and no referee is published", () => {
+  const list = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../assets/docs/cv-list.js"), "utf8").match(/\[[\s\S]*\]/)[0]);
+  assert.equal(list.length, 9);
+  for (const c of list) for (const f of [c.pdf, c.preview]) assert.ok(existsExact(f), f);
+  const data = require("node:fs").readFileSync(require("node:path").join(__dirname, "../tools/cv/data.json"), "utf8");
+  // referee names live outside the repository; compare against them when that file is present
+  const fs = require("node:fs"), file = require("node:path").join(__dirname, "../../private/referees.json");
+  if (fs.existsSync(file)) for (const r of JSON.parse(fs.readFileSync(file, "utf8"))) assert.ok(!data.includes(r.name), "a referee is named in data.json");
 });
