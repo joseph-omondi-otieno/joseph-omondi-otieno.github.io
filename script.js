@@ -10,7 +10,7 @@
   const html = (sel, s) => { const el = $(sel); if (el) el.innerHTML = s; };
 
   /* ----- simple text ----- */
-  document.title = `${C.name} · ${V ? C.heroTitle : C.role}`;
+  document.title = `${C.name} · ${C.heroTitle}`;
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const v = C[el.dataset.bind];
     if (v) el.textContent = v;
@@ -22,12 +22,13 @@
   const items = (C.ticker || []).map((t) => `<span>${esc(t)}<i>▲</i></span>`).join("");
   if (items) html("#ticker", items + items); else $(".ticker")?.remove();
 
-  /* ----- CV + portrait ----- */
+  /* ----- hero words + CVs ----- */
+  $("#hero-lead").textContent = V ? C.intro : C.heroIntro;
+  $("#hero-sign").textContent = V ? C.heroCreds : C.signature;
   const cv = $("#cv-link");
-  if (C.cv) cv.href = C.cv; else cv.remove();
-  html("#portrait", C.portrait
-    ? `<img src="${esc(C.portrait)}" alt="Portrait of ${esc(C.name)}">`
-    : `<div class="initials" aria-hidden="true">${esc(C.initials)}</div>`);
+  if (V) { if (C.cv) { cv.href = C.cv; cv.querySelector("span").textContent = "Download CV"; } else cv.remove(); }
+  else cv.href = C.cruiseCv;
+  document.querySelectorAll("[data-cruise-cv]").forEach((a) => { if (V && V.id !== "stage" && V.id !== "guest") a.remove(); else a.href = RAW.cruiseCv; });
 
   /* ----- social pills (hero) + nav counts ----- */
   const K = C.contact || {};
@@ -55,47 +56,29 @@
   if (!C.aboutPhoto) $("#about-photo")?.remove();
 
   /* ----- key figures ----- */
-  /* each figure gets a small picture that animates in ("results first") */
-  function vizHTML(v) {
-    if (!v) return "";
-    if (v.type === "meter") {
-      const base = Math.min(v.pct, 100) / Math.max(v.pct, 100) * 100;
-      return `<div class="kv kv--meter" aria-hidden="true"><i style="--w:${base}%"></i>${v.pct > 100 ? `<b style="--w:${100 - base}%"></b>` : ""}<em style="left:${base}%">target</em></div>`;
-    }
-    if (v.type === "checks") return `<div class="kv kv--checks" aria-hidden="true">${Array.from({ length: v.total }, (_, i) => `<i class="${i < v.pass ? "ok" : ""}" style="--i:${i}"></i>`).join("")}</div>`;
-    if (v.type === "compare") return `<div class="kv kv--compare" aria-hidden="true"><span><i style="--w:100%"></i><small>Before · ${v.before} ${esc(v.unit || "")}</small></span><span><i class="now" style="--w:${v.after / v.before * 100}%"></i><small>Now · ${v.after} ${esc(v.unit || "")}</small></span></div>`;
-    return `<div class="kv kv--count" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--h:${30 + Math.round(60 * Math.abs(Math.sin(i * 1.7)))}%;--i:${i}"></i>`).join("")}</div>`;
-  }
-  html("#stats", (C.stats || []).map((s, i) => `<div class="kf reveal" style="--d:${i * 90}ms"><dt data-countup="${esc(s.value)}">${esc(s.value)}</dt><dd>${esc(s.label)}</dd>${vizHTML(s.viz)}</div>`).join(""));
+  html("#stats", (C.stats || []).map((s, i) => `<li class="kf reveal" style="--d:${i * 70}ms"><a href="${esc(s.href)}"><b data-countup="${esc(s.value)}">${esc(s.value)}</b><span>${esc(s.label)}</span></a></li>`).join(""));
 
   /* ----- profile ----- */
   html("#about-text", (C.about || []).map((p) => `<p>${esc(p)}</p>`).join(""));
-  html("#expertise-cards", (C.expertise || []).map((e, i) => `
-    <article class="comp reveal">
-      <h3>${esc(e.title)} <small>0${i + 1}</small></h3>
-      <p>${esc(e.summary)}</p>
-      <ul>${e.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-      <div class="tags">${(e.tools || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-    </article>`).join(""));
 
-  /* ----- marble statue (full site only); its plinth words open the versions ----- */
+  /* ----- marble statue (full site only): symbols open sections, plinth words open the versions ----- */
   const ST = C.statue, stEl = $("#statue");
   if (ST && stEl && !V) {
     const words = ST.words || [];
     stEl.innerHTML = `
       <div class="statue__frame">
         <img src="${esc(ST.src)}" alt="${esc(ST.caption)}" loading="lazy" width="880" height="1100">
-        ${words.map((w) => `<a class="statue__hot" href="${esc(w.href)}" style="left:${w.x}%;top:${w.y}%;width:${w.w}%;height:${w.h}%" aria-label="${esc(w.label)}"></a>`).join("")}
+        ${(ST.symbols || []).map((w) => `<a class="statue__hot" href="${esc(w.href)}" style="left:${w.x}%;top:${w.y}%;width:${w.w}%;height:${w.h}%" aria-label="${esc(w.label)}"><span>${esc(w.label)}</span></a>`).join("")}
       </div>
       <figcaption>
         <p class="eyebrow"><span>✦</span> In one picture</p>
         <h3>${esc(ST.title)}</h3>
         <p class="statue__cap">${esc(ST.caption)}</p>
-        <p class="statue__hint">Choose a word on the plinth to see that side of my work:</p>
+        <p class="statue__hint">Select a symbol on the marble to visit that work, or choose a tailored view:</p>
         <div class="statue__words">${words.map((w) => `<a href="${esc(w.href)}">${esc(w.label)}</a>`).join("")}</div>
       </figcaption>`;
     stEl.hidden = false;
-  } else stEl?.remove();
+  } else $("#monument")?.remove();
 
   /* ----- dashboard pieces for each case study ----- */
   const D = C.dashboards || {};
@@ -139,7 +122,7 @@
 
   /* ----- case studies ledger ----- */
   html("#toolkit-list", (C.caseStudies || []).map((t, i) => `
-    <div class="tk">
+    <div class="tk" id="case-${esc(t.code)}">
       <button class="tk__row" aria-expanded="false" aria-controls="tk-${i}">
         <span class="tk__code">${esc(t.code)}</span>
         <span><span class="tk__name">${esc(t.name)}</span><span class="tk__area">${esc(t.area)}</span></span>
@@ -148,16 +131,14 @@
       </button>
       <div class="tk__body" id="tk-${i}" hidden>
         ${dashHTML(t.code)}
-        <div class="cs">
-          <div class="cs__col">
-            <h4>The problem</h4><p>${esc(t.problem)}</p>
-            <h4>What it does</h4><ul class="tk__reports">${(t.does || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-          </div>
-          <div class="cs__col">
-            <h4>Result</h4><p class="cs__result">${esc(t.outcome)}</p>
-            <h4>My role</h4><p>${esc(t.role)}</p>
-          </div>
-        </div>
+        <ol class="cs">
+          ${[["Operational problem", esc(t.problem)], ["My responsibilities", esc(t.role)],
+             ["System and solution", `<ul class="tk__reports">${(t.does || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`],
+             ["Implementation", esc((C.caseMethod?.[t.code] || {}).how)], ["Validation and testing", esc((C.caseMethod?.[t.code] || {}).checked)],
+             ["Measurable result", `<strong class="cs__result">${esc(t.outcome)}</strong>`],
+             ["Supporting evidence", t.exhibit ? "Screenshot below, with names removed." : "The original workbook can be shown at interview, with personal details hidden."]]
+            .map(([k, v]) => `<li><h4>${k}</h4><div>${v}</div></li>`).join("")}
+        </ol>
         ${t.exhibit ? `<figure class="exhibit"><a href="${esc(t.exhibit)}" target="_blank" rel="noopener"><img src="${esc(t.exhibit)}" alt="${esc(t.exhibitCaption)}" loading="lazy"></a><figcaption><b>Exhibit</b> · ${esc(t.exhibitCaption)}</figcaption></figure>` : ""}
       </div>
     </div>`).join(""));
@@ -188,7 +169,7 @@
         <img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w1000" alt="" loading="lazy" onerror="this.remove()">
         <span class="film__play" aria-hidden="true">▶</span>
       </button>
-      <div class="film__meta"><span class="film__no">${String(i + 1).padStart(2, "0")}${f.tag ? ` · ${esc(f.tag)}` : ""}</span><h3>${esc(f.title)}</h3><p>${esc(f.note || "")}</p>
+      <div class="film__meta">${f.role ? `<span class="film__role">My role: ${esc(f.role)}</span>` : ""}<span class="film__no">${String(i + 1).padStart(2, "0")}${f.tag ? ` · ${esc(f.tag)}` : ""}</span><h3>${esc(f.title)}</h3><p>${esc(f.note || "")}</p>
         <a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener">Open in Drive ↗</a></div>
     </article>`).join(""));
   $("#film-list")?.addEventListener("click", (e) => {
@@ -198,7 +179,7 @@
     wrap?.querySelector(".film__meta")?.insertAdjacentHTML("afterbegin", `<p class="film__hint">Press the ▶ inside the player above to start it</p>`);
   });
 
-  html("#further", (C.furtherWork || []).map((f) => `<div class="control"><b class="plain">${esc(f.title)}</b><span>${esc(f.text)}</span><em class="fig">${esc(f.figure)}</em></div>`).join(""));
+  html("#further", (C.furtherWork || []).map((f) => `<div class="control"${/M-Pesa/.test(f.title) ? ' id="mpesa"' : /Budget/.test(f.title) ? ' id="budget"' : ""}><b class="plain">${esc(f.title)}</b><span>${esc(f.text)}</span><em class="fig">${esc(f.figure)}</em></div>`).join(""));
   html("#workbooks-note", esc(C.workbooksNote));
   html("#languages", C.languages ? `<b>Languages:</b> ${esc(C.languages)}` : "");
   $("#toolkit-list").addEventListener("click", (e) => {
@@ -315,6 +296,8 @@
         <p class="role__meta">${esc(x.period)}${live(x) ? ` <span class="live"><span class="dot"></span>Current</span>` : ""}</p>
         <h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p>
         <ul>${(x.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+        ${x.skills ? `<div class="tags">${x.skills.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        ${x.evidence ? `<p class="role__evidence">Evidence: ${x.evidence.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join("")}</p>` : ""}
       </div>`;
   function renderRoles(xp) {
     const box = $("#roles"); if (!box) return;
@@ -395,25 +378,9 @@
   const tick = () => { if (fclock) fclock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Africa/Nairobi", hour: "2-digit", minute: "2-digit" }); };
   tick(); setInterval(tick, 30000);
 
-  /* ----- make the big hero name fill the width exactly ----- */
-  const nameEl = $(".hero__name");
-  function fitName() {
-    if (!nameEl) return;
-    const stacked = getComputedStyle(nameEl).flexDirection === "column";
-    nameEl.style.fontSize = "100px";
-    const words = [...nameEl.children];
-    const widths = words.map((w) => w.getBoundingClientRect().width);
-    const gap = parseFloat(getComputedStyle(nameEl).columnGap) || 0;
-    const natural = stacked ? Math.max(...widths) : widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
-    const avail = nameEl.clientWidth;
-    nameEl.style.fontSize = Math.min(100 * avail / natural * 0.995, 260) + "px";
-  }
-  fitName();
   const navEl = $(".nav");
   const onScroll = () => navEl?.classList.toggle("is-scrolled", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  addEventListener("resize", fitName);
-  document.fonts?.ready.then(fitName);
 
   /* ----- mobile menu ----- */
   const toggle = $(".nav__toggle"), menu = $("#menu");
@@ -433,14 +400,15 @@
   if (V) {
     document.body.dataset.version = V.id;
     const main = $("#main"), contactSec = $("#contact");
-    const ALL = ["profile", "toolkits", "administration", "media", "photography", "films", "experience"];
+    const ALL = ["profile", "toolkits", "administration", "media", "technology", "photography", "films", "experience"];
     const keep = Array.isArray(V.sections) && V.sections.length ? V.sections : ALL;  // a missing list shows everything, never a blank page
-    main.querySelectorAll(":scope > section[id]").forEach((s) => { if (s.id !== "contact" && !keep.includes(s.id)) s.remove(); });
-    keep.forEach((id) => { const s = document.getElementById(id); if (s) main.insertBefore(s, contactSec); });
-    [...keep, "contact"].forEach((id, i) => { const sp = document.querySelector(`#${id} .eyebrow span`); if (sp) sp.textContent = String(i + 1).padStart(2, "0"); });
+    main.querySelectorAll(":scope > section[id]").forEach((s) => { if (ALL.includes(s.id) && !keep.includes(s.id)) s.remove(); });
+    const after = $("#credentials") || contactSec;
+    keep.forEach((id) => { const s = document.getElementById(id); if (s) main.insertBefore(s, after); });
+    $("#monument")?.remove();
     if (!(C.stats || []).length) $(".figures")?.remove();
-    const explore = $('.hero__cta a[href="#toolkits"]');
-    if (explore && keep[0]) explore.setAttribute("href", `#${keep[0]}`);
+    else document.querySelectorAll("#stats a").forEach((a) => { if (!document.getElementById(a.getAttribute("href").slice(1))) a.removeAttribute("href"); });
+    if (keep[0]) $("#explore")?.setAttribute("href", `#${keep[0]}`);
     document.querySelectorAll('a[href^="#"]').forEach((a) => { const h = a.getAttribute("href"); if (h.length > 1 && !document.getElementById(h.slice(1))) a.remove(); });
     const note = $("#version-note");
     if (note) { note.innerHTML = `<div class="wrap"><span>This page is tailored for ${esc(V.label)} roles</span><a href="./">See my full portfolio →</a></div>`; note.hidden = false; }
@@ -449,6 +417,8 @@
       if (!ok) document.querySelectorAll(`a[href="${V.cv}"]`).forEach((a) => a.setAttribute("href", RAW.cv));
     });
   }
+
+  document.querySelectorAll("main > section:not([hidden]) .eyebrow > span:first-child").forEach((sp, i) => (sp.textContent = String(i + 1).padStart(2, "0")));
 
   /* ----- motion design ----- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -542,10 +512,20 @@
     document.querySelectorAll(".reveal, .rise-host").forEach((el) => io.observe(el));
     const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
     const spy = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${en.target.id}`));
+      if (en.isIntersecting) navLinks.forEach((a) => { const on = a.getAttribute("href") === `#${en.target.id}` || (a.dataset.also || "").split(",").includes(en.target.id); a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     }), { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
   } else {
     document.querySelectorAll(".reveal, .rise").forEach((el) => el.classList.add("is-visible"));
   }
+  /* ----- shareable links: content is built by script, so jump again once it exists ----- */
+  function goHash() {
+    const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    const row = el.matches(".tk") ? el.querySelector('.tk__row[aria-expanded="false"]') : null;
+    row?.click();
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  addEventListener("hashchange", goHash);
+  if (location.hash) { goHash(); addEventListener("load", goHash, { once: true }); }
 })();

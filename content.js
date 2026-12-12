@@ -26,10 +26,13 @@ const CONTENT = {
   location: "Kisumu, Kenya",
   portrait: "assets/photos/headshot-cutout.png",   // transparent background version
   cv: "assets/docs/Joseph-Omondi-Otieno-CV.pdf",   // made from cv.html, see README to update it
-  heroTitle: "Bookkeeper & Administrative Secretary",
+  heroTitle: "Operations, Guest Services & Audiovisual Professional",
+  heroIntro: "A Kenyan operations professional with practical experience in administration, financial management, guest relations, ICT and live audiovisual production. Bringing established professional skills to international and shipboard opportunities.",
+  signature: "People. Numbers. Technology.",
+  cruiseCv: "assets/docs/Joseph-Omondi-Otieno-CV-cruise.pdf",
   heroCreds: "CAMS graduate (KASNEB) · Excel & QuickBooks · 7 years at St. Theresa's Cathedral, Kibuye",
   aboutPhoto: "assets/photos/headshot.jpg",
-  availability: "Open to finance & administration roles",
+  availability: "Open to International & Shipboard Opportunities",
 
   /* Headline numbers (hero) */
   /* viz = the small picture under each number:
@@ -38,10 +41,14 @@ const CONTENT = {
        compare → "before" bar vs "after" bar (same unit)
        count   → just the big number counting up */
   stats: [
-    { value: "116%", label: "Roof appeal vs. the KSh 1M target I set", viz: { type: "meter", pct: 116 }, for: ["finance"] },
-    { value: "10 / 10", label: "Ledger integrity checks passing", viz: { type: "checks", pass: 10, total: 10 }, for: ["finance"] },
-    { value: "10 min", label: "Weekly report, down from 30–35", viz: { type: "compare", before: 35, after: 10, unit: "min" }, for: ["finance", "admin"] },
-    { value: "19,017", label: "M-Pesa payments reconciled in 12 months", viz: { type: "count" }, for: ["finance", "admin"] },
+    { value: "19,017", label: "M-Pesa payments reconciled in 12 months", href: "#mpesa", for: ["finance", "admin"] },
+    { value: "KSh 9.05M", label: "Digital payments reconciled in those 12 months", href: "#mpesa", for: ["finance", "admin"] },
+    { value: "10 min", label: "Weekly report, down from 30–35", href: "#case-02", for: ["finance", "admin"] },
+    { value: "116%", label: "Roof appeal against the KSh 1M target I set", href: "#case-06", for: ["finance"] },
+    { value: "43", label: "Market stalls on the rent ledger I built", href: "#case-03", for: ["finance", "admin"] },
+    { value: "~2,000", label: "People attending each Sunday", href: "#entertainment", for: ["stage", "guest", "admin"] },
+    { value: "5", label: "Sunday Masses supported with sound and video", href: "#entertainment", for: ["stage", "it"] },
+    { value: "KSh 8.2M", label: "Annual expenditure budget prepared", href: "#budget", for: ["finance", "admin"] },
   ],
   ticker: [
     "ROOF APPEAL KSh 1,161,928", "TARGET REACHED 116%", "VARIANCE KSh 0",
@@ -55,6 +62,14 @@ const CONTENT = {
     src: "assets/art/marble-statue.jpg",
     title: "Everything I do, in one picture",
     caption: "AI-generated artwork of my five fields: service, administration, finance, media and faith.",
+    symbols: [
+      { label: "Ledger: finance", href: "#finance", x: 13.6, y: 61, w: 22, h: 10 },
+      { label: "Cathedral: administration and community service", href: "#administration", x: 16.5, y: 47, w: 14, h: 14 },
+      { label: "Camera: photography and broadcast", href: "#photography", x: 64, y: 48, w: 11, h: 14 },
+      { label: "Mixing console: audiovisual operations", href: "#entertainment", x: 59.5, y: 63, w: 19, h: 8 },
+      { label: "Handshake: guest relations", href: "#skills", x: 43, y: 76, w: 12, h: 8 },
+      { label: "Scroll: professional journey", href: "#experience", x: 38.6, y: 21, w: 12, h: 13 },
+    ],
     words: [
       { label: "Service", href: "?for=guest", x: 27, y: 87.6, w: 10.9, h: 3 },
       { label: "Administration", href: "?for=admin", x: 38.2, y: 87.6, w: 20.4, h: 3 },
@@ -68,6 +83,7 @@ const CONTENT = {
     "I sit where money, records and people meet. I count every collection myself, bank it, reconcile it against M-Pesa and the bank statement, and report weekly to the Cathedral Administrator, who approves every payment from my figures.",
     "Hand-built documents were slow and easy to get wrong, so I designed a family of Excel toolkits to replace them. I decide what each one must record, check and print; Claude AI writes the formulas and VBA to my specification; I test every result against real cash counts and bank records, and I run them with live data every week.",
     "Alongside finance, I run the cathedral office, which receives visiting bishops, the Apostolic Nuncio and senior government officials, and I have led audio-visual production and ICT for the parish since 2019.",
+    "I am now looking to bring this work to international and shipboard roles. I have completed STCW Basic Safety Training and Security Awareness Training; this will be my first service at sea.",
   ],
 
   /* ---------- 2. CONTACT ---------- */
@@ -160,7 +176,7 @@ const CONTENT = {
         "When something stops working in the parish office, I am the one who fixes it: the computers, the network and the audio-visual equipment.",
         "I studied Linux server administration and took Cisco CCNA coursework, and I started out helping customers with computers at a cyber café. I also design Excel tools that automate the office's work; Claude AI writes the VBA to my specification and I test every result.",
       ],
-      sections: ["profile", "experience", "photography", "toolkits"],
+      sections: ["profile", "experience", "technology", "photography", "toolkits"],
       cv: "assets/docs/Joseph-Omondi-Otieno-CV-it.pdf",
     },
     {
@@ -390,14 +406,6 @@ const CONTENT = {
   ],
   projects: [
     {
-      title: "St. Theresa's Cathedral Website",
-      category: "Web design",
-      image: "assets/projects/cathedral-website.jpg",
-      description: "Designed and built a modern, mobile-friendly website for the cathedral: Mass times, office hours, contacts and directions. I manage it on an ongoing basis.",
-      outcome: "Parishioners find service times and directions on any phone.",
-      link: "https://sttheresascathedralkibuye.org/",
-    },
-    {
       title: "2025–2026 Cathedral Renovation",
       category: "Administration",
       image: "assets/renovation/nave-renovated.jpg",
@@ -430,6 +438,8 @@ const CONTENT = {
   experience: [
     {
       role: "Bookkeeper / Treasurer",
+      skills: ["Cash handling", "Payment reconciliation", "Financial reporting", "Budget preparation", "Excel + VBA"],
+      evidence: [["Finance case studies", "#finance"], ["Roof appeal result", "#case-06"]],
       photo: "assets/career/2023-10-office-door.jpg",   // shown in the Career record panel (optional)
       for: ["finance", "admin"],
       org: "St. Theresa's Cathedral, Kibuye Catholic Church · Kisumu",
@@ -446,29 +456,37 @@ const CONTENT = {
     },
     {
       role: "Administrative Secretary",
+      skills: ["Visitor reception", "Complaint handling", "Correspondence", "Records & registers", "Procurement administration"],
+      evidence: [["Office work in numbers", "#administration"], ["Stall rent ledger", "#case-03"]],
       photo: "assets/career/2023-08-reception-a.jpg",   // shown in the Career record panel (optional)
       for: ["admin", "guest", "finance"],
       org: "St. Theresa's Cathedral, Kibuye Catholic Church · Kisumu",
       period: "Oct 2022 — Present",
       points: [
         "Run the cathedral office for the resident priest; the office receives the Apostolic Nuncio, visiting bishops from Uganda, Rwanda and Nigeria, and senior government officials.",
+        "Run the reception desk, handle enquiries and complaints through to closure, and issue official records and letters.",
         "Moved stall rent from Word into an Excel ledger for 43 stalls with 10 automatic checks, showing the Parish Pastoral Council KSh 1,230,500 of unpaid rent for the first time.",
         "Registered 27 contractor quotations worth KSh 6,902,897 for the 2026 renovation works, each numbered and tracked to payment.",
       ],
     },
     {
       role: "Head of AV / ICT",
+      skills: ["Midas M32", "Live video switching", "OBS", "EasyWorship", "Troubleshooting"],
+      evidence: [["Control room and equipment", "#entertainment"], ["Cathedral website", "#technology"]],
       photo: "assets/av/control-room-old.jpg",   // shown in the Career record panel (optional)
       for: ["stage", "it"],
       org: "St. Theresa's Cathedral, Kibuye Catholic Church · Kisumu",
       period: "Oct 2019 — Present",
       points: [
         "Sole ICT support for the parish office.",
+        "Run sound on a Midas M32 and live video switching, with EasyWorship and OBS for presentation and streaming.",
+        "Trained a colleague to operate the system; maintain cameras, venue cabling and the digital archive.",
         "Lead audio-visual production for five Sunday Masses, including nine months of outdoor worship under tents during the 2025 cathedral construction.",
       ],
     },
     {
       role: "Accounts & ICT duties",
+      skills: ["QuickBooks", "Excel", "Client records"],
       for: ["finance", "it", "admin"],
       org: "Exuviance Professionals · Nairobi",
       period: "Sep 2021 — Feb 2022",
@@ -479,6 +497,8 @@ const CONTENT = {
     },
     {
       role: "Assistant camera operator (freelance)",
+      skills: ["Camera assistance", "Live event capture"],
+      evidence: [["Films", "#films"]],
       photo: "assets/photos/on-set-01.jpg",   // shown in the Career record panel (optional)
       for: ["stage"],
       org: "NewDawn Media Creations · Kisumu",
@@ -489,6 +509,7 @@ const CONTENT = {
     },
     {
       role: "Cyber café attendant",
+      skills: ["Customer service", "ICT help", "Billing records"],
       photo: "assets/career/2018-cyber-cafe.jpg",   // shown in the Career record panel (optional)
       for: ["it", "guest"],
       org: "Harmony Entertainment · Kisumu",
@@ -517,6 +538,97 @@ const CONTENT = {
     { title: "Kenya Certificate of Secondary Education (KCSE)", org: "St. Charles Lwanga Secondary School", period: "2016" },
     { title: "Police Clearance Certificate", org: "Directorate of Criminal Investigations · available on request", period: "Oct 2026" },
   ],
+  /* ---------- SKILLS SHOWCASE ---------- */
+  skillGroups: [
+    { id: "guest", icon: "users", title: "Guest Relations & Front Office",
+      items: ["Visitor reception", "Customer service", "Complaint handling", "Professional communication", "Service recovery"],
+      story: "I run the reception and secretary's desk of a cathedral office, receiving everyone from parishioners to visiting bishops and the Apostolic Nuncio, and following requests through until they are closed.",
+      links: [["Experience", "#experience"], ["Office work", "#administration"]] },
+    { id: "ops", icon: "briefcase", title: "Operations & Administration",
+      items: ["Office operations", "Document management", "Stakeholder coordination", "Procurement administration", "Operational reporting"],
+      story: "Announcements, minutes, registers, sacrament files and contractor quotations: 27 quotations worth KSh 6.9M registered and tracked to payment.",
+      links: [["Administration", "#administration"], ["Quotations system", "#case-07"]] },
+    { id: "finance", icon: "chart", title: "Finance & Reporting",
+      items: ["Cash handling", "Payment reconciliation", "Financial reporting", "Budget preparation", "Excel-based financial systems", "QuickBooks"],
+      story: "I count and bank the parish's cash, reconcile it against M-Pesa and the bank, and prepare all of its financial reports.",
+      links: [["Case studies", "#finance"], ["M-Pesa reconciliation", "#mpesa"]] },
+    { id: "ict", icon: "monitor", title: "ICT & Digital Solutions",
+      items: ["Networking", "Hardware and software troubleshooting", "Website development", "Digital workflow improvement", "AI-assisted systems implementation"],
+      story: "Sole ICT support for the parish office since 2019. I built the cathedral website and turned manual documents into Excel systems, using AI tools to my specification and testing every result.",
+      links: [["Cathedral website", "#technology"], ["Toolkits", "#toolkits"]] },
+    { id: "av", icon: "video", title: "Live AV & Broadcast",
+      items: ["Midas M32", "PTZ camera operation", "Live video switching", "OBS", "EasyWorship", "LED displays", "Technical installation and maintenance"],
+      story: "Sound and video for five Sunday Masses and major celebrations, including nine months outdoors under tents during the 2025 construction.",
+      links: [["Control room", "#entertainment"], ["Films", "#films"]] },
+    { id: "media", icon: "camera", title: "Photography & Media",
+      items: ["Photography", "Videography", "Canon cameras", "Adobe Lightroom", "Adobe After Effects", "Visual storytelling"],
+      story: "Church photographer for St. Theresa's Cathedral, and assistant camera operator on live liturgical events in 2022.",
+      links: [["Photography", "#photography"], ["Films", "#films"]] },
+    { id: "sea", icon: "anchor", title: "Maritime Readiness",
+      items: ["STCW Basic Safety Training", "Security Awareness Training", "Continuous Discharge Certificate", "Seafarer's Medical Certificate"],
+      story: "Trained and documented for a first contract at sea. My experience so far is on land.",
+      links: [["Credentials", "#credentials"]] },
+  ],
+
+  /* ---------- CASE STUDY METHOD (keyed like dashboards) ---------- */
+  caseMethod: {
+    "01": { how: "One Excel workbook with VBA entry forms. Claude AI wrote the formulas and code to my specification.", checked: "Checks run before every report; they caught 16 lines already recorded in the stipend. I test results against cash counts and bank records." },
+    "02": { how: "Linked weekly tabs feeding a monthly summary.", checked: "Cash at hand must agree with my own count, and a completeness check must read zero." },
+    "03": { how: "A double-entry style ledger in Excel built from the old Word records.", checked: "10 tie-out checks build every figure two ways." },
+    "04": { how: "Pre-dated count sheets feeding one self-rewriting report.", checked: "Each month's count is matched to the bank deposit and marked reconciled or not." },
+    "05": { how: "Both accounts laid out line by line through December, with actuals posted monthly.", checked: "Actuals come from the statements, stipend schedule and stall ledger; formula errors were fixed as found." },
+    "06": { how: "Mass-by-mass entry feeding the registers and a dashboard driven by two inputs.", checked: "A variance line must read nil before any report." },
+    "07": { how: "A VBA register with numbering, search and print to PDF.", checked: "An arithmetic check flags any quantity × rate mismatch." },
+    "08": { how: "A monthly Excel schedule of bills, pay and statutory lines.", checked: "Every paid line is traced to its cheque." },
+  },
+
+  /* ---------- AV & BROADCAST ---------- */
+  avSkills: ["Control room operations", "Live sound mixing", "Midas M32", "PTZ camera systems", "Live video switching", "OBS livestreaming", "EasyWorship", "LED display management", "Motion graphics", "Equipment installation", "Signal cabling", "Technical troubleshooting", "Outdoor AV production", "Training colleagues"],
+  avRoles: ["Broadcast AV Technician", "Video Technician", "Stage Crew", "Entertainment Technician", "Audio Technician", "Photography & Media"],
+  showreel: "",   // a YouTube video id; the showreel block stays hidden on the live site until this is filled
+
+  /* ---------- CATHEDRAL WEBSITE ---------- */
+  website: {
+    title: "St. Theresa's Cathedral, Kibuye Catholic Church",
+    status: "Live and maintained",
+    summary: "The cathedral's public website, so parishioners and visitors can find Mass schedules, the parish office, contacts and directions on any phone.",
+    url: "https://sttheresascathedralkibuye.org/",
+    desktop: "assets/projects/cathedral-website.jpg",
+    mobile: "assets/projects/cathedral-website-mobile.jpg",
+    offers: ["Public Mass schedules", "Parish office information", "Contact details", "Directions", "Responsive on phone and desktop", "Ongoing improvements"],
+    work: [["Requirements", "Agreed what parishioners need to find"], ["Design", "Planned the pages and look"], ["Build", "AI-assisted development"], ["Test", "Checked on phones and desktop"], ["Deploy", "Published to its own domain"], ["Maintain", "Ongoing updates"]],
+  },
+
+  /* ---------- CREDENTIALS (never add certificate or ID numbers) ---------- */
+  credentials: [
+    { group: "Maritime", items: [
+      { title: "STCW Basic Safety Training for Seafarers", org: "Kenya Maritime Authority · trained at Kenya Railways Marine School, Kisumu", when: "Issued 17 November 2026" },
+      { title: "Security Awareness Training for Seafarers", org: "STCW Regulation VI/6", when: "Issued 17 November 2026" },
+      { title: "Seafarer's Medical Certificate", org: "Held", when: "Issued 26 October 2026 · valid to 25 October 2028" },
+      { title: "Continuous Discharge Certificate (CDC)", org: "Seaman's Book", when: "In hand" },
+    ] },
+    { group: "Professional training", items: [
+      { title: "Certificate in Accounting and Management Skills (CAMS), Graduate", org: "KASNEB", when: "Level I May 2021 · Level II April 2022" },
+      { title: "Cisco Networking Academy: CCNA Routing & Switching, three modules (coursework)", org: "KCA University, Kisumu", when: "2018–19" },
+      { title: "Operating Systems using Linux Server Environment", org: "East Africa Institute of Certified Studies", when: "2021" },
+      { title: "Kenya Certificate of Secondary Education", org: "St. Charles Lwanga Secondary School", when: "2016" },
+    ] },
+    { group: "Available on request", items: [
+      { title: "Police Clearance Certificate", org: "Directorate of Criminal Investigations", when: "October 2026" },
+      { title: "Passport", org: "Kenyan", when: "Valid to 2030" },
+    ] },
+  ],
+
+  /* ---------- FIELD NOTES ----------
+     Publish an entry by adding { date: "1 January 2027", title: "...", text: "..." } to notes.
+     The section stays hidden until there is one. Drafts show only in the local preview. */
+  notes: [],
+  noteDrafts: [
+    { title: "Financial workflow improvements", text: "Draft outline: the old way, what changed, what it saves." },
+    { title: "Lessons from nine months of worship under tents", text: "Draft outline: the problem, the setup, what I would do again." },
+    { title: "Preparing for a first contract at sea", text: "Draft outline: training, documents, what I learned." },
+  ],
+
   languages: "English, Kiswahili, Dholuo",
 };
 

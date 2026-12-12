@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://josex-i.github.io/sitemap.xml
+Sitemap: https://joseph-omondi-otieno.github.io/sitemap.xml

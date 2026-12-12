@@ -4,13 +4,12 @@ async function checkVersionPage() {
   const C = window.CONTENT || CONTENT, problems = [];
   const id = (new URLSearchParams(location.search).get("for") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   const v = (C.versions || []).find((x) => x.id === id) || null;
-  const ALL = ["profile", "toolkits", "administration", "media", "photography", "films", "experience"];
+  const ALL = ["profile", "toolkits", "administration", "media", "technology", "photography", "films", "experience"];
   const shown = [...document.querySelectorAll("main > section[id]")].map((s) => s.id).filter((s) => ALL.includes(s));
-  const want = v ? v.sections : ALL;
+  const want = v ? v.sections : ["experience", ...ALL.filter((s) => s !== "experience")];
   if (JSON.stringify(shown) !== JSON.stringify(want)) problems.push(`sections ${shown} != ${want}`);
-  const nums = shown.map((s) => document.querySelector(`#${s} .eyebrow span`)?.textContent.trim());
-  const expectNums = v ? shown.map((_, i) => String(i + 1).padStart(2, "0")) : null;
-  if (expectNums && JSON.stringify(nums) !== JSON.stringify(expectNums)) problems.push(`eyebrow numbers ${nums}`);
+  const nums = shown.map((s) => document.querySelector(`#${s} .eyebrow span:first-child`)?.textContent.trim());
+  if (nums.some((n, i) => i && +n <= +nums[i - 1])) problems.push(`eyebrow numbers out of order ${nums}`);
   for (const a of document.querySelectorAll('a[href^="#"]')) {
     const h = a.getAttribute("href");
     if (h.length > 1 && !document.getElementById(h.slice(1))) problems.push(`dead link ${h} (${a.textContent.trim()})`);
@@ -32,7 +31,7 @@ async function checkVersionPage() {
   return { version: v ? v.id : "full", ok: problems.length === 0, problems };
 }
 
-// Statue panel: full site shows it with 5 hotspots + 5 buttons; versions hide it.
+// Statue panel: full site shows it with 6 symbol hotspots + 5 buttons; versions hide it.
 async function checkStatue() {
   const problems = [], v = document.body.dataset.version;
   const fig = document.getElementById("statue");
@@ -43,9 +42,10 @@ async function checkStatue() {
   await Promise.race([new Promise((r) => (img.complete ? r() : (img.onload = r))), new Promise((r) => setTimeout(r, 4000))]);
   if (!(img.naturalWidth > 0)) problems.push("image not loaded");
   const want = ["?for=guest", "?for=admin", "?for=finance", "?for=stage", "#photography"];
+  const symbols = ["#finance", "#administration", "#photography", "#entertainment", "#skills", "#experience"];
   const hot = [...fig.querySelectorAll(".statue__hot")].map((a) => a.getAttribute("href"));
   const btn = [...fig.querySelectorAll(".statue__words a")].map((a) => a.getAttribute("href"));
-  if (JSON.stringify(hot) !== JSON.stringify(want)) problems.push(`hotspots ${hot}`);
+  if (JSON.stringify(hot) !== JSON.stringify(symbols)) problems.push(`hotspots ${hot}`);
   if (JSON.stringify(btn) !== JSON.stringify(want)) problems.push(`buttons ${btn}`);
   const cap = "AI-generated artwork of my five fields: service, administration, finance, media and faith.";
   if (fig.querySelector("figcaption .statue__cap")?.textContent.trim() !== cap) problems.push("caption");
@@ -97,7 +97,8 @@ async function checkRoles(w = window) {
 // Web & photography: intro line, details strip on each photo, touch screens always show it, lightbox caption.
 async function checkPhotos(w = window) {
   const d = w.document, problems = [], C = w.CONTENT || CONTENT;
-  const intro = "Church photographer for St. Theresa's Cathedral · shooting on a Canon EOS R100 since August 2025.";
+  const intro = C.photographyIntro;
+  if (!d.getElementById("photography")) return { ok: true, problems: [] };
   if (d.getElementById("photo-intro")?.textContent.trim() !== intro) problems.push("intro line");
   const btns = [...d.querySelectorAll("#gallery button")];
   btns.forEach((b, i) => {

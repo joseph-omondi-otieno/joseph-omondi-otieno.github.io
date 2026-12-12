@@ -8,7 +8,7 @@ const CONTENT = require("../content.js");
 const { filterContent, FILTERED_KEYS } = require("../versions.js");
 
 const root = path.join(__dirname, "..");
-const SECTIONS = ["profile", "toolkits", "administration", "media", "photography", "films", "experience"];
+const SECTIONS = ["profile", "toolkits", "administration", "media", "photography", "films", "experience", "technology"];
 const versions = CONTENT.versions || [];
 const ids = versions.map((v) => v.id);
 // Windows ignores capital letters in file names; GitHub Pages does not. Check every part's exact spelling.
