@@ -322,13 +322,22 @@ const CONTENT = {
 
   /* ---------- FILMS (Google Drive videos; each must be shared as "Anyone with the link") ---------- */
   filmsPitch: "Event and feature films I've worked on, in sport, education and health, made for the people who couldn't be in the room.",
+  /* For one-press playback a film needs `src`: the web address of its MP4 copy.
+     `file` is the copy made by tools/video, used only in the preview on this computer. */
   films: [
-    { id: "1Et_isAUNUVD9XtQwAe4Kb1ncZnZJMY8Y", title: "The Upriser", note: "Taekwondo tournament coverage", tag: "Sport" },
-    { id: "1N41iroiaGLKeuxLlFVFPzeQcSH9mu18J", title: "St. Charles Lwanga Secondary School", note: "School feature", tag: "Education" },
-    { id: "1egX0rsHbaJr1X_xFKYcUoyRNUpqpLumt", title: "Jaramogi Oginga Odinga Teaching & Referral Hospital", note: "Hospital feature", tag: "Health" },
-    { id: "1zbABeFptYYnKGIXN2BUfbIi3VPS_qVpW", title: "New Year Countdown", note: "Motion graphics rendered for the cathedral's LED screen, customized from an After Effects template", tag: "Motion graphics", role: "Motion graphics customisation" },
+    { id: "1Et_isAUNUVD9XtQwAe4Kb1ncZnZJMY8Y", src: "", file: "upriser.mp4", poster: "assets/films/upriser.jpg", preview: "assets/films/upriser-preview.mp4", duration: "6:59", title: "The Upriser", note: "Taekwondo tournament coverage", tag: "Sport" },
+    { id: "1N41iroiaGLKeuxLlFVFPzeQcSH9mu18J", src: "", file: "st-charles.mp4", poster: "assets/films/st-charles.jpg", preview: "assets/films/st-charles-preview.mp4", duration: "22:15", title: "St. Charles Lwanga Secondary School", note: "School feature", tag: "Education" },
+    { id: "1egX0rsHbaJr1X_xFKYcUoyRNUpqpLumt", src: "", file: "jaramogi.mp4", poster: "assets/films/jaramogi.jpg", preview: "assets/films/jaramogi-preview.mp4", duration: "16:20", title: "Jaramogi Oginga Odinga Teaching & Referral Hospital", note: "Hospital feature", tag: "Health" },
+    { id: "1zbABeFptYYnKGIXN2BUfbIi3VPS_qVpW", src: "", file: "countdown.mp4", poster: "assets/films/countdown.jpg", preview: "assets/films/countdown-preview.mp4", duration: "1:10", title: "New Year Countdown", note: "Motion graphics rendered for the cathedral's LED screen, customized from an After Effects template", tag: "Motion graphics", role: "Motion graphics customisation" },
     // "A Day at the Control Room" (1O-bhisCOPm2gfn5RqNdrbpOCBdfloIe1) waits here until it's shared
     // as "Anyone with the link" in Google Drive — add its line back once that's done.
+  ],
+
+  filmCrafts: [
+    { icon: "camera", title: "Camera operation", text: "Event and live coverage" },
+    { icon: "layers", title: "Live production", text: "Switching between camera feeds" },
+    { icon: "monitor", title: "Screen graphics", text: "Countdowns for the LED screen" },
+    { icon: "video", title: "Livestreaming", text: "Masses and major events, with OBS" },
   ],
 
   furtherWork: [

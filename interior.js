@@ -88,43 +88,8 @@
       <div class="study__photos">${R.photos.map((p) => `<figure>${shot("renovation", p.src, capOf(p))}<figcaption>${esc(p.caption)}${camLine(p) ? `<small>${esc(camLine(p))}</small>` : ""}</figcaption></figure>`).join("")}</div>
     </article>`);
 
-  /* ---------- screening room ---------- */
-  const films = C.films || [];
-  const thumb = (f) => f.poster || (f.youtube ? `https://i.ytimg.com/vi/${encodeURIComponent(f.youtube)}/hqdefault.jpg` : `https://drive.google.com/thumbnail?id=${encodeURIComponent(f.id)}&sz=w1280`);
-  const oneClick = (f) => Boolean(f.src || f.youtube);
-  if (films.length) {
-    html("#screening", `
-      <div class="screen">
-        <div class="screen__stage" id="stage"></div>
-        <div class="screen__info" id="screen-info" aria-live="polite"></div>
-      </div>
-      <ul class="reel" aria-label="Films">${films.map((f, i) => `<li><button type="button" data-i="${i}" aria-pressed="false">
-        <span class="reel__still"><img src="${esc(thumb(f))}" alt="" loading="lazy" onerror="this.remove()"></span>
-        <span class="reel__cat">${esc(f.tag || "")}</span><span class="reel__title">${esc(f.title)}</span></button></li>`).join("")}</ul>`);
-    let cur = 0;
-    const stage = $("#stage");
-    const select = (i) => {
-      cur = i; const f = films[i];
-      $$(".reel button").forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      stage.innerHTML = `<button type="button" class="screen__play" aria-label="Play ${esc(f.title)}"><img src="${esc(thumb(f))}" alt="" loading="lazy" onerror="this.remove()"><span class="screen__btn" aria-hidden="true"></span></button>`;
-      html("#screen-info", `<p class="screen__cat">${esc(f.tag || "Film")}</p><h3>${esc(f.title)}</h3><p>${esc(f.note || "")}</p>
-        ${f.role ? `<p class="screen__role"><b>My role</b> ${esc(f.role)}</p>` : ""}
-        <p class="screen__actions"><button type="button" class="btn btn--ghost" id="screen-full">Fullscreen</button>
-        ${f.id ? `<a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener">Open in Google Drive ↗</a>` : ""}</p>
-        ${oneClick(f) ? "" : `<p class="screen__hint">This film streams from Google Drive, which asks for a second press on its own play button. If it does not start, open it in Google Drive.</p>`}`);
-    };
-    const play = () => {
-      const f = films[cur];
-      stage.innerHTML = f.src ? `<video src="${esc(f.src)}" controls autoplay playsinline></video>`
-        : `<iframe src="${f.youtube ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtube)}?autoplay=1` : `https://drive.google.com/file/d/${encodeURIComponent(f.id)}/preview`}" allow="autoplay; fullscreen" allowfullscreen title="Player: ${esc(f.title)}"></iframe>`;
-    };
-    stage.addEventListener("click", (e) => { if (e.target.closest(".screen__play")) play(); });
-    $("#screening").addEventListener("click", (e) => {
-      const b = e.target.closest(".reel button"); if (b) select(+b.dataset.i);
-      if (e.target.closest("#screen-full")) { if ($(".screen__play", stage)) play(); (stage.requestFullscreen || stage.webkitRequestFullscreen)?.call(stage); }
-    });
-    select(0);
-  }
+  /* what I do on a production (the player itself is in player.js) */
+  html("#film-crafts", (C.filmCrafts || []).map((c) => `<li>${icon(c.icon)}<span><b>${esc(c.title)}</b><span>${esc(c.text)}</span></span></li>`).join(""));
 
   /* ---------- photo collections ---------- */
   const photos = C.photos || [];
