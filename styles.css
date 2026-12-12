@@ -108,7 +108,6 @@ p { margin: 0 0 var(--s2); }
 .hero__slot { align-self: end; height: calc(100% - var(--nav) + 26px); min-height: 360px; margin-right: 9%; cursor: crosshair; }
 .hero__status { display: inline-flex; align-items: center; margin: 0 0 .9rem; font-size: .86rem; color: var(--ivory); background: rgba(22, 12, 6, .72); border: 1px solid var(--gold); border-radius: 999px; padding: .45rem 1.1rem; }
 .hero__status .dot { background: #8fdc4a; box-shadow: 0 0 10px #8fdc4a; }
-@media (min-width: 1500px) { .hero__status { position: absolute; z-index: 2; margin: 0; top: calc(var(--nav) + 8px); right: max(1.25rem, calc((100% - 1600px) / 2)); } }
 @media (min-width: 960px) and (max-width: 1179px) { .hero__kicker { letter-spacing: .14em; } .hero__cta { gap: .7rem; flex-wrap: nowrap; } .hero__cta .btn { min-height: 48px; padding-inline: 1.1rem; font-size: .9rem; white-space: nowrap; } }
 @media (max-width: 959px) {
   .hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -472,10 +471,19 @@ p { margin: 0 0 var(--s2); }
   .hero__kicker { font-size: .9rem; } .hero__name { font-size: 5.6rem; } .hero__title { font-size: 2.45rem; }
   .hero__quote { max-width: 44rem; } .hero__lead { font-size: 1.3rem; } .hero__sign { font-size: 2rem; }
   .hero__cta .btn { min-height: 66px; font-size: 1.2rem; padding-inline: 2.4rem; }
-  .hero__status { font-size: 1.05rem; right: 2rem; }
+  .hero__status { font-size: 1.05rem; }
   .showcase { max-width: 1680px; }
   .showcase__title { font-size: 1.8rem; }
   .skill { font-size: 1.12rem; } .skill .ico { width: 3rem; height: 3rem; }
   .keyfigs { max-width: 1780px; } .kf .ico { width: 2.5rem; height: 2.5rem; } .kf b { font-size: 2rem; } .kf span { font-size: .88rem; }
 }
 @media (min-width: 1280px) { .hero__slot { margin-right: 14%; } }
+
+/* ---------- studio portrait: the photo stays still and clear; the gold squares live behind it ---------- */
+.hero__canvas { z-index: 1; }
+.hero__text { position: relative; z-index: 3; }
+.hero__slot { position: relative; z-index: 2; cursor: default; }
+.hero__slot img { position: absolute; bottom: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); pointer-events: none; user-select: none;
+  filter: drop-shadow(0 -1px 1px rgba(255, 224, 160, .6)) drop-shadow(0 0 28px rgba(233, 174, 72, .42)); }
+@media (min-width: 1280px) { .hero__slot { margin-right: 6%; } }
+@media (min-width: 960px) { .hero__slot { height: calc(100% - var(--nav) + 2px); } }

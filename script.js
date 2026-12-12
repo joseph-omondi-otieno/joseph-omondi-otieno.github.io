@@ -56,7 +56,7 @@
   if (!C.aboutPhoto) $("#about-photo")?.remove();
 
   /* ----- key figures ----- */
-  html("#stats", (C.stats || []).map((s, i) => `<li class="kf reveal" style="--d:${i * 70}ms"><a href="${esc(s.href)}"><svg class="ico" aria-hidden="true"><use href="#i-${esc(s.icon || "trend")}"/></svg><b>${esc(s.value)}</b><span>${esc(s.label)}</span></a></li>`).join(""));
+  html("#stats", (C.stats || []).map((s) => `<li class="kf"><a href="${esc(s.href)}"><svg class="ico" aria-hidden="true"><use href="#i-${esc(s.icon || "trend")}"/></svg><b>${esc(s.value)}</b><span>${esc(s.label)}</span></a></li>`).join(""));
 
   /* ----- profile ----- */
   html("#about-text", (C.about || []).map((p) => `<p>${esc(p)}</p>`).join(""));

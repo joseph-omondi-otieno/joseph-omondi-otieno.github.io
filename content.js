@@ -24,7 +24,7 @@ const CONTENT = {
     "I count the parish's cash, prepare all of its financial reports and design the Excel toolkits that keep the figures right. " +
     "CAMS graduate (KASNEB) with QuickBooks experience.",
   location: "Kisumu, Kenya",
-  portrait: "assets/photos/portrait-cutout.png",   // transparent background version
+  portrait: "assets/photos/portrait-studio.webp",   // transparent background version
   cv: "assets/docs/Joseph-Omondi-Otieno-CV.pdf",   // made from cv.html, see README to update it
   heroTitle: "Operations, Guest Services & Audiovisual Professional",
   heroIntro: "A Kenyan operations professional with practical experience in administration, financial management, guest relations, ICT and live audiovisual production. Bringing established professional skills to international and shipboard opportunities.",
