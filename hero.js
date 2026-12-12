@@ -14,14 +14,7 @@
   const tickClock = () => { if (clock) clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Nairobi" }) + " EAT"; };
   tickClock(); setInterval(tickClock, 30000);
 
-  // dark to light: walnut, bronze, metallic gold, champagne, ivory
-  const RAMP = [[0, 74, 48, 31], [0.3, 146, 116, 84], [0.58, 201, 164, 92], [0.8, 216, 195, 154], [1, 244, 237, 225]];
   const GLOW = "233,174,72";
-  function tone(l) {
-    let i = 1; while (i < RAMP.length - 1 && l > RAMP[i][0]) i++;
-    const a = RAMP[i - 1], b = RAMP[i], k = Math.min(1, Math.max(0, (l - a[0]) / (b[0] - a[0])));
-    return `rgb(${(a[1] + (b[1] - a[1]) * k) | 0},${(a[2] + (b[2] - a[2]) * k) | 0},${(a[3] + (b[3] - a[3]) * k) | 0})`;
-  }
 
   let W = 0, H = 0, tiles = [], ripples = [], mouse = { x: -9999, y: -9999 }, running = false, visible = true, last = 0, calm = 0;
   const img = new Image();
@@ -38,30 +31,53 @@
     const hr = hero.getBoundingClientRect(), sr = slot.getBoundingClientRect();
     const scale = Math.min(sr.width / img.width, sr.height / img.height);
     const pw = img.width * scale, ph = img.height * scale;
-    const cell = Math.max(4, ph / (W < 760 ? 72 : 100));
+    const cell = Math.max(3, Math.round(ph / (lowPower ? 130 : 190)));   // whole pixels keep the grid even
     const cols = Math.max(1, Math.round(pw / cell)), rows = Math.max(1, Math.round(ph / cell));
-    const ox = sr.left - hr.left + (sr.width - cols * cell) / 2, oy = sr.bottom - hr.top - rows * cell;
+    const ox = Math.round(sr.left - hr.left + (sr.width - cols * cell) / 2), oy = Math.round(sr.bottom - hr.top - rows * cell);
 
     const off = document.createElement("canvas");
     off.width = cols; off.height = rows;
     const o = off.getContext("2d", { willReadFrequently: true });
+    o.imageSmoothingQuality = "high";
+    o.filter = "contrast(1.08) saturate(1.1)";
     o.drawImage(img, 0, 0, cols, rows);
     const px = o.getImageData(0, 0, cols, rows).data;
-    const lum = (i) => (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
-    let lo = 1, hi = 0;
-    for (let i = 0; i < px.length; i += 4) if (px[i + 3] >= 110) { const v = lum(i); lo = Math.min(lo, v); hi = Math.max(hi, v); }
-    const span = Math.max(0.05, hi - lo), instant = reduce || document.hidden;
+    const solid = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && px[(y * cols + x) * 4 + 3] >= 120;
+    const instant = reduce || document.hidden;
+    const make = (hx, hy, s, c, extra) => ({ hx, hy, s, c,
+      x: instant ? hx : hx + (Math.random() - 0.5) * 260, y: instant ? hy : hy + (Math.random() - 0.5) * 260,
+      vx: 0, vy: 0, k: 0.035 + Math.random() * 0.045, p: Math.random() * 6.283, g: 0, ...extra });
+    const warm = (v, gain, lift) => Math.max(0, Math.min(255, Math.round(v * gain + lift)));
+    const deep = (x, y, n) => solid(x - n, y) && solid(x + n, y) && solid(x, y - n) && solid(x - n, y - n) && solid(x + n, y - n);
 
     tiles = [];
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const i = (y * cols + x) * 4;
-      if (px[i + 3] < 110) continue;
-      const l = Math.pow((lum(i) - lo) / span, 0.85);
-      const hx = ox + x * cell, hy = oy + y * cell;
-      tiles.push({
-        hx, hy, x: instant ? hx : hx + (Math.random() - 0.5) * 260, y: instant ? hy : hy + (Math.random() - 0.5) * 260,
-        vx: 0, vy: 0, s: cell * (0.52 + 0.38 * l), c: tone(l), k: 0.035 + Math.random() * 0.045, p: Math.random() * 6.283, g: 0,
-      });
+    const rights = [];
+    for (let y = 0; y < rows; y++) {
+      let right = -1;
+      for (let x = 0; x < cols; x++) {
+        if (!solid(x, y)) continue;
+        right = x;
+        const i = (y * cols + x) * 4, hx = ox + x * cell, hy = oy + y * cell;
+        const fade = Math.min(1, (rows - y) / (rows * 0.09));                 // melt into the bands below
+        const rim = !deep(x, y, 1);
+        const near = !rim && !deep(x, y, 3);
+        // the face is drawn solid, like the photo; the edges and shoulders break into separate squares
+        const face = !rim && !near && deep(x, y, 6) && y < rows * 0.74;
+        let r = warm(px[i], 1.03, 0), g = warm(px[i + 1], 0.93, -3), b = warm(px[i + 2], 0.83, -5);
+        if (near) { r = warm(r, 0.5, 118); g = warm(g, 0.5, 76); b = warm(b, 0.5, 18); }
+        const c = rim ? (Math.random() < 0.3 ? "rgb(255,224,150)" : "rgb(242,180,70)") : `rgb(${r},${g},${b})`;
+        tiles.push(make(hx, hy, face ? cell : cell - 1, c, { a: fade, back: face ? 0 : cell, still: face, rim: rim && fade > 0.5 && (x + y) % 2 === 0 }));
+      }
+      if (right >= 0) rights.push([right, y]);
+    }
+    // loose squares lifting away from the right-hand side
+    const count = W < 760 ? 70 : 190;
+    for (let n = 0; n < count && rights.length; n++) {
+      const [x, y] = rights[Math.floor(Math.pow(Math.random(), 1.4) * rights.length * 0.8)];
+      const d = Math.pow(Math.random(), 1.8);
+      const size = cell * (0.9 + Math.random() * 1.8 * (1 - d * 0.6));
+      tiles.push(make(ox + (x + 2 + d * cols * 0.24) * cell, oy + (y - Math.random() * 6) * cell, size,
+        Math.random() < 0.25 ? "rgb(255,222,140)" : "rgb(232,160,52)", { a: 0.9 - d * 0.7 }));
     }
     calm = 0;
     draw(0);
@@ -71,10 +87,15 @@
     ctx.clearRect(0, 0, W, H);
     const drift = reduce || lowPower ? 0 : 0.6;
     for (const t of tiles) {
-      const x = t.x + (drift && Math.sin(now / 1400 + t.p) * drift), y = t.y + (drift && Math.cos(now / 1700 + t.p) * drift);
+      const sway = t.still ? 0 : drift;   // solid tiles stay put so no seams open in the face
+      const x = t.x + (sway && Math.sin(now / 1400 + t.p) * sway), y = t.y + (sway && Math.cos(now / 1700 + t.p) * sway);
+      if (t.rim) { ctx.globalAlpha = 0.13; ctx.fillStyle = `rgb(${GLOW})`; ctx.fillRect(x - t.s, y - t.s, t.s * 3, t.s * 3); }
+      ctx.globalAlpha = t.a;
+      if (t.back) { ctx.fillStyle = "rgb(58,28,12)"; ctx.fillRect(x, y, t.back, t.back); }
       ctx.fillStyle = t.c; ctx.fillRect(x, y, t.s, t.s);
-      if (t.g > 0.02) { ctx.fillStyle = `rgba(${GLOW},${t.g.toFixed(2)})`; ctx.fillRect(x, y, t.s, t.s); }
+      if (t.g > 0.02) { ctx.fillStyle = `rgba(${GLOW},${(t.g * 0.8).toFixed(2)})`; ctx.fillRect(x, y, t.s, t.s); }
     }
+    ctx.globalAlpha = 1;
     ctx.lineWidth = 1.2;
     for (const r of ripples) { ctx.strokeStyle = `rgba(${GLOW},${(0.5 * (1 - r.r / 260)).toFixed(2)})`; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.283); ctx.stroke(); }
   }

@@ -24,7 +24,7 @@ const CONTENT = {
     "I count the parish's cash, prepare all of its financial reports and design the Excel toolkits that keep the figures right. " +
     "CAMS graduate (KASNEB) with QuickBooks experience.",
   location: "Kisumu, Kenya",
-  portrait: "assets/photos/headshot-cutout.png",   // transparent background version
+  portrait: "assets/photos/portrait-cutout.png",   // transparent background version
   cv: "assets/docs/Joseph-Omondi-Otieno-CV.pdf",   // made from cv.html, see README to update it
   heroTitle: "Operations, Guest Services & Audiovisual Professional",
   heroIntro: "A Kenyan operations professional with practical experience in administration, financial management, guest relations, ICT and live audiovisual production. Bringing established professional skills to international and shipboard opportunities.",
@@ -41,14 +41,14 @@ const CONTENT = {
        compare → "before" bar vs "after" bar (same unit)
        count   → just the big number counting up */
   stats: [
-    { value: "19,017", label: "M-Pesa payments reconciled in 12 months", href: "#mpesa", for: ["finance", "admin"] },
-    { value: "KSh 9.05M", label: "Digital payments reconciled in those 12 months", href: "#mpesa", for: ["finance", "admin"] },
-    { value: "10 min", label: "Weekly report, down from 30–35", href: "#case-02", for: ["finance", "admin"] },
-    { value: "116%", label: "Roof appeal against the KSh 1M target I set", href: "#case-06", for: ["finance"] },
-    { value: "43", label: "Market stalls on the rent ledger I built", href: "#case-03", for: ["finance", "admin"] },
-    { value: "~2,000", label: "People attending each Sunday", href: "#entertainment", for: ["stage", "guest", "admin"] },
-    { value: "5", label: "Sunday Masses supported with sound and video", href: "#entertainment", for: ["stage", "it"] },
-    { value: "KSh 8.2M", label: "Annual expenditure budget prepared", href: "#budget", for: ["finance", "admin"] },
+    { icon: "coins", value: "KSh 9.05M", label: "Reconciled digital payments", href: "#mpesa", for: ["finance", "admin"] },
+    { icon: "layers", value: "19,017", label: "Payments reconciled", href: "#mpesa", for: ["finance", "admin"] },
+    { icon: "users", value: "~2,000", label: "People attending each Sunday", href: "#entertainment", for: ["stage", "guest", "admin"] },
+    { icon: "calendar", value: "43", label: "Stall units on the rent ledger", href: "#case-03", for: ["finance", "admin"] },
+    { icon: "trend", value: "116%", label: "Fundraising target achieved", href: "#case-06", for: ["finance"] },
+    { icon: "video", value: "5", label: "Sunday Masses supported (AV)", href: "#entertainment", for: ["stage", "it"] },
+    { icon: "doc", value: "KSh 8.2M", label: "Annual expenditure budget prepared", href: "#budget", for: ["finance", "admin"] },
+    { icon: "clock", value: "10 min", label: "Weekly report, down from 30–35", href: "#case-02", for: ["finance", "admin"] },
   ],
   ticker: [
     "ROOF APPEAL KSh 1,161,928", "TARGET REACHED 116%", "VARIANCE KSh 0",

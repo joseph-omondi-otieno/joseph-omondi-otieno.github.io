@@ -23,9 +23,10 @@
     // a tailored page may not carry every section
     if (document.readyState === "complete") document.querySelectorAll("#skill-panel a").forEach((a) => { if (!document.querySelector(a.getAttribute("href"))) a.remove(); });
   }
-  $("#skill-tabs")?.addEventListener("click", (e) => { const b = e.target.closest(".skill"); if (b) openSkill(+b.dataset.i); });
+  $("#skill-tabs")?.addEventListener("click", (e) => { const b = e.target.closest(".skill"); if (!b) return;
+    if (b.getAttribute("aria-pressed") === "true") { b.setAttribute("aria-pressed", "false"); html("#skill-panel", ""); } else openSkill(+b.dataset.i); });
   const first = { finance: "finance", admin: "ops", guest: "guest", it: "ict", stage: "av" }[V?.id] || "guest";
-  openSkill(Math.max(0, G.findIndex((g) => g.id === first)));
+  if (V) openSkill(Math.max(0, G.findIndex((g) => g.id === first)));   // tailored pages open on their strength
 
   /* ----- AV: what I do and which roles it fits ----- */
   html("#av-fit", `

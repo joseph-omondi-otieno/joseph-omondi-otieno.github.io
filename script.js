@@ -56,7 +56,7 @@
   if (!C.aboutPhoto) $("#about-photo")?.remove();
 
   /* ----- key figures ----- */
-  html("#stats", (C.stats || []).map((s, i) => `<li class="kf reveal" style="--d:${i * 70}ms"><a href="${esc(s.href)}"><b data-countup="${esc(s.value)}">${esc(s.value)}</b><span>${esc(s.label)}</span></a></li>`).join(""));
+  html("#stats", (C.stats || []).map((s, i) => `<li class="kf reveal" style="--d:${i * 70}ms"><a href="${esc(s.href)}"><svg class="ico" aria-hidden="true"><use href="#i-${esc(s.icon || "trend")}"/></svg><b>${esc(s.value)}</b><span>${esc(s.label)}</span></a></li>`).join(""));
 
   /* ----- profile ----- */
   html("#about-text", (C.about || []).map((p) => `<p>${esc(p)}</p>`).join(""));
@@ -475,19 +475,6 @@
   }
 
   // count-up for the figures ("116%", "10 / 10", "19,017", "10 min")
-  function countUp(el) {
-    const raw = el.dataset.countup, m = raw.match(/[\d,]+(\.\d+)?/);
-    if (!m || reduce) return;
-    const target = parseFloat(m[0].replace(/,/g, "")), comma = m[0].includes(",");
-    const t0 = performance.now(), dur = 1600;
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      const v = Math.round(target * e);
-      el.textContent = raw.replace(m[0], comma ? v.toLocaleString("en-US") : String(v));
-      if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
-    };
-    requestAnimationFrame(step);
-  }
 
   // headings rise; most blocks fade up with a short stagger
   if (!reduce) {
@@ -507,7 +494,6 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       if (!en.isIntersecting) return;
       en.target.classList.add("is-visible"); io.unobserve(en.target);
-      en.target.querySelectorAll("[data-countup]").forEach(countUp);
     }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(".reveal, .rise-host").forEach((el) => io.observe(el));
     const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
