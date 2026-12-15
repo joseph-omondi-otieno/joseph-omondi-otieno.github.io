@@ -400,6 +400,18 @@
     card.addEventListener("pointerleave", () => (card.style.transform = ""));
   }
 
+  // subtle tilt + moving reflection on the homepage glass showcase cards
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".hcard").forEach((hc) => {
+      hc.addEventListener("pointermove", (e) => {
+        const r = hc.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        hc.style.transform = `perspective(700px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+      });
+      hc.addEventListener("pointerleave", () => (hc.style.transform = ""));
+    });
+  }
+
   // count-up for the figures ("116%", "10 / 10", "19,017", "10 min")
 
   // headings rise; most blocks fade up with a short stagger
@@ -422,7 +434,7 @@
       en.target.classList.add("is-visible"); io.unobserve(en.target);
     }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(".reveal, .rise-host").forEach((el) => io.observe(el));
-    const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+    const navLinks = [...menu.querySelectorAll('a[href^="#"]'), ...document.querySelectorAll('.rail a[href^="#"]')];
     const spy = new IntersectionObserver((es) => es.forEach((en) => {
       if (en.isIntersecting) navLinks.forEach((a) => { const on = a.getAttribute("href") === `#${en.target.id}` || (a.dataset.also || "").split(",").includes(en.target.id); a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     }), { rootMargin: "-45% 0px -50% 0px" });

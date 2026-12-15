@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261212q" />
+  <link rel="stylesheet" href="styles.css?v=20261215a" />
   <link rel="stylesheet" href="interior.css?v=20261212q" />
   <link rel="stylesheet" href="player.css?v=20261212q" />
 </head>
@@ -75,7 +75,9 @@
         <a href="#home"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>Home</a>
         <a href="#experience"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a>
         <a href="#skills"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Skills</a>
-        <a href="#toolkits" data-also="administration,entertainment,media,technology,photography,films"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+        <a href="#toolkits" data-also="administration,entertainment,technology,photography,films"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+        <a href="#finance"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Finance</a>
+        <a href="#media"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Media</a>
         <a href="#credentials"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg>Credentials</a>
         <a href="#contact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
       </nav>
@@ -85,28 +87,53 @@
   </header>
 
   <main id="main">
+    <nav class="rail" aria-label="Section progress">
+      <a href="#home"><span></span>Home</a>
+      <a href="#profile"><span></span>My Story</a>
+      <a href="#experience"><span></span>Experience</a>
+      <a href="#finance"><span></span>Finance</a>
+      <a href="#toolkits"><span></span>Projects</a>
+      <a href="#media"><span></span>Media</a>
+      <a href="#contact"><span></span>Contact</a>
+    </nav>
+
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero__sky" aria-hidden="true"></div>
-      
+      <div class="hero__sky-arch" aria-hidden="true"></div>
+
       <div class="hero__grid">
         <div class="hero__text">
           <p class="hero__status"><span class="dot"></span><span data-bind="availability">Open to International &amp; Shipboard Opportunities</span></p>
           <p class="hero__kicker">Guest services <i>•</i> Operations <i>•</i> Technology <i>•</i> Media</p>
-          <h1 class="hero__name">Joseph Omondi Otieno</h1>
+          <h1 class="hero__name">Hi, I&rsquo;m <em>Joseph</em><svg class="hero__swash" viewBox="0 0 220 24" aria-hidden="true"><path d="M2 14c40-14 178-14 216 4" /></svg></h1>
           <p class="hero__title" data-bind="heroTitle">Operations, Guest Services &amp; Audiovisual Professional</p>
           <div class="hero__quote">
             <p class="hero__lead" id="hero-lead">A Kenyan operations professional with practical experience in administration, financial management, guest relations, ICT and live audiovisual production. Bringing established professional skills to international and shipboard opportunities.</p>
             <p class="hero__sign" id="hero-sign">People. Numbers. Technology.</p>
           </div>
           <div class="hero__cta">
-            <a href="#skills" class="btn btn--gold" id="explore"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Explore My Work</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="#downloads" class="btn btn--ghost" id="cv-link"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Download CV</span></a>
+            <a href="#films" class="btn btn--ghost btn--glass" id="watch-story"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><span>Watch My Story</span></a>
+            <a href="#toolkits" class="btn btn--gold" id="explore"><span>Explore My Work</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
         <div class="hero__slot" id="portrait-slot">
           <img id="portrait" src="assets/photos/portrait-studio.webp" alt="Joseph Omondi Otieno in a dark suit and a gold patterned tie" width="1382" height="1138" fetchpriority="high" />
         </div>
       </div>
+
+      <a class="hero__scroll" href="#homecards" aria-label="Scroll to explore">
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span>Scroll to explore</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </section>
+
+    <section class="homecards" id="homecards" aria-label="Quick links">
+      <ul class="hcards">
+        <li><a class="hcard hcard--gold" href="#profile"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><b>My Story</b><span>A journal of milestones and craft</span></a></li>
+        <li><a class="hcard hcard--emerald" href="#finance"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><b>Finance</b><span>Toolkits &amp; reconciliation work</span></a></li>
+        <li><a class="hcard hcard--violet" href="#media"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><b>Media</b><span>Film &amp; live broadcast portfolio</span></a></li>
+        <li><a class="hcard hcard--gold" href="#photography"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><b>Photography</b><span>Light, stone &amp; detail</span></a></li>
+        <li><a class="hcard hcard--emerald" href="#toolkits"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><b>Projects</b><span>Systems &amp; solutions delivered</span></a></li>
+      </ul>
     </section>
 
     <section class="skills" id="skills" aria-labelledby="skills-title">
@@ -391,12 +418,12 @@
     <button class="lightbox__nav lightbox__next" aria-label="Next photo">›</button>
   </dialog>
 
-  <script src="content.js?v=20261212q"></script>
+  <script src="content.js?v=20261215a"></script>
   <script src="assets/docs/cv-list.js?v=20261212q"></script>
   <script src="versions.js?v=20261212q"></script>
   <script src="sections.js?v=20261212q"></script>
   <script src="interior.js?v=20261212q"></script>
   <script src="player.js?v=20261212q"></script>
-  <script src="script.js?v=20261212q"></script>
+  <script src="script.js?v=20261215a"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ const CONTENT = {
   stats: [
     { icon: "coins", value: "KSh 9.05M", label: "Reconciled digital payments", href: "#mpesa", for: ["finance", "admin"] },
     { icon: "layers", value: "19,017", label: "Payments reconciled", href: "#mpesa", for: ["finance", "admin"] },
-    { icon: "users", value: "~2,000", label: "People attending each Sunday", href: "#entertainment", for: ["stage", "guest", "admin"] },
+    { icon: "users", value: "≈2,000", label: "People attending each Sunday", href: "#entertainment", for: ["stage", "guest", "admin"] },
     { icon: "calendar", value: "43", label: "Stall units on the rent ledger", href: "#case-03", for: ["finance", "admin"] },
     { icon: "trend", value: "116%", label: "Fundraising target achieved", href: "#case-06", for: ["finance"] },
     { icon: "video", value: "5", label: "Sunday Masses supported (AV)", href: "#entertainment", for: ["stage", "it"] },
@@ -303,7 +303,7 @@ const CONTENT = {
   dashboards: {
     "01": { kpis: [["7", "entry forms"], ["8", "reports for the priest"], ["2,478", "Paybill rows sorted"], ["KSh 224,880", "double count prevented"]],
             meter: { label: "Mission income vs. 2026 projection", pct: 87.8, note: "KSh 16.45M of 18.74M" } },
-    "02": { kpis: [["10 min", "per weekly report (was 30–35)"], ["~37", "income sources a week"], ["KSh 260,990", "source error exposed"]],
+    "02": { kpis: [["10 min", "per weekly report (was 30–35)"], ["≈37", "income sources a week"], ["KSh 260,990", "source error exposed"]],
             bars: { title: "Monthly income, Mission account", unit: "KSh", data: [["Aug (5 wks)", 2213923], ["Sep", 1600148]] } },
     "03": { kpis: [["43", "stalls on the ledger"], ["10 / 10", "integrity checks pass"], ["KSh 1,230,500", "arrears made visible"]],
             meter: { label: "2026 rent collected to date", pct: 64.9, note: "KSh 2.28M of 3.51M due" } },
