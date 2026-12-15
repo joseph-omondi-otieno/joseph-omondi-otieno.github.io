@@ -132,8 +132,13 @@ shallow depth of field, soft contact shadow baked in.
     technology model. **DELIVERED 2026-12-15:** clean, no text, matches spec.
 
 All five generated via Kling AI (`gemini-3-pro-image`, image-to-image from
-`03-approved-homepage-benchmark.webp`). Total spend this session: 100 credits
-(20 Finance + 80 the remaining four), 560 of 660 remaining. Raw 2048×2048 PNGs
+`03-approved-homepage-benchmark.webp`). **Correction (this line was wrong for
+some time): the figure below was based on the generation API's own
+`creditsConsumed` field, which was confirmed unreliable — the real spend for
+this batch of 5, verified by direct balance check, was 19 credits (660 → 641),
+not 100.** These rectangular illustrations were later superseded by the
+glass-sphere versions in section 6/7 below for four of the five cards (Media's
+rectangular version is still live pending its own sphere fix). Raw 2048×2048 PNGs
 kept in `design-references/card-*-raw.png`; site copies resized to 1200×1200 WebP
 (95–130 KB each, all under the project's 500 KB image budget). None have a true
 alpha channel — all use the obsidian fallback background, as the model doesn't
@@ -290,6 +295,46 @@ capture initially showed all five cards blank; confirmed via DOM inspection
 browser pane that this was a scroll-reveal timing quirk in Playwright's capture
 method, not a real site bug — a scroll-into-view + wait before capture fixed it.
 No console errors at any size.
+
+## 7. Media sphere, final version — DELIVERED and integrated 2026-12-15
+
+First Media attempt (`sphere-media-raw.png`, see above) was rejected for
+fabricated brand-like text; a non-generative `ffmpeg delogo` retouch also
+failed (visible blur) and was discarded. Both are kept in `design-references/`
+for the record but neither is wired into the site.
+
+**Final version:** `sphere-media-v2-raw.png` → `assets/art/sphere-media.webp`
+(1200×1200, 81 KB). Minimalist custom cinema-camera design, no hot-shoe
+accessory, smooth obsidian housing, champagne-gold lens trim, violet pedestal
+glow, Lake Victoria environment preserved through the glass. Real cost verified
+directly: **20 credits** (539 → 519), within the 20-credit cap. Close-up
+inspection of the body/top-plate found no lettering, logos, or badges anywhere
+— confirmed clean on the specific defect that sank the first attempt.
+Integrated using the shared `.hcard__art--sphere` radial mask, same as the
+other four — **no rectangular showcase cards remain on the homepage.**
+
+**Five-object exhibition — final verification, native resolution via
+Playwright:**
+- Desktop 1920×1080, laptop 1440×900, tablet 834×1194, mobile 390×844 — all
+  five spheres read as one coherent collection (same pedestal style, glass
+  thickness, lighting direction) at every size. Screenshots:
+  `final-desktop-1920.png`, `final-laptop-1440.png`, `final-tablet-834.png`,
+  `final-mobile-390-hero.png` / `final-mobile-390-cards.png`.
+- Hover state captured (`final-media-hover-1440.png`): card lifts with a
+  visible shadow gap, glow intensifies, no clipping of the art.
+- Keyboard accessibility verified directly via DOM: the Media card is a native
+  `<a>`, focusable, `tabIndex 0`.
+- `prefers-reduced-motion` handling untouched from the existing site-wide rule
+  (disables the hover transform) — not modified by any of this session's work.
+- No console errors at any breakpoint.
+
+**Honest note on "seamless environmental integration":** since none of the five
+spheres has true alpha transparency, each is its own self-contained render with
+its own baked-in floor/environment fragment, cropped down by the radial mask.
+They read as a unified *set* (consistent material, lighting, pedestal) rather
+than as one continuous architectural scene — a real distinction from the
+reference image's single unified environment, worth naming rather than
+glossing over.
 
 ---
 
