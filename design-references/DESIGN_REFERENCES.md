@@ -56,6 +56,23 @@ is marked **missing** below — report it and wait rather than guess.
   the complete reference image as a static webpage background").
 - **Outstanding visual differences:** to be assessed after first implementation pass.
 
+## 3b. Approved homepage benchmark (supersedes the composition gaps in #1/#2)
+
+- **File:** `03-approved-homepage-benchmark.webp`
+- **Status:** received 2026-12-15. User: "I have reviewed the rendered homepage screenshots... the current design still
+  resembles a conventional brown-and-gold luxury website rather than a premium Kenyan
+  Afrofuturist architectural glass experience."
+- **Adds beyond #1/#2:** Mount Kenya on the horizon, a lit city skyline with a tower
+  silhouette, a Kenyan flag on a pole, draped shuka-pattern fabric on **both** left and
+  right edges (not just left), a full architectural glass arch frame around the
+  portrait (not a subtle CSS glow), genuinely dimensional "object-in-glass" card
+  illustrations (open book, gold bar chart, film reel, camera, laptop/blueprint) each
+  with its own accent light colour, a reflective floor with real light pooling, and a
+  5-item glass stats pill strip at the very bottom.
+- **Status note:** this is a single flattened composite mockup (benchmark), not the
+  individual alpha-transparent production files `ASSET_MANIFEST.md` specifies. See
+  that file for the plan to produce real derivative assets via Kling AI.
+
 ## 3. Original Kenyan Luxury homepage
 
 - **File:** *(missing — not yet supplied)*
