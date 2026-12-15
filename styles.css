@@ -98,7 +98,7 @@ p { margin: 0 0 var(--s2); }
 
 /* ---------- hero: sunset over the lake, portrait on the right ---------- */
 .hero { position: relative; overflow: hidden; touch-action: pan-y; isolation: isolate; }
-.hero__sky { position: absolute; inset: 0; z-index: -2; background: url("assets/bg/hero-sunset.jpg?v=3") 70% bottom / cover no-repeat var(--espresso); }
+.hero__sky { position: absolute; inset: 0; z-index: -2; background: url("assets/bg/hero-environment-v2.webp?v=1") 60% 42% / cover no-repeat var(--espresso); }
 .hero__sky::after { content: ""; position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(20, 10, 4, .94) 0, rgba(20, 10, 4, .84) 32%, rgba(20, 10, 4, .35) 55%, transparent 72%),
   linear-gradient(180deg, rgba(20, 10, 4, .88) 0, rgba(20, 10, 4, .35) 24%, transparent 50%);
@@ -131,8 +131,8 @@ p { margin: 0 0 var(--s2); }
   .hero__slot { order: -1; height: min(46svh, 108vw); min-height: 300px; margin: calc(var(--nav) + 8px) 0 0; align-self: auto; }
   .hero__text { padding: var(--s2) 0 5rem; }
   .hero__status { font-size: .72rem; }
-  .hero__sky { background-position: 86% top; background-size: auto 62%; }
-  .hero__sky::after { background: linear-gradient(180deg, rgba(20, 10, 4, .75), transparent 22%, rgba(20, 10, 4, .6) 48%, var(--espresso) 62%); }
+  .hero__sky { background-position: 30% 38%; background-size: auto 85%; }
+  .hero__sky::after { background: linear-gradient(180deg, rgba(20, 10, 4, .55), rgba(20, 10, 4, .3) 30%, rgba(20, 10, 4, .68) 48%, var(--espresso) 66%); }
   .hero::before { width: 40px; height: 40%; }
   .hero__cta .btn { flex: 1 1 260px; }
   .brand { margin-left: 30px; }
@@ -194,6 +194,13 @@ p { margin: 0 0 var(--s2); }
   transition: transform var(--slow); }
 .hcard:hover .hcard__art, .hcard:focus-visible .hcard__art { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .hcard:hover .hcard__art, .hcard:focus-visible .hcard__art { transform: none; } }
+.hcard__art--sphere { object-position: center 38%;
+  mask-image: radial-gradient(ellipse 80% 94% at 50% 64%, rgba(0,0,0,.97) 0%, rgba(0,0,0,.9) 52%, rgba(0,0,0,.4) 76%, rgba(0,0,0,0) 93%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 94% at 50% 64%, rgba(0,0,0,.97) 0%, rgba(0,0,0,.9) 52%, rgba(0,0,0,.4) 76%, rgba(0,0,0,0) 93%); }
+.hcard:hover .hcard__art--sphere, .hcard:focus-visible .hcard__art--sphere { transform: scale(1.07); }
+.hcard:has(.hcard__art--sphere) { background: radial-gradient(ellipse 58% 20% at 50% 84%, rgba(0,0,0,.6), transparent 72%), var(--glass-fill); }
+.hcard:has(.hcard__art--sphere):hover, .hcard:has(.hcard__art--sphere):focus-visible {
+  background: radial-gradient(ellipse 50% 14% at 50% 87%, rgba(0,0,0,.72), transparent 70%), var(--glass-fill); }
 @media (max-width: 959px) { .hcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hcard:last-child { grid-column: span 2; } .homecards { margin-top: 0; padding-top: var(--s3); } }
 @media (prefers-reduced-motion: reduce) { .hcard { transition: none; } .hcard:hover, .hcard:focus-visible { transform: none; } }
 

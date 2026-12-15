@@ -31,6 +31,25 @@ I'll wire each file in once delivered, at the exact paths below.
   showcase cards will visually sit on, so it needs believable reflection/perspective
   already baked in, not a flat horizon cut.
 - **Placement:** `.hero__sky` background-image (replaces `hero-sunset.jpg`).
+- **DELIVERED 2026-12-15:** generated via Kling AI (`kling-image-v4_0`, image-to-image
+  from `03-approved-homepage-benchmark.webp`, 21:9, 2K). Real cost verified by direct
+  balance check: **2 credits** (641 → 639). Raw output 3136×1326 PNG — technically
+  RGBA but the alpha channel is fully opaque (confirmed by extracting and inspecting
+  it), so there is still no real transparency; used as an opaque full-bleed background
+  as planned. Resized to 2400px wide WebP (312 KB). Reused for both desktop and the
+  `max-width: 959px` mobile breakpoint (position/size tuned per-breakpoint in CSS)
+  rather than generating a separate mobile crop, since the single wide image covers
+  both acceptably once positioned correctly.
+  **Honest note on content:** reads as a generic ultra-luxury glass/gold resort more
+  than specifically "contemporary Kenyan architecture" — the lake, hills and
+  geometric lattice pattern are there, but the architecture itself doesn't have a
+  distinct East African vocabulary. Flagged per jx-kenyan-heritage-design's standard
+  (avoid generic clichés) rather than presented as a perfect match.
+- **Mobile fix required:** the original `max-width: 959px` background-position (tuned
+  for the old `hero-sunset.jpg`) placed a very bright sky region directly behind the
+  portrait, reading as a washed-out double-exposure. Retuned to show the calmer
+  architectural-glass region instead (`30% 38%`, `auto 85%`, strengthened the dark
+  gradient) — confirmed by screenshot, text and portrait both read cleanly now.
 
 ## 2. Hero environment (mobile)
 - **File:** `assets/bg/hero-environment-v2-mobile.webp`
@@ -143,6 +162,134 @@ expose guaranteed transparency.
   behind/beside the portrait as a "the environment has real depth" layer.
 - **Placement:** `.hero__sky-arch` background-image (currently a CSS gradient
   placeholder I built as a stand-in for this).
+
+---
+
+## 6. Interactive glass-sphere showcase (supersedes the 5 rectangular card illustrations)
+
+**New primary reference:** `04-approved-sphere-exhibition-reference.webp` — supersedes
+the earlier card benchmark for this element. Five objects in thick crystal glass
+spheres on illuminated metallic pedestals, each object emerging beyond its glass
+boundary, set on the reflective architectural floor.
+
+**Honest asset-reuse assessment (requested before generating anything new):**
+The 5 existing illustrations (`card-finance.webp` etc.) were generated as objects
+inside a flat rectangular glass *block*, cropped to fill a card — different glass
+geometry entirely from a free-standing *sphere/dome* sitting on a round pedestal
+with the object breaking its silhouette. Cropping, masking or scaling the existing
+files cannot produce that — the glass edges, refraction lines and pedestal context
+aren't in the source images. **Conclusion: the existing 5 cannot be adapted; new
+generations are needed.** The objects' identities (journal/pen, bar chart, camera,
+DSLR, laptop) and this project's established palette carry over into the new prompts
+below, so the "coordinated collection" feel is kept even though the renders are new.
+
+**Proposed prompts (not yet generated — pending approval):**
+Shared elements in every prompt: "thick transparent crystal glass sphere, physically
+plausible optical reflections and refraction, beveled highlights, resting on a
+circular brushed-metal illuminated pedestal, dark reflective obsidian floor beneath,
+cinematic studio lighting, no text, no logos, no watermark, no people."
+
+1. **My Story (champagne-gold):** "...a leather-bound journal and fountain pen
+   partially emerging from the top of the sphere, gold Kenyan geometric engraving
+   on the journal cover, champagne-gold pedestal illumination."
+2. **Finance (emerald):** "...a sculpture of ascending gold financial bars and
+   stacked coins emerging from the sphere, emerald and champagne-gold reflections,
+   upward growth trajectory implied in the arrangement."
+3. **Media (violet):** "...a professional video camera with its lens emerging
+   beyond the sphere's boundary, realistic optical glass reflections, restrained
+   violet pedestal illumination."
+4. **Photography (champagne-gold):** "...a professional DSLR camera body partially
+   emerging from the sphere, reflective optical glass lens facing outward,
+   champagne-gold pedestal illumination."
+5. **Projects (sapphire/violet):** "...a laptop displaying a faint abstract
+   technological interface, emerging from the sphere at an angle, restrained
+   sapphire and violet pedestal illumination."
+
+**Model recommendation:** `gemini-3-pro-image` via Kling (same model used for the
+hero environment and all 5 card illustrations) — only model in this account's
+verified registry with proven glass/refraction rendering quality at this fidelity.
+**Cost estimate:** based on this session's real spend (19 credits actual for 5
+images, 2 credits actual for 1 image — the model's own `creditsConsumed` field is
+not reliable, confirmed twice this session), a realistic estimate is **roughly
+3–4 credits per image, ~15–20 credits for all 5** — genuinely an estimate, not a
+quote; real cost will be checked directly after the first one and reported before
+continuing to the remaining four, same as the card-illustration batch.
+**Transparency:** no Kling model has shown real alpha transparency so far (every
+output tested this session was opaque despite an RGBA container) — these will be
+generated directly against the floor/pedestal context already in-frame, same
+approach as the hero environment, not as isolated cutouts.
+
+**Interaction engineering plan (code, no additional cost):** reuses this site's
+existing proven cursor-tilt mechanism (already on `.hcard`, respects
+`prefers-reduced-motion`) for the elevate + subtle rotate + cursor-reactive highlight
+behavior; hover reveal of the description text already exists in markup. Native
+`<a>` elements give keyboard focus and Enter-to-activate for free. This part needs
+no new assets and no credits — it's regular frontend work, done once the 5 new
+images exist.
+
+**Finance test — DELIVERED and integrated 2026-12-15:**
+`sphere-finance-raw.png` (2048×2048, RGB, no alpha) → `assets/art/sphere-finance.webp`
+(1200×1200, 175 KB). Real cost verified directly: **20 credits** (639 → 619) — this
+time the model's own reported figure matched the real deduction exactly, unlike the
+card-illustration batch earlier this session.
+- Bars visibly break the sphere's top-right boundary — confirmed by direct visual
+  inspection, meets the "must extend beyond, not enclosed" requirement.
+- No real alpha channel (as expected, consistent with every other test this
+  session) — so integration uses a **radial-gradient CSS mask** (`.hcard__art--sphere`
+  in `styles.css`) instead of the rectangular linear-fade mask the other 4 cards use.
+  This fades the sphere's own baked-in background to transparent at the edges,
+  which satisfies "no visible rectangular image boundaries / no opaque background
+  panels / no artificial cutout edges" without needing true transparency.
+- Interaction: confirmed working as-is via the existing `.hcard` pointermove tilt +
+  elevation + accent-glow code — no new JS was needed.
+- Verified by screenshot at desktop (1 of 5 cards) and mobile (2-column grid) —
+  reads as a clearly distinct round glass object next to the still-rectangular
+  cards, which is expected until the other 4 are regenerated to match.
+- **Pedestal-grounding fix 2026-12-15:** mask changed from a circle to a taller
+  ellipse centred lower (`50% 64%` vs `50% 56%`), plus a `:has()` background
+  radial-gradient contact shadow on any `.hcard` containing `.hcard__art--sphere`
+  (tightens and darkens on hover for a convincing lift). Verified by browser
+  zoom: pedestal now reads grounded, no clipping of the protruding bars, hover
+  elevation shows real separation from the shadow.
+
+**Remaining four — DELIVERED 2026-12-15, 80-credit budget fully spent (4×20,
+real cost verified before/after each):**
+- **My Story** (`sphere-mystory-raw.png` → `assets/art/sphere-mystory.webp`,
+  150 KB): fountain pen tip breaks the glass, gold Kenyan geometric engraving on
+  the journal cover. Clean, matches master. Integrated.
+- **Media** (`sphere-media-raw.png`, NOT integrated): fabricated brand-like text
+  on the camera's hot-shoe accessory — a real violation of the no-text rule.
+  Attempted a non-generative fix (ffmpeg `delogo` filter, localized to the badge
+  region only) — **failed**: left a visible blurred smear, not a professional
+  result, so it was discarded rather than shipped. Budget for this round is fully
+  spent (80/80), so a regeneration needs new credit authorization. The homepage
+  currently still shows the original rectangular Media card (`card-media.webp`)
+  unchanged, pending this decision.
+- **Photography** (`sphere-photography-raw.png` → `assets/art/sphere-photography.webp`,
+  106 KB): camera body and lens confirmed completely unbranded on close
+  inspection (grip texture, lens rings — no lettering or logos found). Lens
+  breaks the glass correctly. **One real deviation from the master reference:**
+  lost the Lake Victoria/architectural background visible through the glass in
+  Finance/My Story/Projects — rendered against a generic blurred gradient
+  instead. Flagged; likely low visual impact once the radial mask crops it down,
+  but noted honestly rather than silently accepted. Integrated as-is pending
+  your call on whether it needs a redo.
+- **Projects** (`sphere-projects-raw.png` → `assets/art/sphere-projects.webp`,
+  124 KB): laptop screen projects a readable-text-free abstract grid interface
+  beyond the glass; environment context (arch, lake) correctly preserved this
+  time; keyboard keys show ordinary QWERTY letters (judged acceptable — a
+  keyboard's own alphabet is a functional feature of the object, not fabricated
+  branding — no logo found on the chassis or trackpad). Clean. Integrated.
+
+**Verification 2026-12-15:** true native-resolution screenshots captured via
+Playwright (not the 800px browser-pane preview) at desktop 1920×1080, tablet
+834×1194 and mobile 390×844 — saved to `design-references/verify-*.png`. One
+tooling artifact found and resolved: Playwright's automated full-page mobile
+capture initially showed all five cards blank; confirmed via DOM inspection
+(images loaded, CSS masks computing correctly) plus a second render in the
+browser pane that this was a scroll-reveal timing quirk in Playwright's capture
+method, not a real site bug — a scroll-into-view + wait before capture fixed it.
+No console errors at any size.
 
 ---
 
