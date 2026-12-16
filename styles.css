@@ -447,55 +447,83 @@ p { margin: 0 0 var(--s2); }
 
 /* ---------- Financial Intelligence Studio: cinematic glass redesign ---------- */
 /* Everything below is scoped under #finance-studio so no other section is affected. */
-#finance-studio {
-  position: relative; isolation: isolate; overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(8, 13, 16, .72) 0%, rgba(8, 13, 16, .88) 55%, var(--fin-obsidian) 100%),
-    url("assets/bg/finance-studio-env.webp") center 38% / cover no-repeat,
-    var(--fin-obsidian);
-}
-@media (max-width: 760px) {
-  #finance-studio { background:
-    linear-gradient(180deg, rgba(8, 13, 16, .6) 0%, rgba(8, 13, 16, .9) 45%, var(--fin-obsidian) 100%),
-    url("assets/bg/finance-studio-env-mobile.webp") center top / cover no-repeat,
-    var(--fin-obsidian); }
-}
+#finance-studio { position: relative; isolation: isolate; background: var(--fin-obsidian); padding-block: var(--s3) var(--s5); }
 #finance-studio::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(60% 40% at 50% 0%, rgba(0, 201, 138, .08), transparent 70%);
 }
 
-.fin-studio__head { max-width: 46rem; margin-inline: auto; text-align: center; margin-bottom: var(--s4); }
-.fin-studio__eyebrow { display: flex; align-items: center; justify-content: center; gap: .9rem; }
-.fin-studio__eyebrow span { color: var(--fin-emerald-glow); filter: brightness(1.3); font-size: .7rem; }
-#finance-studio h2 { color: var(--fin-ivory); text-shadow: 0 0 30px rgba(0, 0, 0, .6); }
-#finance-studio .sec-lede { color: rgba(244, 241, 232, .72); }
-
-/* the shared smoked-glass panel recipe used by stats, cards, controls and notes */
-.fin-stat, .fin-note, #finance-studio .kpi, #finance-studio .card, #finance-studio .control {
-  background: linear-gradient(165deg, rgba(0, 201, 138, .08), var(--fin-glass) 60%, var(--fin-glass-2));
-  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
-  border: 1px solid rgba(229, 199, 139, .24); border-radius: var(--radius);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+/* the environment band: height follows its own content (header+stats+tabs), not the whole section,
+   so background-size:cover fits a realistic photographic aspect instead of being stretched 3x tall */
+.fin-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding-block: var(--s3) var(--s3);
+  background: url("assets/bg/finance-studio-env.webp") center 34% / cover no-repeat;
+}
+.fin-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 65% at 50% 28%, rgba(8, 13, 16, .6), transparent 70%),
+    linear-gradient(180deg, rgba(8, 13, 16, .32) 0%, rgba(8, 13, 16, .46) 45%, rgba(8, 13, 16, .7) 80%, var(--fin-obsidian) 100%);
+}
+.fin-hero > .wrap { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+  .fin-hero { background-image: url("assets/bg/finance-studio-env-mobile.webp"); background-position: center 18%; }
 }
 
-.fin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }
-.fin-stat { padding: var(--s3); }
-.fin-stat .ico { color: var(--fin-emerald-glow); width: 1.6em; height: 1.6em; margin-bottom: .5rem; filter: drop-shadow(0 0 6px rgba(0, 201, 138, .5)); }
-.fin-stat b { display: block; font: 600 1.7rem var(--serif); color: var(--fin-gold); }
-.fin-stat span { font-size: .82rem; color: rgba(244, 241, 232, .66); }
+.fin-studio__head { max-width: 46rem; margin-inline: auto; text-align: center; margin-bottom: var(--s3); }
+#finance-studio h2 { color: var(--fin-ivory); text-shadow: 0 2px 10px rgba(0, 0, 0, .9), 0 0 36px rgba(0, 0, 0, .85); margin-bottom: .3rem; }
+.fin-studio__sub { font: 500 1.15rem var(--serif); color: var(--fin-gold); margin-bottom: .6rem; text-shadow: 0 2px 10px rgba(0, 0, 0, .85); }
+.fin-studio__sub em { color: var(--fin-emerald-glow); font-style: italic; }
+#finance-studio .sec-lede { color: rgba(244, 241, 232, .85); text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
 
-.fin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: var(--s2); margin-bottom: var(--s3); border-bottom: 1px solid rgba(229, 199, 139, .18); }
+/* the shared architectural-glass panel recipe used by stats, cards, controls and notes:
+   layered transparency + a reflected highlight + edge refraction, not a flat dark box */
+.fin-stat, .fin-note, #finance-studio .kpi, #finance-studio .card, #finance-studio .control {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 8% -10%, rgba(255, 255, 255, .16), transparent 42%),
+    linear-gradient(200deg, rgba(0, 201, 138, .14) 0%, transparent 38%),
+    linear-gradient(10deg, rgba(229, 199, 139, .1) 0%, transparent 30%),
+    linear-gradient(165deg, rgba(0, 201, 138, .08), var(--fin-glass) 55%, var(--fin-glass-2));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(229, 199, 139, .3); border-radius: var(--radius);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, .4),
+    inset 0 1.5px 0 rgba(255, 255, 255, .22),
+    inset 0 0 0 1px rgba(0, 201, 138, .12),
+    inset 0 -1px 0 rgba(229, 199, 139, .15),
+    inset 0 -20px 32px -24px rgba(0, 0, 0, .75);
+  overflow: hidden;
+}
+.fin-stat::before, #finance-studio .kpi::before, #finance-studio .card::before, #finance-studio .control::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .05) 48%, transparent 66%);
+}
+.fin-stat::after, #finance-studio .kpi::after {
+  content: ""; position: absolute; inset: 0 auto auto 0; width: 1px; height: 100%;
+  background: linear-gradient(180deg, var(--fin-gold-2), rgba(0, 201, 138, .4) 60%, transparent 90%);
+}
+
+.fin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-bottom: var(--s3); }
+.fin-stat { padding: var(--s2) var(--s3); }
+.fin-stat .ico { color: var(--fin-emerald-glow); width: 1.5em; height: 1.5em; margin-bottom: .4rem; filter: drop-shadow(0 0 5px rgba(0, 201, 138, .4)); }
+.fin-stat b { display: block; font: 600 1.5rem var(--serif); color: var(--fin-gold); }
+.fin-stat span { font-size: .78rem; color: rgba(244, 241, 232, .66); }
+@media (max-width: 900px) { .fin-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.fin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: var(--s2); margin-bottom: 0; border-bottom: 1px solid rgba(229, 199, 139, .18); }
 .fin-tabs button {
   font: 600 .82rem var(--sans); color: rgba(244, 241, 232, .7);
   background: var(--fin-glass-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid rgba(229, 199, 139, .22); border-radius: 999px; padding: .5rem 1.1rem;
+  border: 1px solid rgba(229, 199, 139, .22); border-radius: 999px; padding: .55rem 1.1rem;
+  min-height: 2.5rem;
   transition: color var(--fast), border-color var(--fast), box-shadow var(--fast);
 }
 .fin-tabs button:hover { color: var(--fin-gold); border-color: rgba(0, 201, 138, .45); }
 .fin-tabs button[aria-selected="true"] {
   color: var(--fin-ivory); border-color: var(--fin-emerald-glow);
-  box-shadow: 0 0 0 1px rgba(0, 201, 138, .35), 0 0 22px rgba(0, 201, 138, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+  box-shadow: 0 0 0 1px rgba(0, 201, 138, .3), 0 0 10px rgba(0, 201, 138, .25), inset 0 1px 0 rgba(255, 255, 255, .08);
 }
 .fin-tabs button:focus-visible { outline: 2px solid var(--fin-emerald-glow); outline-offset: 2px; }
 
@@ -531,15 +559,28 @@ p { margin: 0 0 var(--s2); }
 #finance-studio .tk.is-open .tk__chev { color: var(--fin-emerald-glow); }
 #finance-studio .note { color: rgba(244, 241, 232, .6); }
 
-/* the finance glass sculpture: the existing homepage Finance sphere, presented as a lit accent piece */
+/* the finance glass sculpture: the existing homepage Finance sphere, presented as a lit accent piece.
+   Its own background (a different archway/sunset) doesn't match this environment, so the square
+   frame is faded out with a mask rather than shown as a hard-edged box, and a ground-glow anchors
+   it to the floor. This is a partial fix — see the design-review note on a possible clean re-generation. */
 .fin-sculpture { display: none; }
 @media (min-width: 1100px) {
   .fin-sculpture {
-    display: block; position: absolute; right: var(--s4); top: 10.5rem; width: clamp(180px, 15vw, 260px);
-    filter: drop-shadow(0 25px 40px rgba(0, 0, 0, .6)) drop-shadow(0 0 40px rgba(0, 201, 138, .25));
-    pointer-events: none;
+    display: block; position: absolute; right: var(--s4); top: 2.5rem; width: clamp(220px, 17vw, 300px);
+    pointer-events: none; z-index: 1;
   }
-  .fin-sculpture img { width: 100%; height: auto; display: block; }
+  .fin-sculpture::after {
+    content: ""; position: absolute; left: 50%; bottom: 6%; width: 70%; height: 14%;
+    transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 201, 138, .4), transparent 75%);
+    filter: blur(6px);
+  }
+  .fin-sculpture img {
+    position: relative; width: 100%; height: auto; display: block;
+    -webkit-mask-image: radial-gradient(ellipse 46% 56% at 52% 60%, #000 55%, transparent 85%);
+    mask-image: radial-gradient(ellipse 46% 56% at 52% 60%, #000 55%, transparent 85%);
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .55)) drop-shadow(0 0 32px rgba(0, 201, 138, .22));
+  }
 }
 
 .fin-sim__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }

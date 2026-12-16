@@ -465,3 +465,53 @@ decided.
 
 Credits this phase: 4 (environment ×2). Running total across the session's
 image generation: see earlier entries in this file.
+
+## Financial Intelligence Studio — visual review fixes, 2026-12-16 (round 2)
+
+Your "NOT APPROVED" review was correct on every point. Root causes and fixes:
+
+1. **Background almost invisible.** Root cause confirmed by inspecting the raw Kling image directly
+   (`finstudio-env-raw.png`) against the live CSS: the artwork itself is fine (Lake Victoria horizon,
+   panoramic windows and carved pillars are all clearly visible in the source file). The problem was
+   purely integration — `background-size: cover` was applied to the *entire* `#finance-studio`
+   section, which is ~2992px tall (built from header + stats + tabs + one tab panel's content). Cover
+   sizing against a box that tall forced a ~1.95x vertical zoom, cropping almost everything
+   recognizable out of frame, compounded by a gradient overlay that reached fully opaque by just
+   over half the section's height. Fix: moved the background onto a new `.fin-hero` wrapper that only
+   holds the header/stats/tabs (its height is driven by that content, so `cover` now fits a realistic
+   photographic aspect ratio), and the rest of the section continues on a flat obsidian colour with no
+   image. Lightened the gradient (now 32–70% opacity instead of 72–100%) and added a radial dark patch
+   only behind the heading text for legibility, so the environment reads clearly everywhere else.
+
+2. **Finance sculpture looked pasted on.** The homepage sphere image has its own background (a
+   different violet-sunset archway) that doesn't match this environment — confirmed by looking at the
+   asset directly. Applied a radial-gradient CSS mask to fade the square frame to transparent around
+   the sphere+pedestal, plus a soft emerald ground-glow beneath it to anchor it to the floor. This is
+   a real improvement but **not a complete fix** — a faint mismatched-colour halo can still show at
+   some sizes, because masking can't change the image's own lighting/background. If this isn't
+   convincing enough once you see it live, the honest next step is a new isolated sculpture render
+   (transparent/matching background) via Kling AI — not generated yet, pending your approval.
+
+3. **KPI cards read as flat rectangles.** Rebuilt the glass recipe: a radial highlight in the
+   upper-left (simulating reflected light), a diagonal sheen layer, a brighter inset top edge, a
+   gold-to-emerald edge line on the left, and a stronger backdrop blur/saturation. Verified by cropping
+   and inspecting a tile directly rather than assuming the code was enough.
+
+4. **Layout spacing / heading.** Removed the automatic section-number ("03") that was prefixing the
+   heading (the site numbers all top-level sections via a shared script.js loop; rather than touching
+   that shared script, the Finance eyebrow no longer has the `<span>` the loop targets). Heading is now
+   literally "Financial Intelligence Studio" (h2), with "Toolkits that run a cathedral's finances" as
+   a styled sub-line directly beneath it. Tightened the margins between header, stats and tabs.
+
+5. **Responsive KPI grids.** Explicit `repeat(4,1fr)` above 900px, `repeat(2,1fr)` at and below —
+   giving the requested 4-across desktop / 2×2 tablet / 2-column mobile layout, verified at all three
+   breakpoints. All 8 tabs remain visible and wrap to comfortably-sized pill buttons at every width.
+
+No image credits spent this round (CSS/HTML only). Functionality re-verified after the HTML
+restructure: tab switching, the hash-deep-link reveal (`#mpesa` correctly reveals the Reports tab),
+and console cleanliness all still pass.
+
+Screenshots: `finstudio-env-raw.png` (the independent raw Kling source, for comparison),
+`fin-v2-desktop-1920.png`, `fin-v2-laptop-1440.png`, `fin-v2-tablet-834.png`, `fin-v2-mobile-390.png`,
+`fin-v2-mobile-390-tabs.png`. The round-1 screenshots (`fin-redesign-*.png`) are kept as the "before"
+for comparison.

@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216a" />
+  <link rel="stylesheet" href="styles.css?v=20261216d" />
   <link rel="stylesheet" href="interior.css?v=20261216a" />
   <link rel="stylesheet" href="player.css?v=20261212q" />
 </head>
@@ -192,32 +192,36 @@
     <section class="section dash fin-studio" id="finance-studio">
       <span class="anchor" id="toolkits"></span>
       <span class="anchor" id="finance"></span>
-      <div class="fin-sculpture" aria-hidden="true"><img src="assets/art/sphere-finance.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+      <div class="fin-hero">
+        <div class="fin-sculpture" aria-hidden="true"><img src="assets/art/sphere-finance.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <div class="wrap">
+          <header class="fin-studio__head">
+            <h2>Financial Intelligence Studio</h2>
+            <p class="fin-studio__sub">Toolkits that run a <em>cathedral's finances</em></p>
+            <p class="sec-lede">My specification, built with Claude AI, tested against real cash and bank records, and run by me every week. <em>Figures as at 13 October 2026.</em></p>
+          </header>
+
+          <div class="fin-stats" aria-label="Headline financial figures">
+            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg><b>KSh 9.05M</b><span>Reconciled digital payments</span></div>
+            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><b>19,017</b><span>Payments reconciled</span></div>
+            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><b>43</b><span>Stall-rent ledger entries</span></div>
+            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><b>KSh 8.2M</b><span>Annual expenditure budget</span></div>
+          </div>
+
+          <div class="fin-tabs" role="tablist" aria-label="Financial Intelligence Studio sections" id="fin-tabs">
+            <button type="button" role="tab" id="fin-tab-overview" aria-controls="fin-panel-overview" aria-selected="true">Overview</button>
+            <button type="button" role="tab" id="fin-tab-collections" aria-controls="fin-panel-collections" aria-selected="false" tabindex="-1">Collections</button>
+            <button type="button" role="tab" id="fin-tab-mission" aria-controls="fin-panel-mission" aria-selected="false" tabindex="-1">Mission Account</button>
+            <button type="button" role="tab" id="fin-tab-ppc" aria-controls="fin-panel-ppc" aria-selected="false" tabindex="-1">PPC Account</button>
+            <button type="button" role="tab" id="fin-tab-budget" aria-controls="fin-panel-budget" aria-selected="false" tabindex="-1">Budget v. Actual</button>
+            <button type="button" role="tab" id="fin-tab-rental" aria-controls="fin-panel-rental" aria-selected="false" tabindex="-1">Rental Ledger</button>
+            <button type="button" role="tab" id="fin-tab-sim" aria-controls="fin-panel-sim" aria-selected="false" tabindex="-1">Simulation</button>
+            <button type="button" role="tab" id="fin-tab-reports" aria-controls="fin-panel-reports" aria-selected="false" tabindex="-1">Reports</button>
+          </div>
+        </div>
+      </div>
+
       <div class="wrap">
-        <header class="fin-studio__head">
-          <p class="eyebrow fin-studio__eyebrow"><span>◆</span> Financial Intelligence Studio <span>◆</span></p>
-          <h2>Toolkits that run a <em>cathedral's finances</em></h2>
-          <p class="sec-lede">My specification, built with Claude AI, tested against real cash and bank records, and run by me every week. <em>Figures as at 13 October 2026.</em></p>
-        </header>
-
-        <div class="fin-stats" aria-label="Headline financial figures">
-          <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg><b>KSh 9.05M</b><span>Reconciled digital payments</span></div>
-          <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><b>19,017</b><span>Payments reconciled</span></div>
-          <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><b>43</b><span>Stall-rent ledger entries</span></div>
-          <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><b>KSh 8.2M</b><span>Annual expenditure budget</span></div>
-        </div>
-
-        <div class="fin-tabs" role="tablist" aria-label="Financial Intelligence Studio sections" id="fin-tabs">
-          <button type="button" role="tab" id="fin-tab-overview" aria-controls="fin-panel-overview" aria-selected="true">Overview</button>
-          <button type="button" role="tab" id="fin-tab-collections" aria-controls="fin-panel-collections" aria-selected="false" tabindex="-1">Collections</button>
-          <button type="button" role="tab" id="fin-tab-mission" aria-controls="fin-panel-mission" aria-selected="false" tabindex="-1">Mission Account</button>
-          <button type="button" role="tab" id="fin-tab-ppc" aria-controls="fin-panel-ppc" aria-selected="false" tabindex="-1">PPC Account</button>
-          <button type="button" role="tab" id="fin-tab-budget" aria-controls="fin-panel-budget" aria-selected="false" tabindex="-1">Budget v. Actual</button>
-          <button type="button" role="tab" id="fin-tab-rental" aria-controls="fin-panel-rental" aria-selected="false" tabindex="-1">Rental Ledger</button>
-          <button type="button" role="tab" id="fin-tab-sim" aria-controls="fin-panel-sim" aria-selected="false" tabindex="-1">Simulation</button>
-          <button type="button" role="tab" id="fin-tab-reports" aria-controls="fin-panel-reports" aria-selected="false" tabindex="-1">Reports</button>
-        </div>
-
         <div class="fin-panels">
           <div class="fin-panel" id="fin-panel-overview" role="tabpanel" aria-labelledby="fin-tab-overview" tabindex="0">
             <div class="flow" aria-label="How the toolkits work">
