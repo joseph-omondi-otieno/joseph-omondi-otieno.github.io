@@ -54,3 +54,14 @@ See `IMPLEMENTATION.md`. In short: `assets/art/sphere-finance-v2.webp` and its
 `.blend` source are shipped but unused (safe to remove later); no CI; GitHub
 Pages classic deploy has no build step to fail loudly if something's wrong —
 always re-check the live URL after a push.
+
+## Local My Story journal checkpoint · 16 December 2026
+
+Branch `journal-handwriting-local` starts at `dbcbdde`. This work is local only. Joseph requires preview approval before publication. Keep the existing production branch and credentials work intact.
+
+- The journal markup lives in index.html, the hand layers and sleeve in journal.css, and the stroke and page-turn controller in script.js. The existing about and storyTitles data in content.js remain authoritative. The opening left page is blank. Later spreads show the preceding chapter, while phones display one page.
+- The visible journal advances automatically through ink, dock, turn, pickup and rest. Leaving the viewport, hiding the tab, opening the full story or pausing stops the frame loop. A forward swipe or Next completes the passage and turns the leaf. Previous restores a completed chapter immediately. Replay restarts it. Skip and reduced motion use static pages.
+- The existing single-stroke alphabet drives both the pen tip and selectable text. The local handwriting clip informed the pauses, stroke speed variation and line returns. No original handwriting coordinates, signatures, private footage or full source photo belong in the repository or any public folder. Only stripped hand cutouts in assets/art are used. The grip for turning is assembled from the same photo. The sleeve and pen are drawn in CSS.
+- A 2D canvas projects narrow textured strips of the completed page for two seconds. The static pages remain HTML and SVG. Always unhide the leaf before measuring it. The desktop dock is at the lower edge of the book to fit alongside the existing portrait. No WebGL or remote renderer is required.
+- Verified on local Chromium at 1920×1080, 1440×900, 834×1194 and 390×844. Tested automatic completion, page carryover, pause/resume, replay, keyboard, mouse drag, simulated touch, skip, reduced motion and the full-story dialog. Recheck on physical iOS and Android before publication. Run node --test tests/content.test.js tests/versions.test.js and node --check script.js. Serve on loopback and open /#profile.
+- This is an approximation of hand movement. For a more exact pinch, obtain a separate page-turn performance with no private writing visible. Do not upload private material for generation.

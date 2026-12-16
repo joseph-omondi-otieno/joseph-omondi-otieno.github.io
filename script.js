@@ -753,7 +753,7 @@
   const journal = $(".journal");
   const pageText = $("#about-text");
   const leaf = $(".journal-leaf");
-  const pen = $(".story-pen");
+  const pen = $(".desk-pen");
   const fullStory = $("#story-full");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const storyBodies=[C.about[0], RAW.about[2], C.about[1], RAW.about[3]];
@@ -764,18 +764,22 @@
   const [prev,read,pause,next] = profile.querySelectorAll(".story-actions button");
   read.onclick=()=>{fullStory.showModal();fullStory.scrollTop=0};
   const advance=c=>" .,;".includes(c)?6:"ijl".includes(c)?7:"mwMW".includes(c)?21:"ft-1I".includes(c)?10:/[A-Z]/.test(c)?17:12.7;
-  let chapter=-1,paths=[],lastPath=-1,progress=0,goal=0,frame=0,lastTime=0,anchor=null;
-  let paused=false, duration=0, skipInk=false;
-  const skipButton=$("#skip-ink");
-  skipButton.onclick=()=>{
-    const before=journal.getBoundingClientRect().top;
-    skipInk=true;
-    layoutStory();
-    window.scrollBy({top:journal.getBoundingClientRect().top-before,behavior:"instant"});
-    read.focus({preventScroll:true});
-  };
-  const lengths=new Map();
-  let bookWidth,bookHeight,penWidth,penRoom;
+  let chapter=0, paths=[], lastPath=-1, duration=0, bookWidth, bookHeight;
+  let paused=false, skipInk=false, elapsed=0, phase="ink", target=0;
+  let visible=false, frame=0, previousTime=0, lastTip, dock, gripWidth;
+  const lengths=new Map(), skipButton=$("#skip-ink");
+  const grip=$(".author-hand"), turnHand=$(".turn-grip"), left=$(".previous-leaf");
+  const canvas=$(".turn-sheet"), ctx=canvas.getContext("2d");
+  const paper=new Image();
+  paper.src="assets/art/story-reference.webp";
+  const staticMode=()=>reduced.matches||skipInk;
+  const mobile=()=>matchMedia("(max-width:740px)").matches;
+  const clamp=t=>Math.max(0,Math.min(1,t));
+  const smooth=t=>clamp(t)**2*(3-2*clamp(t));
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const move=(a,b,t)=>a.map((n,i)=>mix(n,b[i],t));
+  // Relative bursts and brief holds from local pen-tip sampling. No traced coordinates.
+  const cadence=[1.12,.88,.79,.94,1.06,1.32,.82,1.01,.91,1.17];
   function compose(i){
     chapter=i;
     links.forEach((link,j)=>j===i?link.setAttribute("aria-current","step"):link.removeAttribute("aria-current"));
@@ -784,11 +788,11 @@
     pageText.replaceChildren();
     paths=[];lastPath=-1;duration=0;
     const book=journal.getBoundingClientRect();
-    bookWidth=book.width;bookHeight=book.height;penWidth=pen.clientWidth;
-    penRoom=Math.min(innerWidth-book.left-10,bookWidth+6);
+    bookWidth=book.width;bookHeight=book.height;gripWidth=grip.offsetWidth;
+    dock=[bookWidth*(mobile()?.34:.63),bookHeight*1.012,-7];
     const width=pageText.clientWidth;
     const available=leaf.clientHeight-pageText.offsetTop-5;
-    let scale=Math.min(1.03,width/248),rows;
+    let scale=Math.min(.97,width/254),rows;
     do {
       rows=[""];let x=0;
       for(const word of body.split(" ")){
@@ -821,7 +825,7 @@
       let x=3;
       for(const c of row){
         const segments=c===" "?[]:scriptLetters[c].match(/M[^M]+/g);
-        const ms=82/Math.max(1,segments.length);
+        const ms=98*cadence[paths.length%cadence.length]/Math.max(1,segments.length);
         for(const d of segments){
           const path=document.createElementNS(svg.namespaceURI,"path");
           path.setAttribute("transform",`translate(${x} 4) skewX(-12)`);
@@ -832,119 +836,222 @@
           paths.push({path,length,scale,x:originX+x*scale,y:originY+4*scale,start:duration,ms});
           duration+=ms;
         }
-        duration+=c===' '?50:c==='.'?320:c===','||c===';'?125:0;
+        duration+=c===' '?112:c==='.'?460:c===','||c===';'?180:16;
         x+=advance(c);
       }
+      duration+=290;
       originY+=35*scale;
     }
     pageText.append(fragment);
   }
-  function write(fraction){
-    const elapsed=duration*fraction;
-    let idx=paths.findIndex(stroke=>stroke.start+stroke.ms>elapsed);
-    const at=idx<0?paths.length:idx+Math.max(0,(elapsed-paths[idx].start)/paths[idx].ms);
-    const end=Math.floor(at);
-    for(let j=lastPath<0?0:Math.min(lastPath,end);j<Math.min(paths.length,lastPath<0?paths.length:Math.max(lastPath,end)+1);j++){
-      const {path,length}=paths[j];
-      path.style.strokeDashoffset=length*(1-Math.max(0,Math.min(1,at-j)));
+
+  function point(stroke,t){
+    const p=stroke.path.getPointAtLength(stroke.length*t);
+    return [stroke.x+(p.x-.21256*p.y)*stroke.scale,stroke.y+p.y*stroke.scale,
+      15+3*(stroke.y/bookHeight)+2*Math.sin(stroke.x/bookWidth*13)];
+  }
+  function pose([x,y,angle],lift=0){
+    grip.style.transform=`translate3d(${x}px,${y-lift}px,0) rotate(${angle-18.4}deg) translateY(-16.94%)`;
+  }
+  function write(time){
+    let end=lastPath<0?0:lastPath;
+    while(end<paths.length&&paths[end].start+paths[end].ms<=time)end++;
+    const active=paths[end],part=active?clamp((time-active.start)/active.ms):1;
+    const stop=lastPath<0?paths.length:Math.min(paths.length,end+1);
+    for(let j=Math.max(0,lastPath);j<stop;j++){
+      const s=paths[j];
+      s.path.style.strokeDashoffset=s.length*(j<end?0:j===end?1-part:1);
     }
     lastPath=end;
-    const active=paths[end];
-    if(!active){
-      pen.style.transform=`translate3d(${bookWidth*(innerWidth<=740?.51:.68)}px,${bookHeight*.87}px,0) translateY(-50%) rotate(-12deg)`;
-      return;
+    if(!paths.length){lastTip=dock;pose(dock);return}
+    lastTip=active?point(active,part):point(paths.at(-1),1);
+    let lift=0;
+    if(active&&time<active.start&&end){
+      const before=paths[end-1],gap=active.start-before.start-before.ms;
+      const t=smooth(1-(active.start-time)/gap);
+      lastTip=move(point(before,1),lastTip,t);
+      lift=Math.sin(t*Math.PI)*Math.min(13,gap*.055);
     }
-    const tip=active.path.getPointAtLength(active.length*(at-end));
-    const x=active.x+(tip.x-.21256*tip.y)*active.scale;
-    const y=active.y+tip.y*active.scale;
-    const angle=Math.acos(Math.min(.96,Math.max(.08,(penRoom-x)/penWidth)));
-    const reach=Math.min(penWidth,Math.max(70,(bookHeight-y+10)/Math.sin(angle)));
-    pen.style.transform=`translate3d(${x}px,${y}px,0) translate(-.75%,-50%) rotate(${angle}rad) scale(${reach/penWidth})`;
+    pose(lastTip,lift);
   }
-  function display(value,animate){
-    const i=Math.max(0,Math.min(3,Math.floor(value)));
-    if(chapter!==i){
-      compose(i);
+  function showPage(i,amount=0){
+    grip.style.opacity=1;
+    leaf.hidden=false; // Measure the newly revealed page at its rendered size.
+    left.replaceChildren();
+    if(i>0&&!mobile()){
+      compose(i-1);write(duration);
+      const copy=pageText.cloneNode(true);
+      copy.removeAttribute("id");
+      left.append(leaf.firstElementChild.cloneNode(true),copy);
+    }
+    compose(i);
+    elapsed=duration*amount;
+    write(elapsed);
+    leaf.hidden=false;
+    canvas.hidden=turnHand.hidden=true;
+    pen.style.transform=`translate(${dock[0]}px,${dock[1]}px) translateY(-50%) rotate(${dock[2]}deg)`;
+    grip.hidden=staticMode()||amount===1;
+    pen.hidden=!grip.hidden;
+    prev.disabled=i===0;next.disabled=i===chapters.length-1;
+    phase=amount===1?"rest":"ink";
+  }
+  // Rasterise just one completed leaf, once per turn. Resting pages stay selectable.
+  const texture=document.createElement("canvas");
+  let hinge,span;
+  function prepareSheet(){
+    hinge=mobile()?0:bookWidth/2;span=bookWidth-hinge;
+    const scale=Math.min(2,1200/span);
+    texture.width=Math.round(span*scale);texture.height=Math.round(bookHeight*scale);
+    canvas.width=Math.round(bookWidth*scale);canvas.height=Math.round(bookHeight*1.3*scale);
+    ctx.setTransform(scale,0,0,scale,0,bookHeight*.2*scale);
+    const g=texture.getContext("2d");
+    g.scale(scale,scale);
+    g.fillStyle="#f5dfc2";g.fillRect(0,0,span,bookHeight);
+    if(paper.naturalWidth)g.drawImage(paper,671,216,342,394,0,0,span,bookHeight);
+    g.translate(-hinge,0);
+    const heading=leaf.firstElementChild;
+    g.font=getComputedStyle(heading).font;
+    g.fillStyle="#392719";g.textBaseline="middle";
+    g.fillText(heading.textContent,leaf.offsetLeft,leaf.offsetTop+heading.offsetHeight/2);
+    g.strokeStyle="#14223b";g.lineWidth=1.5;g.lineCap=g.lineJoin="round";
+    for(const s of paths){
+      g.save();g.translate(s.x,s.y);g.scale(s.scale,s.scale);
+      g.transform(1,0,-.21256,1,0,0);
+      g.stroke(new Path2D(s.path.getAttribute("d")));g.restore();
+    }
+    leaf.hidden=true;canvas.hidden=false;
+  }
+  function turn(t){
+    const h=bookHeight,arc=Math.sin(Math.PI*t);
+    const endX=hinge+span*.95*Math.cos(Math.PI*t+.42*arc);
+    ctx.clearRect(0,-h*.21,bookWidth,h*1.32);
+    const light=ctx.createLinearGradient(endX,0,endX+span*.58,0);
+    light.addColorStop(0,"rgba(63,30,6,"+arc*.47+")");light.addColorStop(1,"rgba(63,30,6,0)");
+    ctx.fillStyle=light;
+    ctx.fillRect(endX,h*.04,Math.min(span*.58,bookWidth-endX),h*.88);
+    // Project narrow strips around the binding with a delayed, lifted outer corner.
+    const corner=u=>{
+      const a=Math.PI*t+arc*(u-.48)*.81;
+      return [hinge+span*u*Math.cos(a)*.945,h*(.04-u*arc*.225),h*(.94-u*arc*.30-.08*arc*Math.sin(u*Math.PI))];
+    };
+    let edge=corner(0);
+    for(let i=0;i<56;i++){
+      const u=i/56,b=corner((i+1)/56),[x,y,z]=edge;
+      const dx=b[0]-x,du=dx+(dx<0?-.6:.6);
+      ctx.save();
+      ctx.transform(du,b[1]-y,0,z-y,x,y);
+      if(dx>0)ctx.drawImage(texture,u*texture.width,0,texture.width/56,texture.height,0,0,1,1);
+      else if(paper.naturalWidth)ctx.drawImage(paper,671+u*341,216,341/56,394,0,0,1,1);
+      else {ctx.fillStyle="#f5e1c6";ctx.fillRect(0,0,1,1)}
+      ctx.fillStyle=`rgba(85,43,10,${arc*(.05+.23*Math.pow(Math.cos(u*3.6+t*3),4))})`;
+      ctx.fillRect(0,0,1,1);
+      ctx.fillStyle="#d39132";ctx.fillRect(0,.991,1,.009);
+      ctx.restore();edge=b;
+    }
+    const [x,y,z]=edge;
+    turnHand.hidden=false;
+    turnHand.style.opacity=clamp(t*18)*clamp((1-t)*8);
+    turnHand.style.transform=`translate(${x}px,${mix(y,z,.75)}px) rotate(${-16+arc*28}deg) translate(-11%,-25%)`;
+  }
 
-      if(animate&&!(reduced.matches||skipInk))journal.querySelector(".verso").animate([{transform:"scaleX(-.96) rotateY(20deg)",opacity:.8},{transform:"scaleX(-1)",opacity:1}],{duration:310,easing:"ease-out"});
-    }
-    write(Math.min(1,(value-i)*1.15));
+  function startTurn(i){
+    target=i;
+    write(duration);
+    grip.style.opacity=1;grip.hidden=false;pen.hidden=true;
+    phase="dock";elapsed=0;
   }
-  function tick(time){
+  function tick(now){
     frame=0;
-    if(paused||(reduced.matches||skipInk)||fullStory.open)return;
-    const target=Math.floor(goal);
-    if(target!==chapter){
-      progress=target;
-      display(progress,true);
+    if(!running())return;
+    elapsed+=previousTime?Math.min(80,now-previousTime):0;
+    previousTime=now;
+    if(phase==="ink"){
+      write(elapsed);
+      if(elapsed>=duration+680)startTurn(chapter+1);
+    }else if(phase==="dock"){
+      const t=smooth(elapsed/640);
+      if(t===1){pen.hidden=false;grip.style.opacity=1-clamp((elapsed-640)/190)}
+      pose(move(lastTip,dock,t),bookHeight*.065*Math.sin(t*Math.PI));
+      if(elapsed>=830){
+        grip.hidden=true;pen.hidden=false;
+        if(target===chapters.length){phase="rest";updateControl();return}
+        prepareSheet();phase="turn";elapsed=0;
+      }
+    }else if(phase==="turn"){
+      const t=smooth(elapsed/2000);
+      turn(t);
+      if(t===1){
+        showPage(target);
+        phase="pickup";elapsed=0;
+        pose(dock);pen.hidden=false;grip.style.opacity=0;
+      }
+    }else if(phase==="pickup"){
+      grip.style.opacity=clamp(elapsed/190);pen.hidden=elapsed>=190;
+      const t=smooth((elapsed-190)/720);
+      pose(move(dock,lastTip,t),bookHeight*.06*Math.sin(t*Math.PI));
+      if(t===1){phase="ink";elapsed=0}
     }
-    const step=Math.max(0,Math.min(100,time-lastTime))/Math.max(1,duration)/1.15;
-    lastTime=time;
-    progress=goal<progress?goal:Math.min(goal,progress+step);
-    display(progress,false);
-    if(progress<goal&&progress-chapter<1/1.15)frame=requestAnimationFrame(tick);
+    frame=requestAnimationFrame(tick);
   }
-  function resumeInk(){
-    if(!paused&&!frame&&!(reduced.matches||skipInk)){lastTime=performance.now();frame=requestAnimationFrame(tick)}
+  function running(){
+    return visible&&!paused&&!staticMode()&&!fullStory.open&&!document.hidden&&phase!=="rest";
   }
-  pause.onclick=()=>{
-    paused=!paused;
-    pause.setAttribute("aria-label",paused?"Resume writing":"Pause writing");
-    pause.textContent=paused?"▶":"Ⅱ";
-    if(!paused)resumeInk();
-  };
-  fullStory.addEventListener("close",resumeInk);
-  function scrollStory(){
-    if((reduced.matches||skipInk)||fullStory.open)return;
-    const rect=profile.getBoundingClientRect();
-    const sticky=profile.classList.contains("tracking");
-    const stage=$(".story-stage");
-    const offset=Number(stage.dataset.pin);
-    const distance=sticky?rect.height-stage.offsetHeight:journal.offsetHeight*.85;
-
-    if(rect.bottom<0||rect.top>innerHeight){cancelAnimationFrame(frame);frame=0;return;}
-    if(anchor!==null && Math.abs(scrollY-anchor)<6)return;
-    anchor=null;
-    const value=sticky?(offset-rect.top)/distance:
-      (innerHeight*.88-journal.getBoundingClientRect().top)/distance;
-    const wanted=sticky?Math.min(3.95,Math.max(0,value*3.48+.55)):Math.min(.96,Math.max(0,value));
-    goal=wanted;
-    if(progress!==goal)resumeInk();
+  function updateControl(){
+    const replay=phase==="rest";
+    pause.setAttribute("aria-label",replay?"Replay chapter":paused?"Resume writing":"Pause writing");
+    pause.textContent=replay?"↻":paused?"▶":"Ⅱ";
+  }
+  function schedule(){
+    updateControl();
+    previousTime=0;
+    if(frame)cancelAnimationFrame(frame);
+    frame=running()?requestAnimationFrame(tick):0;
   }
   function selectChapter(i){
-    cancelAnimationFrame(frame);frame=0;anchor=scrollY;
-    const n=(i+4)%4;
-    if(profile.classList.contains("tracking")&&!(reduced.matches||skipInk)){
-      const stage=$(".story-stage");
-      const start=scrollY+profile.getBoundingClientRect().top-Number(stage.dataset.pin);
-      anchor=start+(profile.offsetHeight-stage.offsetHeight)*(n+.35)/3.48;
-      window.scrollTo({top:anchor,behavior:"instant"});
-    }
-    progress=goal=n+.9;display(progress,true);
+    if(i<0||i>=chapters.length)return;
+    if(staticMode()||paused||i<=chapter||phase==="turn"||phase==="dock")showPage(i,1);
+    else startTurn(i);
+    schedule();
   }
-  links.forEach((link,i)=>link.onclick=()=>{fullStory.close();selectChapter(i)});
+  function layoutStory(){
+    const i=phase==="turn"||phase==="dock"?Math.min(target,chapters.length-1):chapter;
+    const amount=staticMode()||phase==="rest"?1:phase==="ink"&&duration?clamp(elapsed/duration):0;
+    showPage(i,amount);
+    pause.hidden=skipButton.hidden=staticMode();
+    schedule();
+  }
   prev.onclick=()=>selectChapter(chapter-1);
   next.onclick=()=>selectChapter(chapter+1);
-  function layoutStory(){
-    cancelAnimationFrame(frame);frame=0;
-    const stage=$(".story-stage");
-    const top=Math.min(92,innerHeight-stage.offsetHeight);
-    stage.dataset.pin=top;
-    stage.style.top="0px";
-    profile.classList.toggle("tracking",!(reduced.matches||skipInk)&&stage.offsetHeight<=innerHeight);
-    if(profile.classList.contains("tracking"))stage.style.top=top+"px";
-    const keep=Math.max(0,chapter);
-    compose(keep);
-    skipButton.hidden=pause.hidden=reduced.matches||skipInk;
-    if(reduced.matches||skipInk)selectChapter(keep);
-    else {write(Math.min(1,(progress-keep)*1.15));goal=progress;anchor=null;scrollStory()}
-  }
+  skipButton.onclick=()=>{skipInk=true;layoutStory();read.focus({preventScroll:true})};
+  pause.onclick=()=>{
+    if(phase==="rest"){paused=false;showPage(chapter)}
+    else paused=!paused;
+    schedule();
+  };
+  links.forEach((link,i)=>link.onclick=()=>{fullStory.close();showPage(i,1);schedule()});
+  fullStory.addEventListener("close",schedule);
+  let press;
+  journal.onpointerdown=e=>{if(e.isPrimary&&e.button===0)press=[e.clientX,e.clientY]};
+  journal.onpointercancel=()=>press=null;
+  journal.onpointerup=e=>{
+    if(!press)return;
+    const dx=e.clientX-press[0],dy=e.clientY-press[1];
+    press=null;
+    if(e.pointerType==="mouse"&&!getSelection().isCollapsed&&Math.abs(dx)<45)return;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)selectChapter(chapter-Math.sign(dx));
+    else if(Math.abs(dx)+Math.abs(dy)<9){
+      const x=(e.clientX-journal.getBoundingClientRect().left)/bookWidth;
+      if(x<.14||x>.86)selectChapter(chapter+(x>.5?1:-1));
+    }
+  };
   layoutStory();
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.34;schedule();
+  },{threshold:[0,.34]}).observe(journal);
   document.fonts.ready.then(layoutStory);
   window.addEventListener("resize",layoutStory);
-  window.addEventListener("scroll",scrollStory,{passive:true});
+  document.addEventListener("visibilitychange",schedule);
   reduced.addEventListener("change",layoutStory);
-
 
   }
   /* ----- shareable links: content is built by script, so jump again once it exists ----- */

@@ -1,0 +1,43 @@
+/* All moving layers share the book's coordinate system. */
+#profile .journal{touch-action:pan-y;cursor:grab}
+#profile .journal:active{cursor:grabbing}
+#profile .written svg{color:#14223b}
+#profile .previous-leaf{left:10%;pointer-events:auto}
+.previous-leaf .written{display:block;position:relative;white-space:pre;color:transparent}
+#profile .journal-leaf h3{font-weight:600}
+#profile .story-desk{isolation:isolate}
+#profile .story-actions{z-index:9}
+#profile .story-actions button:disabled{opacity:.56;cursor:default}
+#profile .story-actions button{touch-action:manipulation}
+#profile .journal canvas,.author-hand,.turn-grip,.desk-pen{position:absolute;pointer-events:none;left:0;top:0;max-width:none}
+#profile .journal canvas{width:100%;height:130%;top:-20%;z-index:3;filter:drop-shadow(6px 10px 10px #31170054)}
+.author-hand,.turn-grip{width:36%;aspect-ratio:550/620;transform-origin:0 0;z-index:5;will-change:transform;filter:drop-shadow(2px 6px 4px #250d0061)}
+.author-hand:before,.turn-grip:before,.turn-grip:after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat;mask-image:linear-gradient(black 72%,transparent 99%)}
+.author-hand:before{background-image:url(assets/art/writing-grip.webp)}
+.turn-grip:before{background-image:url(assets/art/page-fingers.webp);transform:translate(6%,28%) rotate(2deg)}
+.turn-grip:after{background-image:url(assets/art/page-grip.webp);clip-path:polygon(0 0,100% 0,100% 54%,98% 60%,94% 100%,0 100%)}
+.gold-pen{position:absolute;left:0;top:16.94%;width:113%;height:14.8%;transform-origin:left center;transform:translateY(-50%) rotate(18.4deg);background:linear-gradient(#3c2308,#ffdf86 12%,#fff4cc 22%,#c78b32 35%,#65400e 72%,#e7ac4e 87%,#291306);clip-path:polygon(0 49%,10% 22%,57% 10%,70% 1%,96% 1%,99% 12%,100% 55%,98% 96%,70% 100%,57% 90%,10% 79%,0 52%)}
+.gold-pen:before{content:"";position:absolute;inset:0 4% 0 13%;background:linear-gradient(90deg,transparent 60%,#583300 60.3%,#ffeba6 61%,#8c4f0f 63%,transparent 63.3%,transparent 65%,#e9bd65 66%,transparent 66.6%),linear-gradient(#030e08,#084231 20%,#518a6e 30%,#043b2d 37%,#01140d 68%,#000805 86%,#2a6143)}
+.gold-pen:after{content:"";position:absolute;right:3%;width:24%;height:11%;top:24%;background:linear-gradient(#fff4bf,#d59b42 55%,#57320e);border-radius:10px;box-shadow:0 2px 2px #0008}
+.author-hand:after{content:"";position:absolute;inset:0;background:url(assets/art/writing-grip.webp) center/100% 100%;clip-path:polygon(0 0,36% 0,32% 16%,14% 19%,20% 24%,28% 33%,21% 40%,0 37%)}
+.desk-pen{aspect-ratio:6.76;width:40.68%;transform-origin:left center;z-index:2;filter:drop-shadow(1px 4px 2px #12090080)}
+.desk-pen .gold-pen{inset:0;width:100%;height:100%;transform:none}
+#profile .journal [hidden]{display:none}
+#profile .story-desk{padding-bottom:1vw}
+@media(max-width:740px){
+ #profile .previous-leaf{display:none}
+ #profile .author-hand,#profile .turn-grip{width:54%}
+ #profile .desk-pen{width:61%}
+ #profile .journal{overflow:visible}
+ #profile .story-actions{padding-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.author-hand,.turn-grip,#profile .journal canvas{display:none}}
+
+/* Continue the photographed wrist into a shirt cuff, beyond the camera crop. */
+.author-hand:before,.turn-grip:before,.turn-grip:after{mask-image:none}
+.turn-grip:before{transform:translate(5%,28%) rotate(2deg);clip-path:inset(0 6% 0 0 round 16%)}
+.turn-grip:after{clip-path:polygon(0 0,100% 0,96% 54%,98% 64%,100% 100%,0 100%)}
+.sleeve{position:absolute;top:90%;left:29%;width:76%;height:235%;transform:rotate(-24deg);transform-origin:46% 0;z-index:1;border-radius:15% 11% 0 0 / 2% 2% 0 0;background:repeating-linear-gradient(94deg,#fff1 0,transparent 1px 3px),linear-gradient(90deg,#090d0f,#22282b 18%,#0e1317 37%,#282f32 74%,#080e11);box-shadow:inset 0 2px 4px #0008}
+.sleeve:before{content:"";position:absolute;inset:-2% 1% auto;height:6%;border-radius:12% 12% 50% 35%/28% 30% 36% 40%;background:linear-gradient(90deg,#a4967c,#ffefd1 19%,#cdbb9f 60%,#f9e8cd 85%,#ac9b84);box-shadow:0 3px 8px #020303b3,inset 0 -3px 2px #76604355}
+.sleeve:after{content:"";position:absolute;top:3%;width:100%;height:16%;background:linear-gradient(90deg,#090d0f,#22282b 18%,#0e1317 37%,#282f32 74%,#080e11);border-top:1px solid #655f53;border-radius:18% 12% 0 0/8% 6% 0 0}
+#profile .story-actions{z-index:8}
