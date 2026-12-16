@@ -95,12 +95,32 @@ Reviewed Codex's `journal-handwriting-local` checkpoint (`346d319`) independentl
 - Live-verified at `https://joseph-omondi-otieno.github.io/#education`: all 5 credential tabs (Overview, Maritime, Education, ICT, Compliance) checked directly — each shows its own correctly color-matched floor reflection/glow (emerald, ocean-blue, emerald, sapphire, champagne-gold respectively), zero console errors.
 - `development` remote re-confirmed unchanged by this step: `journal-handwriting-local` still at `d4131b5...` (matches local), journal/administration redesign still **not** merged into `main` and **not** deployed.
 
-### ⚠️ Open finding — raw hand-photo files are in pushed history on the `development` remote (private repo)
+### ✅ Resolved — history rewrite · 16 December 2026, user-authorized
 
-The three unreferenced files removed earlier (`writing-grip.webp`, `page-grip.webp`, `page-fingers.webp`) were introduced in commit `86736a5`, *before* my cleanup commit (`3296363`). Removing them with `git rm` took them out of the current file tree, but **the commit `86736a5` itself — and its blobs — are still part of the history of both pushed branches**: `journal-handwriting-local` (which descends from it) and `journal-before-gallery-86736a5` (which points directly at it). Both branches, including those blobs, are now on the `portfolio-development` GitHub repo.
+The raw hand-photo exposure logged above has been remediated by rewriting pushed history on the two affected branches, with explicit authorization.
 
-Mitigating facts, checked directly:
-- `portfolio-development` is a **private** repository (confirmed via `gh repo view`).
-- The production repo (`joseph-omondi-otieno.github.io`, public) was never touched by this history — confirmed `86736a5` is not an ancestor of `origin/main`.
+1. **Backup first.** Full mirror clone + verified bundle of `portfolio-development` saved to `E:\07-BACKUPS\2026-12-16-development-repo-pre-filter-repo\` before any rewrite (`git bundle verify` confirmed all 3 branches, complete history, sha1).
+2. **Installed `git-filter-repo` 2.47.0** (`python -m pip install git-filter-repo`; logged in the machine's `INSTALLATION_LOG.md`/`TOOL_REGISTRY.md`).
+3. **Rewrote in an isolated clone** (cloned from the local backup, not from GitHub directly — its own `origin` was the backup file, so there was no way to touch the real remote by accident) with `--invert-paths --path assets/art/writing-grip.webp --path assets/art/page-grip.webp --path assets/art/page-fingers.webp`.
+4. **Verified surgical precision before pushing anything:**
+   - `portfolio-v2-kenyan-luxury`'s hash was **unchanged** (`91db197...`) — it never contained these files, confirming nothing unrelated was touched.
+   - Searched the rewritten history for the 3 old blob SHAs and the 3 filenames — **zero matches** on both.
+   - Diffed old vs. new tip trees: `journal-handwriting-local`'s tip tree was **byte-identical** before/after (the files were already gone from its tip); `journal-before-gallery-86736a5`'s tip (which *was* `86736a5`) now differs by **exactly those 3 files and nothing else**.
+   - No tags exist on `development` at all — nothing else to check there.
+   - Re-ran all 19 tests against the rewritten content (both in a bare clone, where one pre-existing, unrelated check needs a locally-generated/gitignored preview file to pass, and with that file present, where all 19 pass) and re-verified the journal page-turn animation and the administration gallery live in a browser — both render and animate identically, zero console errors.
+5. **Pushed with lease protection, scoped to exactly the 2 affected branches:**
+   ```
+   git push --force-with-lease=refs/heads/journal-handwriting-local:4b69e6ed398849381a9d55fdd28bd8004eed173b \
+            --force-with-lease=refs/heads/journal-before-gallery-86736a5:86736a55638f0eea9a5a1a47978b69ca6d1aa3f6 \
+            https://github.com/joseph-omondi-otieno/portfolio-development.git \
+            journal-handwriting-local:journal-handwriting-local \
+            journal-before-gallery-86736a5:journal-before-gallery-86736a5
+   ```
+   `origin` (production) and its recovery tag were never referenced by this command and are confirmed unchanged.
+6. **Replacement hashes:**
+   - `journal-handwriting-local`: `4b69e6ed398849381a9d55fdd28bd8004eed173b` → **`7a38a1ae4d9229177ff9e8e9699f557f188e25fe`**
+   - `journal-before-gallery-86736a5`: `86736a55638f0eea9a5a1a47978b69ca6d1aa3f6` → **`5032fd5451121529656f437897f7fee638318ce0`**
+   - `portfolio-v2-kenyan-luxury` (unaffected): `91db1975fd4cda0f184734c175a02c256246be41` (unchanged)
+7. **Confirmed on the remote:** `git ls-remote development` shows only the new hashes; the old blob SHAs are unreachable from any ref, local or remote.
 
-This is not fully resolved: removing a file in a later commit does not erase it from git history, and these photos are still fetchable by anyone with access to the private repo via its commit history. Real remediation (purging the blobs with `git filter-repo`/BFG and re-pushing) would mean rewriting pushed history on `journal-handwriting-local` and `journal-before-gallery-86736a5`, which is a materially different operation from a plain push and needs explicit sign-off before it's done.
+**Remaining limitation, disclosed rather than hidden:** GitHub can retain a force-pushed commit's objects in its own backend for some time after a rewrite — reachable by direct SHA, not by browsing — until its internal garbage collection runs. Checked directly: `portfolio-development` has **0 forks** and its only collaborator is the owner (`joseph-omondi-otieno`), so there was no fork network or other account that could have retained a copy. If a stronger guarantee is wanted, GitHub Support can be asked to purge cached views of the old commits; not done here since it wasn't asked for.
