@@ -73,18 +73,19 @@ body:has(#control-room[open]){overflow:hidden}
  .room-grid{margin-block:1vw}
  .medium{margin-bottom:1vw}
 }
-#education .diploma{position:relative;aspect-ratio:350/410;align-self:end;width:97%;margin:0 auto 5%;filter:drop-shadow(0 12px 9px #000b)}
-.diploma img{position:absolute;width:100%;height:auto;opacity:0;transform:translateY(5px);transition:opacity .5s,transform .55s}
+#education .diploma-stage{position:relative;aspect-ratio:350/410;align-self:end;width:97%;margin:0 auto 5%}
+#education .diploma{filter:drop-shadow(0 12px 9px #000b)}
+.diploma img{position:absolute;width:100%;height:auto;opacity:0;transform:translateY(5px);transition:opacity .6s,transform .6s}
 .diploma img.on{opacity:1;transform:none}
-.academy .glass-file{border-bottom-color:var(--accent);transition:border-color .5s}
+.academy .glass-file{border-bottom-color:var(--accent);transition:border-color .6s}
 #education .subjects button[aria-pressed=true]{color:var(--accent);box-shadow:0 2px var(--accent)}
-@media(max-width:700px){#education .diploma{width:min(53%,215px)}}
+@media(max-width:700px){#education .diploma-stage{width:min(53%,215px)}}
 @media(prefers-reduced-motion:reduce){.diploma img,.academy .glass-file{transition:none}}
 
 #education:before{clip-path:inset(0 93.5% 0 0)}
 #education .scholar{align-items:center}
 #education .glass-file{min-height:min(34vw,650px)}
-#education .diploma{align-self:center}
+#education .diploma-stage{align-self:center}
 @media(min-width:701px){#education .wrap{min-height:min(47vw,905px)}}
 
 /* Suspended exhibition */

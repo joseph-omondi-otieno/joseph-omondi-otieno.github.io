@@ -484,6 +484,8 @@
   html(".subjects",RAW.credentialCategories.map(label=>`<button type="button">${esc(label)}</button>`).join(""));
   const subjectButtons=[...document.querySelectorAll(".subjects button")];
   const plinth=$(".diploma");
+  const reflect=$(".diploma-reflect"),glow=$(".diploma-glow");
+  const reflTints=["#36e39a","#4fb8ff","#36e39a","#5c8dff","#f4d79a"]; // Overview·Education emerald, Maritime ocean-blue, ICT sapphire, Compliance clear/champagne-gold
   const sculptures=[plinth.firstElementChild];
   let category=0;
   function showCredentials(i){
@@ -497,9 +499,13 @@
       plinth.append(img);
     }
     if(!sculptures[i].classList.contains("on")){
+      if(reflect&&glow){reflect.style.opacity=0;glow.style.opacity=0;}
       sculptures[i].decode().then(()=>{
         if(category!==i)return;
         sculptures.forEach((image,j)=>image.classList.toggle("on",i===j));
+        // the reflection and light spill swap together with the sculpture, same crossfade window
+        if(reflect){reflect.style.backgroundImage=`url(assets/art/credential-${i}.webp)`;reflect.style.opacity="";}
+        if(glow){glow.style.background=`radial-gradient(closest-side,${reflTints[i]} 0%,transparent 72%)`;glow.style.opacity="";}
       }).catch(()=>{}); // Keep the last loaded artwork if a request fails.
     }
     subjectButtons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));

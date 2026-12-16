@@ -578,3 +578,47 @@ for comparison.
 - Five luminous credential sculptures.png supplies five alpha-masked credential-0 through credential-4 WebPs, ordered by CONTENT.credentialCategories. Only the selected asset is shown. No document scans were added.
 - The 10 October 2023 office doorway photograph is the authentic full-length portrait. Separate role photographs and all eight historical images remain available.
 - The conversion rate and its illustrative date are in CONTENT.displayRate. Production assets use relative paths under assets/art. No external generation or deployment was used.
+
+## Education & credentials — floor reflection fix, 2026-12-16
+
+Bug: the five credential-sculpture tabs (Overview/Maritime/Education/ICT/Compliance)
+each swapped the sculpture artwork correctly, but the floor beneath it always showed
+the same baked-in emerald-green reflection, because the whole "academy" environment
+(pillars, lake-at-sunset windows, and floor strip) came from one static composite image,
+`Emerald glass education and credentials.webp`, originally rendered for the emerald
+Overview scroll and reused unchanged for every tab.
+
+Fix:
+- Pixel-sampled the source image, confirmed a genuine green colour bias (G channel
+  exceeding R/B by 10–30+) concentrated in the floor area beneath the pedestal, and
+  wrote a NumPy/Pillow script (desaturating only green-biased pixels toward a neutral
+  warm tone, leaving the wood pillars, sunset windows and gold highlights untouched) to
+  produce `assets/art/academy-environment.webp`, now wired in as the `--school`
+  background in `career.css` in place of the original file. No new Blender render was
+  needed for this part — a targeted colour correction of the existing architecture was
+  the more faithful fix, since the pillars/windows/lake backdrop were already correct
+  and didn't need rebuilding.
+- Replaced the old `-webkit-box-reflect` hack (Chromium/Safari-only, no Firefox
+  fallback, no independent timing control) with explicit `.diploma-reflect` (a
+  vertically-flipped, masked, blurred copy of the active credential's own alpha-masked
+  artwork — so the reflection is shape-accurate to that object's real silhouette, not a
+  generic box mirror) and `.diploma-glow` (a radial light-spill colour-matched per
+  category: `#36e39a` emerald for Overview/Education, `#4fb8ff` ocean-blue for Maritime,
+  `#5c8dff` sapphire for ICT, `#f4d79a` champagne-gold for Compliance) layers in
+  `career.css`/`script.js`. Both crossfade with the sculpture swap over 600ms (within
+  the requested 500–700ms window), driven by the same `decode().then()` callback that
+  already gated the sculpture's own fade, so all three stay in sync. The existing
+  `filter:drop-shadow` contact shadow was kept as-is (a neutral dark shadow is
+  physically correct regardless of the lit object's colour, so it didn't need to change
+  per tab).
+- Did not remodel the five sculptures themselves in Blender: they're flat alpha-masked
+  renders (from "Five luminous credential sculptures.png", see above), not separate
+  `.blend` scenes, and re-modelling five distinct glass/gold objects from scratch to get
+  true ray-traced per-object floor reflections would have been many hours of new
+  Blender work for a small UI element. The CSS-composited reflection reuses each
+  sculpture's own already-correct silhouette and colour instead, which is both faster
+  and (per the user's own stated preference) the "optimized pre-rendered reflection
+  passes and lightweight CSS" approach for this kind of element.
+- Verified all 5 tabs at desktop, 834px tablet and 390px mobile: correct colour per
+  tab, no console errors, no overflow, no leftover green cast in the floor strip or the
+  pillar-slice crops used on the section's edges.
