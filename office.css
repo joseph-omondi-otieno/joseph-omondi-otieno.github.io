@@ -1,6 +1,6 @@
 #administration{background:#0b100f;padding:0;color:#f6efe3}
 #administration>.wrap{width:100%;max-width:none}
-.parish-gallery{background:linear-gradient(180deg,transparent 35%,#07090622 67%,#140e0644),url(assets/art/parish-room.webp) center top/100% auto no-repeat,url(assets/art/parish-window.webp) 47.85% 4.6vw/17.2% 10vw no-repeat,url(assets/art/parish-timber.webp) left top/41% 17vw no-repeat,url(assets/art/parish-marble.webp) center bottom/100% 37vw no-repeat,#21160f;padding:0 4.8vw 4vw}
+.parish-gallery{background:linear-gradient(180deg,transparent 35%,#07090622 67%,#140e0644),url(assets/art/parish-room.webp) center top/100% auto no-repeat,url(assets/art/parish-window.webp) 47.85% 4.6vw/17.2% 10vw no-repeat,url(assets/art/parish-timber.webp) left top/41% 17vw no-repeat,url(assets/art/parish-marble.webp) center bottom/100% 37vw no-repeat,#21160f;padding:1.2vw 4.8vw 4vw}
 #administration .office__head{padding:3.45vw 0 1.4vw 7.8vw;gap:1.45vw;min-height:21.3vw;align-items:flex-start;margin:0;text-shadow:0 2px 7px #130903}
 .office__head>div{width:37vw}
 #administration .office__emblem{width:3.7vw}
