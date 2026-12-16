@@ -65,3 +65,12 @@ Branch `journal-handwriting-local` starts at `dbcbdde`. This work is local only.
 - A 2D canvas projects narrow textured strips of the completed page for two seconds. The static pages remain HTML and SVG. Always unhide the leaf before measuring it. The desktop dock is at the lower edge of the book to fit alongside the existing portrait. No WebGL or remote renderer is required.
 - Verified on local Chromium at 1920×1080, 1440×900, 834×1194 and 390×844. Tested automatic completion, page carryover, pause/resume, replay, keyboard, mouse drag, simulated touch, skip, reduced motion and the full-story dialog. Recheck on physical iOS and Android before publication. Run node --test tests/content.test.js tests/versions.test.js and node --check script.js. Serve on loopback and open /#profile.
 - This is an approximation of hand movement. For a more exact pinch, obtain a separate page-turn performance with no private writing visible. Do not upload private material for generation.
+
+## Latest local checkpoint · journal and administration · 16 December 2026
+
+Supersedes the previous cutout implementation. Work remains on journal-handwriting-local. Recovery branch journal-before-gallery-86736a5 preserves the starting point. No push, merge, cloud render, generation credit or publication. Obtain Joseph's approval before deployment.
+
+- Preview /#profile and /#administration on the loopback server at port 8738. The portrait stays beside the journal. Use Two pages on mobile to see both leaves. Read my full story bypasses animation.
+- See IMPLEMENTATION.md and design-references/ASSET_MANIFEST.md. Keep JournalDusk.blend and JournalDusk-source/ separately backed up because they are ignored. Local Blender ran in background mode while the two live connectors were disconnected.
+- Checked automatic progression through all four chapters, final resting pen, pause/resume, replay, skip, full biography, reduced motion, keyboard, mouse drag, touch swipe, phone spread toggle, all nine office disclosures by keyboard and a simulated touch disclosure. All 19 content/version tests passed. Screen-reader and physical phone checks remain open.
+- Differences from the studies include the preserved portrait and headline, a smaller animated book, discrete pre-rendered finger poses, approximated page contact and a baked office still life. The additional responsibilities wrap to retain all six descriptions. Do not confuse browser-clock footage with physical hardware performance.

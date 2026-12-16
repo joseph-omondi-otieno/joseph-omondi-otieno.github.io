@@ -56,3 +56,13 @@ Static site, no build step, no `package.json`, no test runner beyond the ad-hoc
 - No automated test suite runs in CI; `node --test tests/` (per `README.md`) is manual.
 - No GitHub Actions workflow exists for Pages — `main` is served directly as classic GitHub
   Pages (Settings → Pages → Deploy from branch). A push to `main` is itself the deploy.
+
+## Journal and office update · 16 December 2026
+
+The journal at #profile uses the existing content.js biography and SVG alphabet. script.js drives the hand from the same partial path length as the ink, including the skew and projected nib offset. It blends two Cycles poses during lifts, moves the pen to its rest and uses a separate pinch pose. The page turns over 1,870 ms. A 24 × 9 canvas mesh uses the Blender sheet's projection equations, including vertical variation at the free corner. The completed leaf is rasterised for the turn only. Resting pages use selectable text. No live 3D engine or external inference is needed.
+
+Journal controls include arrow keys within the controls, mouse drag, touch, full text, pause/resume, replay, skip and static reduced-motion mode. At 740 px and below the view defaults to a single page and offers a spread toggle. The hand may extend beyond the stage and is clipped without document-level scrolling.
+
+The #administration header, three live HTML panels and additional responsibilities use office.css, C.officeGallery, C.admin and C.adminAlso. Nine native details controls retain full descriptions. The existing renovation study follows the gallery.
+
+Playwright Chromium tested 1920×1080, 1440×900, 834×1194 and 390×844. One cache-disabled localhost run at each size reached DOMContentLoaded in 638, 606, 1015 and 1384 ms respectively. No document overflow, console errors or HTTP errors observed in these checks. Measurements reflect this host and run only. The demo video uses 24 browser-clock samples per second and is not a live GPU frame-rate measurement.

@@ -35,6 +35,7 @@ const CONTENT = {
   storyRole: "Administrative Secretary, Bookkeeper & AV Technician",
   storyPlace: "St. Theresa’s Cathedral, Kibuye",
   storyDisciplines: "Administration · Finance · ICT · Audiovisual Production",
+  storySpread: ["Two pages","Single page"],
   storyTitles: ["Where It Began", "Behind the Control Room", "Beyond the Numbers", "Building for Tomorrow"],
   availability: "Open to International & Shipboard Opportunities",
 
@@ -363,6 +364,13 @@ const CONTENT = {
   workbooksNote: "Original workbooks can be shown at interview, with personal details hidden. Names of members, tenants, contractors, staff and donors are withheld here.",
 
   /* Administration highlights (counts only, no personal data) */
+  officeGallery: {
+    year:"2026",
+    description:"Correspondence, registers, procurement and visitors: the quiet, careful work that keeps a busy parish in order. Counts are from 2026.",
+    groups:["Correspondence & records","Parish administration","Operations & coordination"],
+    short:["Sunday & feast-day announcements","Recommendation letters","Sets of meeting minutes","Marriage files","Sacrament ceremonies prepared","ADOK parish & deanery elections","Contractor quotations","Market stalls on the rent register","Bishops hosted from Uganda, Rwanda and Nigeria, plus the Apostolic Nuncio"],
+    unit:"countries",more:"Also"
+  },
   admin: [
     { value: "40", label: "Sunday & feast-day announcements written in 2026" },
     { value: "16", label: "Recommendation letters: schools, universities, banks, SACCOs and sponsors" },

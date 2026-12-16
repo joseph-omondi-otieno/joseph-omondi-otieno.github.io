@@ -622,3 +622,11 @@ Fix:
 - Verified all 5 tabs at desktop, 834px tablet and 390px mobile: correct colour per
   tab, no console errors, no overflow, no leftover green cast in the floor strip or the
   pillar-slice crops used on the section's edges.
+
+## Journal and parish gallery · local development, 16 December 2026
+
+- The [MakeHuman base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) explicitly identifies its CC0 release in the OBJ header. SHA-256 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c.
+- The [default skeletal weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) list CC0 in the file metadata. SHA-256 0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625. See [MakeHuman licensing](https://static.makehumancommunity.org/about/license.html). Only the right hand and wrist subset is used. No MakeHuman application code or paid stock assets are shipped.
+- JournalDusk.blend is the local editable Blender source. JournalDusk-source/ contains the two data files, base.py, model.py and RGBA masters. The generator builds a custom pressure, release and pinch shape-key rig from the finger weights, a lathed pen, cuff and jacket, warm area lights and a keyed paper mesh. Blender 5.3 Cycles CPU, 1024 px, 22 samples. Files author-down, author-lift, author-pinch and author-rest are transparent WebPs totalling 164,038 bytes.
+- Joseph supplied Emerald journal page-turning study.png and Afrofuturist Parish Office at Dusk.png as approved ChatGPT artwork for this project. Use is scoped to this portfolio. No public stock license is claimed. Journal-vista, journal-wood and journal-leaf come from the unlettered portions of the study. The office uses parish-room, parish-window, parish-timber, parish-marble, parish-exhibit and nine individual office-0 through office-8 icon WebPs. The office still life is part of the supplied scene. It has no separate mesh.
+- Older photographic grip assets are unused. Do not include raw handwriting footage or signature images in publication. All production filenames above are lowercase under assets/art/. Editable masters and original references stay local in the ignored design-references directory.

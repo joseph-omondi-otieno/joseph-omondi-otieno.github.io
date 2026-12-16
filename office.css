@@ -1,0 +1,74 @@
+#administration{background:#0b100f;padding:0;color:#f6efe3}
+#administration>.wrap{width:100%;max-width:none}
+.parish-gallery{background:linear-gradient(180deg,transparent 35%,#07090622 67%,#140e0644),url(assets/art/parish-room.webp) center top/100% auto no-repeat,url(assets/art/parish-window.webp) 47.85% 4.6vw/17.2% 10vw no-repeat,url(assets/art/parish-timber.webp) left top/41% 17vw no-repeat,url(assets/art/parish-marble.webp) center bottom/100% 37vw no-repeat,#21160f;padding:0 4.8vw 4vw}
+#administration .office__head{padding:3.45vw 0 1.4vw 7.8vw;gap:1.45vw;min-height:21.3vw;align-items:flex-start;margin:0;text-shadow:0 2px 7px #130903}
+.office__head>div{width:37vw}
+#administration .office__emblem{width:3.7vw}
+#administration .eyebrow{font:500 clamp(11px,.96vw,18px) var(--sans);letter-spacing:.22em;color:#ffda86;padding:.55vw 0 .6vw;margin:0;border-bottom:1px solid #c7974c99}
+#administration .eyebrow span{display:none}
+#administration h2{font:600 3.65vw/1.08 var(--serif);margin:.65vw 0 .4vw;letter-spacing:-.025em;color:#ffefcd}
+#administration h2 em,#admin-also em{color:#efbe69}
+#administration .office__lede{font:400 clamp(14px,1.07vw,23px)/1.34 var(--sans);margin:0;color:#fff5e4}
+.office-year{display:inline-block;border:1px solid #dbac52;background:#06241aeb;font:600 clamp(16px,1.35vw,27px) var(--serif);letter-spacing:.08em;padding:1px 1.3vw;border-radius:5px;margin-top:.65vw;color:#ffdc89}
+#admin-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.05vw}
+.office-pane,#admin-also{position:relative;background:linear-gradient(118deg,#1d1c11ed 5%,#30251bdf 73%,#473525be);border:1px solid #d99a40;box-shadow:0 13px 21px #0009,inset 0 1px 4px #ffc56780,inset 0 -2px 2px #ffd39255;backdrop-filter:blur(10px);border-radius:1.2vw}
+.office-pane{padding:.1vw 1.1vw .65vw}
+.office-pane:before,.office-pane:after{content:"";position:absolute;inset:-2px 8% auto;height:2px;background:linear-gradient(95deg,transparent 14%,#f8c474 40%,#fffbd1 44%,#f7b75d 46%,transparent 78%);filter:drop-shadow(0 0 4px #f5b356)}
+.office-pane:after{inset:auto 4% -1px;transform:scaleX(-1)}
+#administration .office-pane h3{font:600 1.87vw/1.14 var(--serif);margin:1.15vw 0 1.15vw .65vw;color:#fff0d6;border-left:.36vw solid #8eaa28;padding-left:.75vw}
+.office-pane details{border-top:1px solid #be955670}
+.office-pane summary{display:grid;grid-template-columns:28% auto 1fr;align-items:center;min-height:6.05vw;cursor:pointer;list-style:none;position:relative}
+.office-pane summary::-webkit-details-marker{display:none}
+.office-pane img{width:100%;height:5.3vw;object-fit:contain;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse,#000 60%,transparent 76%);transition:transform .28s,filter .28s}
+.office-pane b{font:600 3.65vw/.93 var(--serif);color:#ffcd77;border-left:1px solid #d2b77f;margin-right:1vw;padding:0 0 .15vw 1.05vw;min-width:4.1vw}
+.office-pane small{display:block;font-size:1.32vw}
+.office-pane summary span{font:400 clamp(14px,1.12vw,24px)/1.22 var(--sans);color:#fff7eb;padding-right:.38vw}
+.office-pane summary:after{content:"+";position:absolute;right:0;bottom:.24em;color:#e7c07a;font:15px var(--sans)}
+.office-pane details[open] summary:after{content:"−"}
+.office-pane details[open],.office-pane summary:hover{background:linear-gradient(100deg,#07543666,transparent)}
+.office-pane summary:focus-visible{outline:2px solid #ffdc83;outline-offset:2px}
+.office-pane details p{margin:0;padding:.3em 1em 1.1em;font:400 clamp(15px,1vw,22px)/1.55 var(--sans)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.office-pane summary:hover img{transform:translateY(-2px);filter:brightness(1.22)}}
+#admin-also{display:flex;align-items:center;margin:3vw -1.5vw 0;border-radius:2vw;overflow:hidden}
+#admin-also em{font:italic 600 clamp(20px,1.52vw,34px) var(--serif);padding:1vw 2vw;background:#082917d1;align-self:stretch;display:grid;place-items:center}
+#admin-also ul{list-style:none;padding:0 1vw;display:grid;grid-template-columns:repeat(3,1fr);column-gap:1vw;row-gap:.38em;margin:.65em 0}
+#admin-also li{font:400 clamp(13px,.91vw,20px)/1.36 var(--sans);padding-left:1em;position:relative}
+#admin-also li:before{content:"";position:absolute;top:.5em;left:0;border-radius:50%;background:#ffcd78;width:.34em;height:.34em}
+#administration #renovation{width:min(90%,1300px);margin:auto;padding:3vw 0}
+@media(max-width:1100px){
+ .parish-gallery{background:url(assets/art/parish-exhibit.webp) right top/51% auto no-repeat,linear-gradient(#241608bf,#12100ef7),url(assets/art/parish-timber.webp) top/100% 30% repeat-y}
+ #administration .office__head{padding:3vw 0;min-height:29vw}
+ .office__head>div{width:44vw}#administration h2{font-size:4.2vw}
+ #admin-list{grid-template-columns:1fr;gap:20px}
+ .office-pane{padding:12px 20px;border-radius:18px}
+ #administration .office-pane h3{font-size:28px;border-width:4px;padding-left:12px}
+ .office-pane summary{grid-template-columns:17% 21% 1fr;min-height:86px}
+ .office-pane img{height:74px}
+ .office-pane b{font-size:44px;padding-left:16px}
+ .office-pane small{font-size:17px}
+ .office-pane summary span{font-size:17px}
+ #admin-also ul{grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+}
+@media(max-width:620px){
+ .parish-gallery{background:url(assets/art/parish-exhibit.webp) top center/100% auto no-repeat,linear-gradient(#110e0bd9,#17140dee),url(assets/art/parish-timber.webp) center/cover;padding-bottom:30px}
+ #administration .office__head{padding:55vw 0 22px}
+ .office__head>div{width:auto}#administration h2{font-size:clamp(34px,9.3vw,48px);margin:12px 0}
+ #administration .office__lede{font-size:16px}.office-year{margin-top:14px;padding:3px 14px}
+ .office-pane{padding:12px}#administration .office-pane h3{font-size:24px;margin:6px 0 16px}
+ .office-pane summary{grid-template-columns:21% 27% 1fr;min-height:95px}
+ .office-pane summary span{font-size:15px;padding-right:6px}
+ .office-pane b{font-size:33px;padding-left:8px}.office-pane small{font-size:14px}
+ #admin-also{display:block;margin:20px 0 0;border-radius:18px}#admin-also em{padding:8px}#admin-also ul{grid-template-columns:1fr;padding:6px 18px}#admin-also li{font-size:15px}
+}
+
+@media(max-width:1100px){
+ .parish-gallery{position:relative;isolation:isolate;background:linear-gradient(#1c100989,#0b100eed 67%),url(assets/art/parish-marble.webp) 50% 90%/auto 50%,#140d09}
+ .parish-gallery:before{content:"";position:absolute;inset:0 0 auto auto;z-index:-1;width:55%;aspect-ratio:670/350;background:url(assets/art/parish-exhibit.webp) center/cover;mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(black 91%,transparent);mask-composite:intersect}
+ #administration .office__lede{max-width:37vw}
+}
+@media(max-width:620px){
+ .parish-gallery:before{width:100%;mask-image:linear-gradient(#000 90%,transparent)}
+ #administration .office__lede{max-width:none}
+ .office-pane summary{grid-template-columns:21% 30% 1fr}
+ .office-pane b{font-size:clamp(27px,8vw,38px)}
+}
