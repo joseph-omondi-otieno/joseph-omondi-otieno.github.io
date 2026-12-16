@@ -15,3 +15,13 @@ Which AI tools and models touched this portfolio, and for what. The machine-wide
 
 No paid/external credits were spent on this release beyond what earlier sessions already
 recorded; no live financial transactions were made or simulated.
+
+## Journal / administration production release · 16 December 2026
+
+| Tool | Used for | Output in this repo |
+|---|---|---|
+| Codex / ChatGPT | The "My Story" journal hand/pen animation (`journal.css`, journal controller in `script.js`) and the administration ("office behind the altar") gallery (`office.css`) | `journal.css`, `office.css`, the journal/administration diff in `index.html`/`script.js`/`content.js` |
+| Claude (this session) | Independent review of the above against approved references; found and removed three unused raw photo assets committed earlier in the branch's history; installed and ran `git-filter-repo` (with a verified backup first) to remove them from the private development repo's history too; merged the approved work into `main`, re-ran all 19 tests and desktop/tablet/mobile checks, security/privacy audit, recovery tag, and deploy to production | this merge (`release: complete portfolio journal, administration gallery and visual refinements`), `DEVELOPMENT_HANDOVER.md` |
+
+No generation credits were spent verifying or merging this release; no live financial
+transactions were made or simulated.

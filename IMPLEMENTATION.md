@@ -66,3 +66,12 @@ Journal controls include arrow keys within the controls, mouse drag, touch, full
 The #administration header, three live HTML panels and additional responsibilities use office.css, C.officeGallery, C.admin and C.adminAlso. Nine native details controls retain full descriptions. The existing renovation study follows the gallery.
 
 Playwright Chromium tested 1920×1080, 1440×900, 834×1194 and 390×844. One cache-disabled localhost run at each size reached DOMContentLoaded in 638, 606, 1015 and 1384 ms respectively. No document overflow, console errors or HTTP errors observed in these checks. Measurements reflect this host and run only. The demo video uses 24 browser-clock samples per second and is not a live GPU frame-rate measurement.
+
+### In production as of 16 December 2026
+
+This journal and administration work shipped to `main`/production in the
+`release: complete portfolio journal, administration gallery and visual
+refinements` merge, after an independent review against the approved
+references and a fresh pass of desktop/tablet/mobile checks and all 19
+automated tests. See `DEVELOPMENT_HANDOVER.md` for the release's commit
+hashes and the recovery tag taken before deploying it.
