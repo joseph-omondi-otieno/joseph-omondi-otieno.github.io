@@ -1,0 +1,58 @@
+# Implementation notes
+
+Static site, no build step, no `package.json`, no test runner beyond the ad-hoc
+`node --test tests/` mentioned in `README.md`.
+
+## File map
+
+| File | Role |
+|---|---|
+| `index.html` | All markup. Section ids map to the nav (`#home`, `#profile`, `#experience`, `#finance-studio`, `#media`, `#projects`, `#contact`, …). |
+| `content.js` | Every piece of text, figure, link and asset path, in one `CONTENT` object. Content-only changes go here. |
+| `script.js` | Renders `content.js` into the DOM, wires up all interaction: the tailored-version switcher, the Financial Intelligence Studio tabs and "control room" case-study modal, the career-gallery/journal UI, nav scroll-spy, lightboxes, the Monte Carlo simulator. |
+| `styles.css` | Base styles (layout, typography, most sections). |
+| `career.css` / `career.js` | The "My Story" journal section and the "exhibit gallery" (suspended career photographs with prev/next). |
+| `exhibition.css` | The Financial Intelligence Studio's case-study display cases and "control room" modal. |
+| `player.js` | The native film/media player ("screening room"), predates this release. |
+| `tools/cv/` | `data.json` + `build.py`; regenerates the nine tailored CVs in `assets/docs/`. |
+
+## Financial Intelligence Studio
+
+- `#finance-studio` shows 8 toolkit case studies (`content.js: caseStudies[]`) as display
+  cards (`#toolkit-list`); clicking one opens a "control room" `<dialog>` built by
+  `openControlRoom()` in `script.js`, with per-section navigation (Problem / Responsibilities
+  / Solution / Implementation / Validation / Result / Evidence).
+- KES figures are the real, recorded ones. A secondary USD line is computed at render time
+  from `content.js: displayRate` (`{kes, date, source}`) via `secondaryCurrency()`/`usd()` in
+  `script.js` — never hand-typed, so it always matches the KES figure and the cited rate.
+  A `.fx-toggle` button lets a visitor hide the USD line (`body.kes-only`).
+- The Monte Carlo simulator (`script.js`, seeded `mulberry32`/`gaussianFactory`) is explicitly
+  commented and labelled as illustrative; it never reuses real cathedral figures.
+- The finance hero sculpture image is `assets/art/ascent-night.webp` (not the
+  `sphere-finance-v2.webp` Blender render built earlier in this release — that file and its
+  companion `finance-sculpture.blend` are still in `assets/art/`/`design-references/` but are
+  no longer referenced anywhere; see "Known limitations" below).
+
+## Career / "My Story" section (new this release)
+
+- `#profile` is a "story-stage" / journal UI (`career.css`) built from `content.js`'s
+  `storyRole`, `storyPlace`, `storyDisciplines`, `storyTitles`, and the existing `about[]` /
+  `skillGroups[].story` text, with a `<dialog id="story-full">` for the expanded story.
+- `#experience` is now an "exhibit gallery" of suspended career photographs
+  (`content.js: careerFrames[]`, `.walk` prev/next controls), followed by the existing
+  6-role accordion (`renderRoles()`) and a redesigned 5-category credentials browser
+  (`content.js: credentials[]`, `credentialCategories[]`) with its own illustrative
+  "credential sculpture" renders (`assets/art/credential-0..4.webp`).
+- The old `<nav class="rail" aria-label="Section progress">` scroll-spy sidebar was removed;
+  the main top nav now does scroll-spy itself (`updateNavigation()` in `script.js`), including
+  `data-also` grouping for sub-sections.
+
+## Known limitations (as of this release)
+
+- `assets/art/sphere-finance-v2.webp` and `design-references/finance-sculpture.blend` /
+  `finance-sculpture-raw.png` (this release's Blender-built finance sculpture) are orphaned —
+  nothing in `index.html`/`script.js`/`content.js` references them anymore. Safe to delete in
+  a future pass if the current `ascent-night.webp` hero image is the one to keep.
+- No automated test suite runs in CI; `node --test tests/` (per `README.md`) is manual.
+- No GitHub Actions workflow exists for Pages — `main` is served directly as classic GitHub
+  Pages (Settings → Pages → Deploy from branch). A push to `main` is itself the deploy.

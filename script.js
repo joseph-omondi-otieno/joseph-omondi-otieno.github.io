@@ -26,7 +26,7 @@
   $("#hero-lead").textContent = V ? C.intro : C.heroIntro;
   $("#hero-sign").textContent = V ? C.heroCreds : C.signature;
   const cv = $("#cv-link");
-  if (V && C.cv) { cv.href = C.cv; cv.setAttribute("download", ""); }   // a tailored page downloads its own CV
+  if (V && C.cv && cv) { cv.href = C.cv; cv.setAttribute("download", ""); }   // a tailored page downloads its own CV
   document.querySelectorAll("[data-cruise-cv]").forEach((a) => { if (V && V.id !== "stage" && V.id !== "guest") a.remove(); else a.href = RAW.cruiseCv; });
 
   /* ----- social pills (hero) + nav counts ----- */
@@ -51,14 +51,33 @@
   });
 
   /* ----- real headshot in the About section ----- */
-  html("#about-photo", C.aboutPhoto ? `<img src="${esc(C.aboutPhoto)}" alt="Joseph Omondi Otieno" loading="lazy" width="480" height="480"><figcaption>${esc(C.name)} · ${esc(C.location)}</figcaption>` : "");
+  html("#about-photo", C.aboutPhoto ? `<img src="${esc(C.aboutPhoto)}" alt="${esc(C.name)}" loading="lazy" width="320" height="320"><figcaption>${esc(C.name)}<i>${esc(C.location)}</i><strong>${esc(C.storyRole)}</strong>${esc(C.storyPlace)}<small>${esc(C.storyDisciplines)}</small></figcaption>` : "");
   if (!C.aboutPhoto) $("#about-photo")?.remove();
 
   /* ----- key figures ----- */
-  html("#stats", (C.stats || []).map((s) => `<li class="kf"><a href="${esc(s.href)}"><svg class="ico" aria-hidden="true"><use href="#i-${esc(s.icon || "trend")}"/></svg><b>${esc(s.value)}</b><span>${esc(s.label)}</span></a></li>`).join(""));
+  const rate=RAW.displayRate;
+  const usd=n=>`<small class="usd">≈ US$${(n/rate.kes/1000).toFixed(1)}K</small>`;
+  const rateNote=`<a class="rate-note" href="${rate.source}">Central Bank of Kenya · ${rate.date} · KSh ${rate.kes.toFixed(2)} per US$1</a>`;
+  // Convert only explicitly denominated headline amounts. Counts remain untouched.
+  function secondaryCurrency(value){
+    const m=/^(?:KSh|KES)\s*([0-9,]+(?:\.\d+)?)\s*([MK])?$/i.exec(value.trim());
+    if(!m)return "";
+    const amount=Number(m[1].replaceAll(",",""))*({M:1e6,K:1e3}[m[2]?.toUpperCase()]||1);
+    if(amount>=rate.kes*10000)return usd(amount);
+    return `<small class="usd">≈ US$${Math.round(amount/rate.kes).toLocaleString("en-US")}</small>`;
+  }
+  document.querySelectorAll(".study__figures dt").forEach(el=>{
+    const fx=secondaryCurrency(el.textContent);
+    if(fx)el.insertAdjacentHTML("beforeend",fx);
+  });
+  html("#fx-date",rateNote);
+  document.querySelectorAll(".fin-fx").forEach((el,i)=>el.outerHTML=usd([9047607,8217625][i]));
+  const principal={"#mpesa":9047607,"#budget":8217625};
+  $("#impact .figures__note")?.insertAdjacentHTML("beforeend"," "+rateNote);
+  html("#stats", (C.stats || []).map((s) => `<li class="kf"><a href="${esc(s.href)}"><svg class="ico" aria-hidden="true"><use href="#i-${esc(s.icon || "trend")}"/></svg><b>${esc(s.value)}</b>${/^KSh/.test(s.value)&&principal[s.href]?usd(principal[s.href]):""}<span>${esc(s.label)}</span></a></li>`).join(""));
 
   /* ----- profile ----- */
-  html("#about-text", (C.about || []).map((p) => `<p>${esc(p)}</p>`).join(""));
+
 
   /* ----- marble statue (full site only): symbols open sections, plinth words open the versions ----- */
   const ST = C.statue, stEl = $("#statue");
@@ -112,49 +131,117 @@
   }
   function dashHTML(code) {
     const d = D[code]; if (!d) return "";
-    const kpis = (d.kpis || []).map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+    const kpis = (d.kpis || []).map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b>${secondaryCurrency(String(v))}<span>${esc(l)}</span></div>`).join("");
     return `<div class="dashboard">
       <div class="kpis" style="--k:${(d.kpis || []).length}">${kpis}</div>
       ${(d.meter || d.bars) ? `<div class="viz-row${d.meter && d.bars ? " viz-row--2" : ""}">${d.meter ? meterHTML(d.meter) : ""}${d.bars ? barsHTML(d.bars) : ""}</div>` : ""}
     </div>`;
   }
 
-  /* ----- case studies ledger ----- */
-  html("#toolkit-list", (C.caseStudies || []).map((t, i) => `
-    <div class="tk" id="case-${esc(t.code)}">
-      <button class="tk__row" aria-expanded="false" aria-controls="tk-${i}">
-        <span class="tk__code">${esc(t.code)}</span>
-        <span><span class="tk__name">${esc(t.name)}</span><span class="tk__area">${esc(t.area)}</span></span>
-        <span class="tk__result">${esc(t.result)}</span>
-        <span class="tk__chev" aria-hidden="true">+</span>
-      </button>
-      <div class="tk__body" id="tk-${i}" hidden>
-        ${dashHTML(t.code)}
-        <ol class="cs">
-          ${[["Operational problem", esc(t.problem)], ["My responsibilities", esc(t.role)],
-             ["System and solution", `<ul class="tk__reports">${(t.does || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`],
-             ["Implementation", esc((C.caseMethod?.[t.code] || {}).how)], ["Validation and testing", esc((C.caseMethod?.[t.code] || {}).checked)],
-             ["Measurable result", `<strong class="cs__result">${esc(t.outcome)}</strong>`],
-             ["Supporting evidence", t.exhibit ? "Screenshot below, with names removed." : "The original workbook can be shown at interview, with personal details hidden."]]
-            .map(([k, v]) => `<li><h4>${k}</h4><div>${v}</div></li>`).join("")}
-        </ol>
-        ${t.exhibit ? `<figure class="exhibit"><a href="${esc(t.exhibit)}" target="_blank" rel="noopener"><img src="${esc(t.exhibit)}" alt="${esc(t.exhibitCaption)}" loading="lazy"></a><figcaption><b>Exhibit</b> · ${esc(t.exhibitCaption)}</figcaption></figure>` : ""}
-      </div>
-    </div>`).join(""));
+  const cases=C.caseStudies || [];
+  const library=$("#toolkit-list"),room=$("#control-room");
+  const caseName=code=>"case-"+code;
+  const moneyInText=text=>secondaryCurrency(text.match(/KSh\s*[\d,.]+[MK]?/)?.[0]||"");
+  library.innerHTML=cases.map(t=>`
+    <button class="display-case" id="${caseName(t.code)}" aria-haspopup="dialog" aria-controls="control-room">
+      <img loading="lazy" decoding="async" src="assets/art/case-art-${Number(t.code)}.webp" width="344" height="212" alt="">
+      <span class="plaque"><strong>${esc(t.name)}</strong><span>${esc(RAW.exhibition.results[t.code]||t.result)}</span>${moneyInText(RAW.exhibition.results[t.code]||t.result)}</span>
+    </button>`).join("");
+  function openControlRoom(t){
+    if(!t)return;
+    const d=D[t.code],method=C.caseMethod?.[t.code],first=t.code==="01";
+    const labels=RAW.exhibition.sections;
+    const steps=RAW.exhibition.workflow;
+    const proof=t.exhibit?`<button type="button" class="proof" data-lb="evidence-${t.code}" data-src="${esc(t.exhibit)}" data-cap="${esc(t.exhibitCaption)}">View anonymised screenshot →</button>`:
+      "<p>Original workbook available at interview with personal details hidden.</p>";
+    const solution=`<ul>${t.does.map(line=>`<li>${esc(line)}</li>`).join("")}</ul>`;
+    const workflow=`<div class="route">${steps.map((word,i)=>`<span><img width="156" height="116" src="assets/art/process-${i+1}.webp" alt="">${esc(word)}</span>`).join("")}</div>`;
+    const facts=first?RAW.exhibition.kibuye:d.kpis;
+    const panels=[esc(t.problem),esc(t.role),solution,esc(method.how),esc(method.checked),esc(t.outcome)+dashHTML(t.code),proof.replace("evidence-","preview-")];
+    room.innerHTML=`<div class="room-wrap">
+      <button class="room-close" aria-label="Close case study" autofocus>×</button>
+      <h2 id="room-name">${esc(t.name)}</h2><p class="medium">${esc(t.area)}</p>
+      <div class="room-stats pane">${facts.map(([n,l])=>`<div><b>${esc(n)}</b>${secondaryCurrency(String(n))}<span>${esc(l)}</span></div>`).join("")}</div>
+      <div class="room-grid"><nav aria-label="Case study sections" class="pane">${labels.map((l,i)=>`<button type="button" data-topic="${i}" aria-controls="room-detail">${esc(l)}</button>`).join("")}</nav>
+      <div class="pane" id="room-detail" role="region" aria-live="polite" tabindex="0"></div></div>
+      <div class="room-bottom pane"><div><h3>Validation and testing</h3>${esc(method.checked)}</div>
+      <div>${first?esc(RAW.exhibition.records):esc(t.result)}${first?"":moneyInText(t.result)}</div>
+      <div><h3>Supporting evidence</h3>${proof}</div></div>
+      <footer>${rateNote} <button class="fx-toggle"></button><button type="button" class="back-library">Back to library</button></footer></div>`;
+    const buttons=[...room.querySelectorAll("[data-topic]")];
+    function topic(i){
+      buttons.forEach((b,j)=>j===i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+      const detail=$("#room-detail");
+      detail.innerHTML=i===2?`<h3>${labels[0]}</h3><p>${panels[0]}</p><h3>${labels[1]}</h3><p>${panels[1]}</p>
+        ${first?workflow+"<div class='capabilities'>"+esc(RAW.exhibition.capabilities)+"</div>":""}
+        <details ${first?"":"open"}><summary>System and solution</summary>${solution}</details>`:
+        `<h3>${labels[i]}</h3><div>${panels[i]}</div>`;
+      if(i===6&&t.exhibit)detail.insertAdjacentHTML("beforeend",`<img class="proof-preview" alt="${esc(t.exhibitCaption)}" src="${esc(t.exhibit)}">`);
+      detail.scrollTop=0;
+    }
+    buttons.forEach((b,i)=>{
+      b.onclick=()=>topic(i);
+      b.onkeydown=e=>{const delta={ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1}[e.key];if(delta){e.preventDefault();const j=(i+delta+7)%7;buttons[j].focus();topic(j)}};
+    });
+    topic(2);syncCurrency();
+    $(".back-library",room).onclick=$(".room-close",room).onclick=()=>room.close();
+    if(!room.open)room.showModal();
+    room.scrollTop=0;
+    $(".room-close",room).focus({preventScroll:true});
+  }
+  function syncCurrency(){
+    const kes=document.body.classList.contains("kes-only");
+    document.querySelectorAll(".fx-toggle").forEach(b=>{b.textContent=kes?"KES · Show USD":"KES + USD";b.setAttribute("aria-pressed",String(!kes));b.title="Show approximate US dollar equivalents"});
+  }
+  document.addEventListener("click",e=>{if(e.target.closest(".fx-toggle")){document.body.classList.toggle("kes-only");syncCurrency()}});
+  syncCurrency();
+  library.addEventListener("click",e=>{
+    const card=e.target.closest(".display-case");if(!card)return;
+    if(location.hash!=="#"+card.id)history.pushState(null,"","#"+card.id);
+    openControlRoom(cases.find(t=>caseName(t.code)===card.id));
+  });
+  room.addEventListener("close",()=>{
+    if(location.hash.startsWith("#case-")){
+      const source=document.getElementById(location.hash.slice(1));
+      history.replaceState(null,"","#toolkit-list");
+      source?.focus();
+    }
+  });
+  function fromCaseLink(){
+    const legacy=/^#tk-(\d+)$/.exec(location.hash);
+    const t=legacy?cases[Number(legacy[1])]:cases.find(item=>location.hash==="#"+caseName(item.code));
+    if(legacy&&t)history.replaceState(null,"","#"+caseName(t.code));
+    if(t){selectFinTab("fin-tab-overview");openControlRoom(t)}
+    else if(room.open)room.close();
+  }
+  addEventListener("hashchange",fromCaseLink);
+  queueMicrotask(fromCaseLink);
+  for(const surface of [$(".fin-hero"),...library.children]){
+    const art=surface=== $(".fin-hero")?$(".fin-sculpture img"):surface.querySelector("img");
+    const limit=surface.classList.contains("fin-hero")?6:4;
+    surface.addEventListener("pointermove",e=>{
+      if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const r=surface.getBoundingClientRect();
+      art.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width*2-1)*limit}deg) rotateX(${(1-(e.clientY-r.top)/r.height*2)*limit}deg)`;
+    });
+    surface.addEventListener("pointerleave",()=>art.style.transform="");
+  }
+
   /* hover / focus tooltip for the bar charts */
   const tip = $("#viz-tip");
   function showTip(el) {
-    if (!tip || !el?.dataset.tip) return;
+    if (!tip || !el?.dataset.tip || room.contains(el)) return;
     tip.textContent = el.dataset.tip; tip.hidden = false;
     const r = el.querySelector("i").getBoundingClientRect(), host = $("#finance-studio").getBoundingClientRect();
     tip.style.left = (r.left + r.width / 2 - host.left) + "px";
     tip.style.top = (r.top - host.top - 10) + "px";
   }
   const hideTip = () => { if (tip) tip.hidden = true; };
-  $("#toolkit-list").addEventListener("pointerover", (e) => showTip(e.target.closest(".bar")));
-  $("#toolkit-list").addEventListener("pointerout", (e) => { if (e.target.closest(".bar")) hideTip(); });
-  $("#toolkit-list").addEventListener("focusin", (e) => showTip(e.target.closest(".bar")));
-  $("#toolkit-list").addEventListener("focusout", hideTip);
+
+  $("#finance-studio").addEventListener("pointerover", (e) => showTip(e.target.closest(".bar")));
+  $("#finance-studio").addEventListener("pointerout", (e) => { if (e.target.closest(".bar")) hideTip(); });
+  $("#finance-studio").addEventListener("focusin", (e) => showTip(e.target.closest(".bar")));
+  $("#finance-studio").addEventListener("focusout", hideTip);
 
   /* ----- Financial Intelligence Studio: per-tab dashboards (reusing real case-study data only) ----- */
   html("#fin-collections", [
@@ -283,16 +370,6 @@
   html("#further", (C.furtherWork || []).map((f) => `<div class="control"${/M-Pesa/.test(f.title) ? ' id="mpesa"' : /Budget/.test(f.title) ? ' id="budget"' : ""}><b class="plain">${esc(f.title)}</b><span>${esc(f.text)}</span><em class="fig">${esc(f.figure)}</em></div>`).join(""));
   html("#workbooks-note", esc(C.workbooksNote));
   html("#languages", C.languages ? `<b>Languages:</b> ${esc(C.languages)}` : "");
-  $("#toolkit-list").addEventListener("click", (e) => {
-    const b = e.target.closest(".tk__row"); if (!b) return;
-    const open = b.getAttribute("aria-expanded") !== "true";
-    b.setAttribute("aria-expanded", open);
-    b.parentElement.classList.toggle("is-open", open);
-    b.nextElementSibling.hidden = !open;
-  });
-  // open the first one so visitors see there's more inside
-  $("#toolkit-list .tk__row")?.click();
-
   html("#controls", (C.controls || []).map((c) => `<div class="control"><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join(""));
 
   /* ----- administration ----- */
@@ -321,36 +398,43 @@
   const years = XP.map((x) => +(String(x.period).match(/\d{4}/) || [0])[0]).filter(Boolean);
   const since = years.length ? Math.min(...years) : null;
   html("#record-meta", [
-    [String(XP.length).padStart(2, "0"), "roles on record"],
+    [String(XP.length), "roles on record"],
     since ? [String(new Date().getFullYear() - since), `years working, since ${since}`] : null,
-    [String(XP.filter((x) => /present/i.test(x.period)).length).padStart(2, "0"), "roles held today"],
+    [String(XP.filter((x) => /present/i.test(x.period)).length), "roles held today"],
   ].filter(Boolean).map(([v, l]) => `<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join(""));
   const FR = C.careerFrames || [];
   html("#frames", FR.length ? `<div class="frames__track">${FR.map((f, i) => `
     <button class="frame" data-lb="frames" data-src="${esc(f.src)}" data-cap="${esc(`${f.caption} · ${f.date}`)}" aria-label="Open photo: ${esc(f.caption)}, ${esc(f.date)}">
-      <span class="frame__img"><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" draggable="false"></span>
-      <span class="frame__meta"><b>${esc(f.date)}</b>${esc(f.caption)}</span>
+      <span class="sling"><span class="frame__img"><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy" draggable="false"></span>
+      <span class="frame__meta"><b>${esc(f.date)}</b>${esc(f.caption)}</span></span>
     </button>`).join("")}</div>
     <div class="frames__bar"><span>Career in frames · ${FR.length} photos · drag or scroll</span><i><b id="frames-progress"></b></i></div>` : "");
   if (!FR.length) $("#frames")?.remove();
   /* ----- career record: numbered roles + a panel that swaps to the chosen role ----- */
+  const officePortrait=RAW.careerFrames.find(f=>f.src===RAW.experience[0].photo);
   const live = (x) => /present/i.test(x.period);
-  const roleBody = (x) => `
-      ${x.photo ? `<figure class="role__photo"><img src="${esc(x.photo)}" alt="${esc(x.role)}" loading="lazy"></figure>`
-        : `<div class="role__facts"><span>${esc(x.org)}</span><b>${esc(x.period)}</b></div>`}
+  const roleBody = (x,placement="drawer") => `
+      <figure class="role__photo"><button type="button" data-lb="profile-${XP.indexOf(x)}-${placement}" data-src="${esc(RAW.experience[0].photo)}" data-cap="${esc(C.name)} · ${esc(officePortrait.caption)} · ${esc(officePortrait.date)}" aria-label="Enlarge full-length office portrait"><img src="${esc(RAW.experience[0].photo)}" alt="${esc(C.name)}" loading="lazy"></button></figure>
       <div class="role__text">
-        <p class="role__meta">${esc(x.period)}${live(x) ? ` <span class="live"><span class="dot"></span>Current</span>` : ""}</p>
         <h3>${esc(x.role)}</h3><p class="org">${esc(x.org)}</p>
-        <ul>${(x.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-        ${x.skills ? `<div class="tags">${x.skills.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        <p class="role__meta">${esc(x.period)}${live(x) ? ' <span class="live">Current role</span>' : ""}</p>
+        ${x.highlights?`<div class="wins">${x.highlights.map(([n,label])=>`<div><b>${typeof n==="number"?"KSh "+(n/1e6).toFixed(2)+"M":esc(n)}</b>${typeof n==="number"?usd(n):""}${esc(label)}</div>`).join("")}</div>`:""}
+        <h4>Responsibilities &amp; impact</h4>
+        <ul>${x.points.slice(0,4).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+        ${x.points.length>4?`<details><summary>More responsibilities</summary><ul>${x.points.slice(4).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details>`:""}
+        ${x.skills?`<p class="applied"><b>Skills applied</b> ${x.skills.map(esc).join(" · ")}</p>`:""}
+        ${x.highlights?.some(([n])=>typeof n==="number")?rateNote:""}
+        ${x.photo&&x.photo!==RAW.experience[0].photo?`<button class="work-photo" data-lb="work-${XP.indexOf(x)}-${placement}" data-src="${esc(x.photo)}" data-cap="${esc(x.role)}">View role photograph ↗</button>`:""}
         ${x.evidence ? `<p class="role__evidence">Evidence: ${x.evidence.map(([l, h]) => `<a href="${esc(h)}">${esc(l)}</a>`).join("")}</p>` : ""}
       </div>`;
   function renderRoles(xp) {
+    const tones=["#00c98a","#e5c78b","#67aeff","#d29a61","#b997ff","#ffae37"];
+    const tone=x=>tones[RAW.experience.findIndex(y=>y.role===x.role)];
     const box = $("#roles"); if (!box) return;
     if (!xp.length) { box.remove(); return; }
     // An accordion of buttons: on phones each role opens below itself; on wide screens the panel on the right shows the open role.
     box.innerHTML = `<div class="roles__list">${xp.map((x, i) => `
-      <div class="role-item">
+      <div class="role-item" style="--tone:${tone(x)}">
         <button class="role" id="role-btn-${i}" type="button" data-i="${i}" aria-expanded="false" aria-controls="role-drawer-${i} role-panel">
           <b>${String(i + 1).padStart(2, "0")}</b><span>${esc(x.role)}<small>${esc(x.period)}</small></span>
         </button>
@@ -368,11 +452,12 @@
       buttons.forEach((x, j) => {
         const on = i === j, dr = x.nextElementSibling;
         x.classList.toggle("is-open", on); x.setAttribute("aria-expanded", String(on)); dr.hidden = !on;
-        if (on) { dr.classList.remove("swap"); void dr.offsetWidth; dr.classList.add("swap"); }
+        if (on && user) { dr.classList.remove("swap"); void dr.offsetWidth; dr.classList.add("swap"); }
       });
+      panel.style.setProperty("--tone",tone(xp[i]));
       panel.setAttribute("aria-labelledby", b.id);
       if (user) panel.setAttribute("aria-live", "polite");   // announce changes only after a visitor acts, not on page load
-      panel.innerHTML = `<div class="swap">${roleBody(xp[i])}</div>`;
+      panel.innerHTML = `<div class="${user?"swap":"role-initial"}">${roleBody(xp[i],"panel")}</div>`;
       if (user && phone.matches) {   // keep the tapped role on screen, even while photos above it finish loading and push the page down
         const keep = () => b.scrollIntoView({ block: "start", behavior: "instant" });
         keep();
@@ -392,8 +477,42 @@
     open(0, false);
   }
   renderRoles(XP);
-  html("#education", (C.education || []).map((e) => `
-    <li><span><strong>${esc(e.title)}</strong><br><small>${esc(e.org)}</small></span><span class="num">${esc(e.period)}</span></li>`).join(""));
+  const [sea,training,school]=RAW.credentials.map(group=>group.items);
+  const records=[training[0],training[2],{...training[1],title:RAW.education[2].title},school[0],sea[5],...sea.slice(0,5)];
+  const sets=[[0,1,2,3,4],[5,6,8],[0,3],[1,2],[4,7,9]];
+  const icons=["award","monitor","grid","doc","briefcase","anchor","anchor","doc","anchor","doc"];
+  html(".subjects",RAW.credentialCategories.map(label=>`<button type="button">${esc(label)}</button>`).join(""));
+  const subjectButtons=[...document.querySelectorAll(".subjects button")];
+  const plinth=$(".diploma");
+  const sculptures=[plinth.firstElementChild];
+  let category=0;
+  function showCredentials(i){
+    category=i;
+    $("#education").style.setProperty("--accent",["#72efbf","#8bcaff","#ffd477","#9bbaff","#ffdfa0"][i]);
+    if(!sculptures[i]){
+      const img=new Image();
+      img.alt="";
+      img.src="assets/art/credential-"+i+".webp";
+      sculptures[i]=img;
+      plinth.append(img);
+    }
+    if(!sculptures[i].classList.contains("on")){
+      sculptures[i].decode().then(()=>{
+        if(category!==i)return;
+        sculptures.forEach((image,j)=>image.classList.toggle("on",i===j));
+      }).catch(()=>{}); // Keep the last loaded artwork if a request fails.
+    }
+    subjectButtons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+    html("#qualifications",sets[i].map(n=>{
+      const item=records[n];
+      const year=RAW.education[n]?.period||item.when.replace("Issued ","").split(" · ")[0];
+      return `<details><summary><svg class="ico" aria-hidden="true"><use href="#i-${icons[n]}"/></svg>
+        <span><strong>${esc(item.title)}</strong><small>${esc(item.org)}</small></span><time>${esc(year)}</time></summary>
+        <p>${esc(item.when)} · ${esc(item.detail||"Original document available to recruiters on request.")}</p></details>`;
+    }).join(""));
+  }
+  subjectButtons.forEach((btn,i)=>btn.onclick=()=>showCredentials(i));
+  showCredentials(0);
 
   /* ----- contact ----- */
   const k = C.contact || {};
@@ -477,7 +596,7 @@
   const RING = 2 * Math.PI * 21;
   if (ring) ring.style.strokeDasharray = RING;
   const frTrack = $(".frames__track"), frProg = $("#frames-progress");
-  const frImgs = [...document.querySelectorAll(".frame__img img")];
+
   let ticking = false;
   function onFrame() {
     ticking = false;
@@ -486,12 +605,7 @@
     if (bar) bar.style.transform = `scaleX(${p})`;
     if (ring) ring.style.strokeDashoffset = RING * (1 - p);
     toTop?.classList.toggle("is-shown", scrollY > innerHeight * 0.8);
-    if (!reduce) frImgs.forEach((img) => {
-      const r = img.parentElement.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const c = (r.left + r.width / 2) / innerWidth - 0.5;
-      img.style.transform = `scale(1.14) translateX(${(-c * 7).toFixed(2)}%)`;
-    });
+
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); onFrame();
@@ -552,20 +666,286 @@
       en.target.classList.add("is-visible"); io.unobserve(en.target);
     }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(".reveal, .rise-host").forEach((el) => io.observe(el));
-    const navLinks = [...menu.querySelectorAll('a[href^="#"]'), ...document.querySelectorAll('.rail a[href^="#"]')];
-    const spy = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) navLinks.forEach((a) => { const on = a.getAttribute("href") === `#${en.target.id}` || (a.dataset.also || "").split(",").includes(en.target.id); a.classList.toggle("is-active", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+    const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+    const sections = [...document.querySelectorAll("main > section[id]")];
+    function updateNavigation() {
+      const line = window.innerHeight * 0.35;
+      const current = sections.find(section => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= line && rect.bottom > line;
+      });
+      const id = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+        ? "contact" : current?.id;
+      navLinks.forEach(link => {
+        const active = !!id && (link.hash === "#" + id || (link.dataset.also || "").split(",").includes(id));
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", updateNavigation, { passive: true });
+    window.addEventListener("resize", updateNavigation);
+    window.addEventListener("load", updateNavigation);
+    updateNavigation();
   } else {
     document.querySelectorAll(".reveal, .rise").forEach((el) => el.classList.add("is-visible"));
+  }
+  // Single-line pen alphabet. Each M starts a separate nib contact.
+  const scriptLetters = {
+    a:"M9 8C4 3 -1 13 2 16Q5 18 10 7Q8 21 13 14",
+    b:"M1 16Q9 -3 4 0Q1 2 1 15C8 0 15 10 7 15Q2 18 3 13Q7 17 12 12",
+    c:"M9 9C10 3 1 7 1 13Q1 20 11 13",
+    d:"M9 9C5 2 -2 14 3 16Q7 17 11 0Q7 22 14 13",
+    e:"M0 13C13 10 8 2 3 8C-3 17 6 18 11 13",
+    f:"M0 11Q14 -4 7 0C3 1 4 26 1 22Q-2 19 9 12M0 8L10 7",
+    g:"M10 9C6 2 -2 14 3 16Q7 17 10 7C9 27 -3 26 1 21L13 13",
+    h:"M1 16Q10 -4 4 0Q2 1 1 16C10 -2 10 11 9 14Q9 18 13 13",
+    i:"M2 7Q-1 21 6 13M3 3l.3 -.6",
+    j:"M5 7C6 24 -3 26 0 21L8 13M5 3l.4 -.5",
+    k:"M1 16L4 0M2 13Q13 1 10 9L5 12Q8 19 13 13",
+    l:"M0 12C11 -2 3 -5 2 5Q-1 22 7 13",
+    m:"M1 7L1 16Q9 -2 8 16Q16 -2 15 14Q15 18 19 13",
+    n:"M1 7L1 16Q11 -2 10 14Q10 18 14 13",
+    o:"M8 7C2 4 -2 16 4 16C10 16 12 4 6 7Q5 11 12 10",
+    p:"M3 7L1 23M3 13C11 -2 16 14 6 16Q3 16 5 13",
+    q:"M9 8C4 3 -1 13 2 16Q6 17 10 7L9 23L13 16",
+    r:"M0 13Q6 4 3 6Q1 9 9 7Q5 20 12 13",
+    s:"M0 13L7 6C4 10 12 15 5 16Q0 16 3 14L11 13",
+    t:"M5 2Q-1 23 9 13M0 8L10 7",
+    u:"M2 7Q-1 25 10 7Q8 21 14 13",
+    v:"M1 7Q3 25 10 7Q9 12 13 10",
+    w:"M1 7Q1 25 8 8Q9 25 17 7Q15 12 20 10",
+    x:"M1 8Q5 6 8 15Q9 17 12 14M10 7L1 16",
+    y:"M2 7Q-1 25 10 7C9 26 -3 26 1 21L14 13",
+    z:"M1 8Q5 6 10 7L2 16Q14 10 9 20Q6 25 2 21L13 14",
+    A:"M0 16L10 0L14 16M3 11L15 10",
+    B:"M4 1L2 16M0 3C16 -5 19 6 5 8C20 5 15 19 1 16",
+    C:"M14 5C18 -6 0 2 2 13Q4 20 15 12",
+    D:"M4 2L2 16M0 3C22 -8 20 18 1 16",
+    E:"M13 3C10 -4 -5 5 9 7C-4 8 0 22 14 13",
+    F:"M0 3L15 0M7 2L4 16M1 9L12 8",
+    G:"M15 4C15 -6 0 3 2 13Q5 21 13 10L11 18M8 10L16 9",
+    H:"M4 0L1 16M15 0L12 16M0 10L16 7",
+    I:"M1 2L11 0M7 1L4 16M0 16L9 15",
+    K:"M4 0L1 16M15 0L3 10L13 16",
+    L:"M0 10C15 -4 6 -3 5 4L2 16Q6 14 14 16",
+    M:"M0 16L5 0L9 15L19 0L17 16",
+    N:"M0 16L4 0L12 16L16 0",
+    O:"M9 1C0 1 -2 20 10 16C18 12 18 -2 7 1",
+    P:"M4 1L2 16M0 3C19 -6 18 12 5 10",
+    R:"M4 1L2 16M0 3C18 -5 18 9 5 9L14 16",
+    S:"M14 4C16 -4 -3 1 7 7C22 14 1 20 1 13",
+    T:"M0 3L16 0M9 2L6 16",
+    V:"M1 0L4 16L15 0",
+    W:"M1 1L3 16L11 1L13 16L22 0",
+    "2":"M1 5C5 -6 18 1 1 16L12 15","0":"M7 0C-1 1 0 18 6 16C13 14 14 -1 7 0",
+    "1":"M1 6L7 0L5 16","9":"M11 5C10 -5 -2 3 3 9Q7 12 11 4Q10 13 3 17",
+    ".":"M2 15l.3 1",",":"M3 15L1 19",";":"M3 8l.2 1M3 15L1 19","-":"M1 11L8 10"
+  };
+  {
+  const profile = $("#profile");
+  const journal = $(".journal");
+  const pageText = $("#about-text");
+  const leaf = $(".journal-leaf");
+  const pen = $(".story-pen");
+  const fullStory = $("#story-full");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const storyBodies=[C.about[0], RAW.about[2], C.about[1], RAW.about[3]];
+  const chapters = C.storyTitles.map((title,i)=>({title,body:storyBodies[i]}));
+  html(".story-index",chapters.map(({title},i)=>`<button type="button"><span>0${i+1}</span>${esc(title)}</button>`).join(""));
+  html(".full-copy",`<p>${esc(C.intro)}</p>`+chapters.map(({title,body})=>`<h3>${esc(title)}</h3><p>${esc(body)}</p>`).join(""));
+  const links = [...profile.querySelectorAll(".story-index button")];
+  const [prev,read,pause,next] = profile.querySelectorAll(".story-actions button");
+  read.onclick=()=>{fullStory.showModal();fullStory.scrollTop=0};
+  const advance=c=>" .,;".includes(c)?6:"ijl".includes(c)?7:"mwMW".includes(c)?21:"ft-1I".includes(c)?10:/[A-Z]/.test(c)?17:12.7;
+  let chapter=-1,paths=[],lastPath=-1,progress=0,goal=0,frame=0,lastTime=0,anchor=null;
+  let paused=false, duration=0, skipInk=false;
+  const skipButton=$("#skip-ink");
+  skipButton.onclick=()=>{
+    const before=journal.getBoundingClientRect().top;
+    skipInk=true;
+    layoutStory();
+    window.scrollBy({top:journal.getBoundingClientRect().top-before,behavior:"instant"});
+    read.focus({preventScroll:true});
+  };
+  const lengths=new Map();
+  let bookWidth,bookHeight,penWidth,penRoom;
+  function compose(i){
+    chapter=i;
+    links.forEach((link,j)=>j===i?link.setAttribute("aria-current","step"):link.removeAttribute("aria-current"));
+    const {title,body}=chapters[i];
+    leaf.querySelector("h3").textContent=title;
+    pageText.replaceChildren();
+    paths=[];lastPath=-1;duration=0;
+    const book=journal.getBoundingClientRect();
+    bookWidth=book.width;bookHeight=book.height;penWidth=pen.clientWidth;
+    penRoom=Math.min(innerWidth-book.left-10,bookWidth+6);
+    const width=pageText.clientWidth;
+    const available=leaf.clientHeight-pageText.offsetTop-5;
+    let scale=Math.min(1.03,width/248),rows;
+    do {
+      rows=[""];let x=0;
+      for(const word of body.split(" ")){
+        const length=[...word].reduce((n,c)=>n+advance(c),0);
+        if(x+length+4>width/scale){rows.push("");x=0}
+        rows[rows.length-1]+=word+" ";x+=length+6;
+      }
+      if(rows.length*35*scale<=available)break;
+      scale-=.025;
+    }while(scale>.3);
+
+    if([...body].some(c=>c!==" "&&!scriptLetters[c])){
+      pageText.textContent=body;return;
+    }
+    const originX=leaf.offsetLeft+pageText.offsetLeft;
+    let originY=leaf.offsetTop+pageText.offsetTop;
+    const fragment=document.createDocumentFragment();
+    for(const row of rows){
+      const line=document.createElement("span");
+      line.className="written";
+      line.style.cssText=`height:${35*scale}px;font-size:${25*scale}px;line-height:${35*scale}px`;
+      line.textContent=row;
+      fragment.append(line);
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox",`0 0 ${width/scale} 35`);
+      svg.setAttribute("aria-hidden","true");
+      svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
+      svg.setAttribute("stroke-width","1.5");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+      line.append(svg);
+      let x=3;
+      for(const c of row){
+        const segments=c===" "?[]:scriptLetters[c].match(/M[^M]+/g);
+        const ms=82/Math.max(1,segments.length);
+        for(const d of segments){
+          const path=document.createElementNS(svg.namespaceURI,"path");
+          path.setAttribute("transform",`translate(${x} 4) skewX(-12)`);
+          path.setAttribute("d",d);svg.append(path);
+          const length=lengths.get(d) || path.getTotalLength();
+          lengths.set(d,length);
+          path.style.strokeDasharray=length;
+          paths.push({path,length,scale,x:originX+x*scale,y:originY+4*scale,start:duration,ms});
+          duration+=ms;
+        }
+        duration+=c===' '?50:c==='.'?320:c===','||c===';'?125:0;
+        x+=advance(c);
+      }
+      originY+=35*scale;
+    }
+    pageText.append(fragment);
+  }
+  function write(fraction){
+    const elapsed=duration*fraction;
+    let idx=paths.findIndex(stroke=>stroke.start+stroke.ms>elapsed);
+    const at=idx<0?paths.length:idx+Math.max(0,(elapsed-paths[idx].start)/paths[idx].ms);
+    const end=Math.floor(at);
+    for(let j=lastPath<0?0:Math.min(lastPath,end);j<Math.min(paths.length,lastPath<0?paths.length:Math.max(lastPath,end)+1);j++){
+      const {path,length}=paths[j];
+      path.style.strokeDashoffset=length*(1-Math.max(0,Math.min(1,at-j)));
+    }
+    lastPath=end;
+    const active=paths[end];
+    if(!active){
+      pen.style.transform=`translate3d(${bookWidth*(innerWidth<=740?.51:.68)}px,${bookHeight*.87}px,0) translateY(-50%) rotate(-12deg)`;
+      return;
+    }
+    const tip=active.path.getPointAtLength(active.length*(at-end));
+    const x=active.x+(tip.x-.21256*tip.y)*active.scale;
+    const y=active.y+tip.y*active.scale;
+    const angle=Math.acos(Math.min(.96,Math.max(.08,(penRoom-x)/penWidth)));
+    const reach=Math.min(penWidth,Math.max(70,(bookHeight-y+10)/Math.sin(angle)));
+    pen.style.transform=`translate3d(${x}px,${y}px,0) translate(-.75%,-50%) rotate(${angle}rad) scale(${reach/penWidth})`;
+  }
+  function display(value,animate){
+    const i=Math.max(0,Math.min(3,Math.floor(value)));
+    if(chapter!==i){
+      compose(i);
+
+      if(animate&&!(reduced.matches||skipInk))journal.querySelector(".verso").animate([{transform:"scaleX(-.96) rotateY(20deg)",opacity:.8},{transform:"scaleX(-1)",opacity:1}],{duration:310,easing:"ease-out"});
+    }
+    write(Math.min(1,(value-i)*1.15));
+  }
+  function tick(time){
+    frame=0;
+    if(paused||(reduced.matches||skipInk)||fullStory.open)return;
+    const target=Math.floor(goal);
+    if(target!==chapter){
+      progress=target;
+      display(progress,true);
+    }
+    const step=Math.max(0,Math.min(100,time-lastTime))/Math.max(1,duration)/1.15;
+    lastTime=time;
+    progress=goal<progress?goal:Math.min(goal,progress+step);
+    display(progress,false);
+    if(progress<goal&&progress-chapter<1/1.15)frame=requestAnimationFrame(tick);
+  }
+  function resumeInk(){
+    if(!paused&&!frame&&!(reduced.matches||skipInk)){lastTime=performance.now();frame=requestAnimationFrame(tick)}
+  }
+  pause.onclick=()=>{
+    paused=!paused;
+    pause.setAttribute("aria-label",paused?"Resume writing":"Pause writing");
+    pause.textContent=paused?"▶":"Ⅱ";
+    if(!paused)resumeInk();
+  };
+  fullStory.addEventListener("close",resumeInk);
+  function scrollStory(){
+    if((reduced.matches||skipInk)||fullStory.open)return;
+    const rect=profile.getBoundingClientRect();
+    const sticky=profile.classList.contains("tracking");
+    const stage=$(".story-stage");
+    const offset=Number(stage.dataset.pin);
+    const distance=sticky?rect.height-stage.offsetHeight:journal.offsetHeight*.85;
+
+    if(rect.bottom<0||rect.top>innerHeight){cancelAnimationFrame(frame);frame=0;return;}
+    if(anchor!==null && Math.abs(scrollY-anchor)<6)return;
+    anchor=null;
+    const value=sticky?(offset-rect.top)/distance:
+      (innerHeight*.88-journal.getBoundingClientRect().top)/distance;
+    const wanted=sticky?Math.min(3.95,Math.max(0,value*3.48+.55)):Math.min(.96,Math.max(0,value));
+    goal=wanted;
+    if(progress!==goal)resumeInk();
+  }
+  function selectChapter(i){
+    cancelAnimationFrame(frame);frame=0;anchor=scrollY;
+    const n=(i+4)%4;
+    if(profile.classList.contains("tracking")&&!(reduced.matches||skipInk)){
+      const stage=$(".story-stage");
+      const start=scrollY+profile.getBoundingClientRect().top-Number(stage.dataset.pin);
+      anchor=start+(profile.offsetHeight-stage.offsetHeight)*(n+.35)/3.48;
+      window.scrollTo({top:anchor,behavior:"instant"});
+    }
+    progress=goal=n+.9;display(progress,true);
+  }
+  links.forEach((link,i)=>link.onclick=()=>{fullStory.close();selectChapter(i)});
+  prev.onclick=()=>selectChapter(chapter-1);
+  next.onclick=()=>selectChapter(chapter+1);
+  function layoutStory(){
+    cancelAnimationFrame(frame);frame=0;
+    const stage=$(".story-stage");
+    const top=Math.min(92,innerHeight-stage.offsetHeight);
+    stage.dataset.pin=top;
+    stage.style.top="0px";
+    profile.classList.toggle("tracking",!(reduced.matches||skipInk)&&stage.offsetHeight<=innerHeight);
+    if(profile.classList.contains("tracking"))stage.style.top=top+"px";
+    const keep=Math.max(0,chapter);
+    compose(keep);
+    skipButton.hidden=pause.hidden=reduced.matches||skipInk;
+    if(reduced.matches||skipInk)selectChapter(keep);
+    else {write(Math.min(1,(progress-keep)*1.15));goal=progress;anchor=null;scrollStory()}
+  }
+  layoutStory();
+  document.fonts.ready.then(layoutStory);
+  window.addEventListener("resize",layoutStory);
+  window.addEventListener("scroll",scrollStory,{passive:true});
+  reduced.addEventListener("change",layoutStory);
+
+
   }
   /* ----- shareable links: content is built by script, so jump again once it exists ----- */
   function goHash() {
     const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (!el) return;
-    const row = el.matches(".tk") ? el.querySelector('.tk__row[aria-expanded="false"]') : null;
-    row?.click();
+
     el.scrollIntoView({ behavior: "instant", block: "start" });
   }
   addEventListener("hashchange", goHash);

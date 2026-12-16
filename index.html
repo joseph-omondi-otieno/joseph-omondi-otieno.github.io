@@ -37,10 +37,20 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216d" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261216gallery3" />
   <link rel="stylesheet" href="interior.css?v=20261216a" />
   <link rel="stylesheet" href="player.css?v=20261212q" />
+  <link rel="stylesheet" href="career.css?v=5">
+  <link rel="stylesheet" href="exhibition.css?v=3">
+  <script defer blocking="render" src="content.js?v=20261216gallery3"></script>
+  <script defer blocking="render" src="assets/docs/cv-list.js?v=20261212q"></script>
+  <script defer blocking="render" src="versions.js?v=20261212q"></script>
+  <script defer blocking="render" src="sections.js?v=20261212q"></script>
+  <script defer blocking="render" src="interior.js?v=20261212q"></script>
+  <script defer blocking="render" src="player.js?v=20261212q"></script>
+  <script defer blocking="render" src="script.js?v=20261216gallery3"></script>
+  <script defer blocking="render" src="career.js?v=2"></script>
 </head>
 <body id="top">
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
@@ -72,13 +82,13 @@
     <div class="wrap nav__inner">
       <a href="#top" class="brand" aria-label="Joseph Omondi Otieno, home"><span data-bind="initials">JO</span><em>Joseph Omondi Otieno</em></a>
       <nav id="menu" class="nav__menu" aria-label="Main">
-        <a href="#home"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>Home</a>
-        <a href="#experience"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a>
-        <a href="#skills"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Skills</a>
-        <a href="#administration" data-also="administration,entertainment,technology,photography,films"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+        <a href="#home" data-also="homecards"><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>Home</a>
+        <a href="#skills" data-also="impact"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Skills</a>
+        <a href="#experience" data-also="profile"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a>
         <a href="#finance-studio"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Finance</a>
-        <a href="#media"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Media</a>
-        <a href="#credentials"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg>Credentials</a>
+        <a href="#administration" data-also="technology"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Projects</a>
+        <a href="#media" data-also="photography,films,audio"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Media</a>
+        <a href="#credentials" data-also="downloads"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg>Credentials</a>
         <a href="#contact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
       </nav>
       <a class="btn btn--ghost nav__cta" href="#downloads"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Download CV</span></a>
@@ -87,16 +97,6 @@
   </header>
 
   <main id="main">
-    <nav class="rail" aria-label="Section progress">
-      <a href="#home"><span></span>Home</a>
-      <a href="#profile"><span></span>My Story</a>
-      <a href="#experience"><span></span>Experience</a>
-      <a href="#finance-studio"><span></span>Finance</a>
-      <a href="#administration"><span></span>Projects</a>
-      <a href="#media"><span></span>Media</a>
-      <a href="#contact"><span></span>Contact</a>
-    </nav>
-
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero__sky" aria-hidden="true"></div>
       <div class="hero__sky-arch" aria-hidden="true"></div>
@@ -150,7 +150,7 @@
     </section>
 
     <!-- 06 EXPERIENCE -->
-    <section class="section record" id="experience">
+    <section id="experience"><div class="exhibit career-hall">
       <div class="wrap">
         <header class="sec-head sec-head--row">
           <div>
@@ -160,52 +160,76 @@
           <dl class="record__meta" id="record-meta"></dl>
         </header>
         <div class="frames" id="frames" aria-label="Career in frames"></div>
+        <div class="walk"><button aria-label="Previous photograph">←</button><a href="#professional">Explore my experience　→</a><button aria-label="Next photograph">→</button></div>
+      </div></div><div class="exhibit dossier" id="professional"><div class="wrap"><h2>Professional experience</h2>
         <div class="roles" id="roles"></div>
-        <div class="grid-2 edu-wrap">
-          <h3 class="sub sub--flush">Education &amp; certifications</h3>
-          <div>
-            <ul class="edu" id="education"></ul>
-            <p class="langs" id="languages"></p>
+        </div></div><div class="exhibit academy" id="education"><div class="wrap">
+        <h2>Education &amp; credentials</h2>
+        <div class="scholar">
+          <div class="diploma" aria-hidden="true"><img src="assets/art/credential-0.webp" alt="" width="350" height="410" loading="lazy" class="on"></div>
+          <div class="glass-file">
+            <div class="subjects" role="group" aria-label="Credential categories"></div>
+            <div id="qualifications"></div>
+            <p id="languages"></p>
           </div>
         </div>
-      </div>
+      </div></div>
     </section>
 
     <!-- 01 PROFILE -->
-    <section class="section results" id="profile">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow"><span></span> About</p>
-          <h2>Clear numbers. Calm office. <em>Honest reports.</em></h2>
-        </header>
-        <div class="grid-2">
-          <div class="about-left">
-            <figure class="about-photo" id="about-photo"></figure>
-            <p class="lead" data-bind="intro"></p>
+    <section id="profile" aria-labelledby="story-title">
+      <div class="story-stage">
+        <div class="story-pillar"></div><div class="story-pillar right"></div>
+        <div class="story-room">
+          <h2 id="story-title">Clear numbers. Calm office. <em>Honest reports.</em></h2>
+          <div class="story-composition">
+            <figure id="about-photo"></figure>
+            <div class="story-desk">
+              <div class="journal">
+                <div class="paper-half"></div><div class="paper-half verso"></div>
+                <div class="journal-leaf">
+                  <h3></h3>
+                  <div id="about-text"></div>
+                </div>
+                <img class="story-pen" src="assets/art/journal-pen.webp" alt="">
+              </div>
+              <div class="story-actions">
+                <button type="button" aria-label="Previous chapter">←</button>
+                <button type="button" aria-haspopup="dialog" aria-controls="story-full">Read my full story &nbsp; →</button>
+                <button type="button" class="ink-toggle" aria-label="Pause writing">Ⅱ</button>
+                <button type="button" aria-label="Next chapter">→</button>
+                <button type="button" id="skip-ink">Skip animation</button>
+              </div>
+            </div>
           </div>
-          <div class="prose" id="about-text"></div>
         </div>
       </div>
+      <dialog id="story-full" aria-labelledby="full-title">
+        <form method="dialog"><button aria-label="Close full story">×</button></form>
+        <h2 id="full-title">My story</h2>
+        <div class="story-index"></div><div class="full-copy"></div>
+      </dialog>
     </section>
+
 
     <!-- 02 FINANCIAL INTELLIGENCE STUDIO -->
     <section class="section dash fin-studio" id="finance-studio">
       <span class="anchor" id="toolkits"></span>
       <span class="anchor" id="finance"></span>
       <div class="fin-hero">
-        <div class="fin-sculpture" aria-hidden="true"><img src="assets/art/sphere-finance.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <div class="fin-sculpture" aria-hidden="true"><img src="assets/art/ascent-night.webp" alt="" width="930" height="930" loading="lazy" decoding="async"></div>
         <div class="wrap">
           <header class="fin-studio__head">
             <h2>Financial Intelligence Studio</h2>
             <p class="fin-studio__sub">Toolkits that run a <em>cathedral's finances</em></p>
-            <p class="sec-lede">My specification, built with Claude AI, tested against real cash and bank records, and run by me every week. <em>Figures as at 13 October 2026.</em></p>
+            <p class="sec-lede">My specification, built with Claude AI, tested against real cash and bank records, and run by me every week. <em>Figures as at 13 October 2026. USD equivalents are illustrative. <span id="fx-date"></span></em></p>
           </header>
 
           <div class="fin-stats" aria-label="Headline financial figures">
-            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg><b>KSh 9.05M</b><span>Reconciled digital payments</span></div>
+            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg><b>KSh 9.05M</b><small class="fin-fx">≈ US$69.5K</small><span>Reconciled digital payments</span></div>
             <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><b>19,017</b><span>Payments reconciled</span></div>
             <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><b>43</b><span>Stall-rent ledger entries</span></div>
-            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><b>KSh 8.2M</b><span>Annual expenditure budget</span></div>
+            <div class="fin-stat"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><b>KSh 8.2M</b><small class="fin-fx">≈ US$63.1K</small><span>Annual expenditure budget</span></div>
           </div>
 
           <div class="fin-tabs" role="tablist" aria-label="Financial Intelligence Studio sections" id="fin-tabs">
@@ -224,15 +248,12 @@
       <div class="wrap">
         <div class="fin-panels">
           <div class="fin-panel" id="fin-panel-overview" role="tabpanel" aria-labelledby="fin-tab-overview" tabindex="0">
-            <div class="flow" aria-label="How the toolkits work">
-              <div class="flow__step"><b>01</b><span>Count &amp; enter</span></div>
-              <div class="flow__step"><b>02</b><span>Bank</span></div>
-              <div class="flow__step"><b>03</b><span>Reconcile</span></div>
-              <div class="flow__step"><b>04</b><span>Check</span></div>
-              <div class="flow__step"><b>05</b><span>Report</span></div>
-            </div>
-            <p class="sec-lede">Eight Excel toolkits cover reconciliation, ledgers, budgeting and reporting across the cathedral's finances. Open a row below for its full case study, or a tab above for its own dashboard.</p>
-            <div class="ledger" id="toolkit-list"></div>
+            <header class="library-head"><small>Joseph Omondi Otieno · Portfolio</small>
+              <h2>Financial toolkit library</h2><p>Eight systems. Real operational impact.</p>
+              <button class="fx-toggle" type="button">KES + USD</button>
+            </header>
+            <div id="toolkit-list"></div><dialog id="control-room" aria-labelledby="room-name"></dialog>
+            <details class="work-sequence"><summary>Weekly workflow</summary>Count and enter → Bank → Reconcile → Check → Report</details>
           </div>
 
           <div class="fin-panel" id="fin-panel-collections" role="tabpanel" aria-labelledby="fin-tab-collections" tabindex="0" hidden>
@@ -396,7 +417,7 @@
           <h2>Maritime &amp; professional <em>documents</em></h2>
           <p class="sec-lede">Certificate and identity numbers are not published. Originals are available to recruiters on request.</p>
         </header>
-        <p class="creds__cv"><a class="btn btn--ghost" data-cruise-cv href="assets/docs/Joseph_Omondi_Otieno_Cruise_CV.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Download Cruise CV</span></a></p>
+        <p class="creds__cv"><a href="#education" class="btn btn--ghost">Explore education and training</a> <a class="btn btn--ghost" data-cruise-cv href="assets/docs/Joseph_Omondi_Otieno_Cruise_CV.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Download Cruise CV</span></a></p>
         <div class="vaults" id="cred-groups"></div>
       </div>
     </section>
@@ -494,12 +515,5 @@
     <button class="lightbox__nav lightbox__next" aria-label="Next photo">›</button>
   </dialog>
 
-  <script src="content.js?v=20261215a"></script>
-  <script src="assets/docs/cv-list.js?v=20261212q"></script>
-  <script src="versions.js?v=20261212q"></script>
-  <script src="sections.js?v=20261212q"></script>
-  <script src="interior.js?v=20261212q"></script>
-  <script src="player.js?v=20261212q"></script>
-  <script src="script.js?v=20261215b"></script>
 </body>
 </html>

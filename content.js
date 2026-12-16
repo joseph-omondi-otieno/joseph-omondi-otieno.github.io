@@ -31,7 +31,11 @@ const CONTENT = {
   signature: "People. Numbers. Technology.",
   cruiseCv: "assets/docs/Joseph_Omondi_Otieno_Cruise_CV.pdf",
   heroCreds: "CAMS graduate (KASNEB) · Excel & QuickBooks · 7 years at St. Theresa's Cathedral, Kibuye",
-  aboutPhoto: "assets/photos/headshot.jpg",
+  aboutPhoto: "assets/photos/headshot-cutout.png",
+  storyRole: "Administrative Secretary, Bookkeeper & AV Technician",
+  storyPlace: "St. Theresa’s Cathedral, Kibuye",
+  storyDisciplines: "Administration · Finance · ICT · Audiovisual Production",
+  storyTitles: ["Where It Began", "Behind the Control Room", "Beyond the Numbers", "Building for Tomorrow"],
   availability: "Open to International & Shipboard Opportunities",
 
   /* Headline numbers (hero) */
@@ -418,6 +422,7 @@ const CONTENT = {
   /* ---------- 6. EXPERIENCE (newest first) ---------- */
   experience: [
     {
+      highlights: [["19,017","payments reconciled"],[9047607,"digital payments"],[8217625,"annual expenditure budget"]],
       role: "Bookkeeper / Treasurer",
       skills: ["Cash handling", "Payment reconciliation", "Financial reporting", "Budget preparation", "Excel + VBA"],
       evidence: [["Finance case studies", "#finance"], ["Roof appeal result", "#case-06"]],
@@ -436,6 +441,7 @@ const CONTENT = {
       ],
     },
     {
+      highlights: [["43","stalls"],["27","quotations"],[6902897,"renovation quotations"]],
       role: "Administrative Secretary",
       skills: ["Visitor reception", "Complaint handling", "Correspondence", "Records & registers", "Procurement administration"],
       evidence: [["Office work in numbers", "#administration"], ["Stall rent ledger", "#case-03"]],
@@ -451,6 +457,7 @@ const CONTENT = {
       ],
     },
     {
+      highlights: [["5","Sunday Masses"],["9 months","outdoor production"]],
       role: "Head of AV / ICT",
       skills: ["Midas M32", "Live video switching", "OBS", "EasyWorship", "Troubleshooting"],
       evidence: [["Control room and equipment", "#entertainment"], ["Cathedral website", "#technology"]],
@@ -502,6 +509,15 @@ const CONTENT = {
   ],
 
   /* Career in frames: photos shown as a strip in the Career record, oldest first */
+  exhibition: {
+    results:{"05":"159 budget lines · two accounts","08":"3 statutory deductions · every payment traceable"},
+    sections:["Operational problem","My responsibilities","System and solution","Implementation","Validation and testing","Measurable result","Supporting evidence"],
+    workflow:["Enter","Reconcile","Validate","Report"],
+    kibuye:[["KSh 224,880","Double counting prevented"],["16","Duplicate register lines caught"],["87.8%","Mission income vs. projection"]],
+    records:"295 expense lines · 369 stipend lines · 2,478 Paybill rows",
+    capabilities:"7 entry forms · 8 reports · Daily automatic backup · M-Pesa statement import · Live budget posting · Pre-print checks"
+  },
+  displayRate: {kes:130.20, date:"4 December 2026",source:"https://centralbank.go.ke/exchange-rates/"},
   careerFrames: [
     { src: "assets/career/2018-cyber-cafe.jpg", date: "19 June 2018", caption: "At work in the Harmony Entertainment cyber café", for: ["it", "guest"] },
     { src: "assets/career/2021-canon.jpg", date: "21 January 2021", caption: "With a Canon camera, on a lunch stop after a shoot that didn't happen", for: ["stage"] },
@@ -512,6 +528,7 @@ const CONTENT = {
     { src: "assets/career/2023-10-office.jpg", date: "5 October 2023", caption: "In the administrative office", for: ["admin", "guest", "finance"] },
     { src: "assets/career/2023-10-office-door.jpg", date: "10 October 2023", caption: "In front of the administrative office", for: ["admin", "guest", "finance"] },
   ],
+  credentialCategories:["Overview","Maritime credentials","Education and accounting","ICT and technical training","Professional compliance"],
   education: [
     { title: "Certificate in Accounting and Management Skills (CAMS): Graduate", org: "KASNEB · Level I May 2021, Level II April 2022", period: "2022" },
     { title: "Operating Systems using Linux Server Environment", org: "East Africa Institute of Certified Studies", period: "2021" },

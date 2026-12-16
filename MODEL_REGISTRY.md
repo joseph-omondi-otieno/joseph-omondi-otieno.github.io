@@ -1,0 +1,17 @@
+# Model / tool registry — this project
+
+Which AI tools and models touched this portfolio, and for what. The machine-wide registry
+(all projects) lives at `D:\07-DEVELOPMENT-REGISTRY\TOOL_REGISTRY.md` and
+`MCP_REGISTRY.md` — this file only covers use on this repo.
+
+| Tool | Used for | Output in this repo |
+|---|---|---|
+| Codex / ChatGPT | The "My Story" journal UI, the career exhibit gallery, the Financial Intelligence Studio "control room" case-study modal, the dynamic KES→USD conversion, the credentials browser redesign | `career.css`, `career.js`, `exhibition.css`, most of the `script.js`/`index.html`/`content.js`/`styles.css` diff on this branch |
+| Claude (this session) | Impeccable UI/UX audit of the Finance Studio, the Blender-built emerald/gold finance sculpture (now superseded, see `IMPLEMENTATION.md`), an Archify architecture diagram of the Finance Studio's data flow, an Anatomy interactive money-flow figure, researched KES/USD rate and attribution, final QA/security verification and this release's documentation | `design-references/finance-sculpture.blend` (orphaned), `.archify/` output (gitignored, local only), `assets/interactive/` figure (not yet embedded) |
+| Blender MCP (`mcp-for-blender`) | Rendered the finance sculpture above (Cycles, transparent PNG → WebP) | superseded, not referenced live |
+| Archify skill | Generated a dataflow diagram tracing the Finance Studio's real render functions | `.archify/dataflow-finance-studio-*/` (gitignored, local only — not published) |
+| Anatomy skill | Built an isometric "reconciliation gauge" explainer figure | `assets/interactive/money-flow.html` (built, verified, not yet linked from `index.html`) |
+| Impeccable skill | Design QA pass against the approved Finance Studio reference image | one real fix (`.flow__step` wrap at tablet width); flagged a few cosmetic nits in the new Story section (not fixed — out of scope for this pass) |
+
+No paid/external credits were spent on this release beyond what earlier sessions already
+recorded; no live financial transactions were made or simulated.

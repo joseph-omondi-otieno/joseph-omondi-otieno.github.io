@@ -4,3 +4,7 @@ assets/photos/photo-03.jpg
 preview/
 .claude/
 __pycache__/
+.archify/
+.impeccable/
+design-references/*
+!design-references/*.md

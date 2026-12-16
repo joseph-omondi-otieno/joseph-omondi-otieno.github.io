@@ -515,3 +515,66 @@ Screenshots: `finstudio-env-raw.png` (the independent raw Kling source, for comp
 `fin-v2-desktop-1920.png`, `fin-v2-laptop-1440.png`, `fin-v2-tablet-834.png`, `fin-v2-mobile-390.png`,
 `fin-v2-mobile-390-tabs.png`. The round-1 screenshots (`fin-redesign-*.png`) are kept as the "before"
 for comparison.
+
+## Financial Intelligence Studio — Blender sculpture, Archify diagram, currency, 2026-12-16 (round 3)
+
+### Blender MCP: new finance sculpture (replaces the reused homepage sphere)
+- Built locally in Blender 5.3.1 via MCP for Blender (no paid API/credits — RenderBoy cloud render was left off).
+- Composition: faceted emerald glass gem (Cycles transmission, IOR 1.52) with four ascending polished-gold
+  bars rising through it (a growth-chart motif), on an obsidian octagonal pedestal with a thin gold trim ring.
+- Rendered 1400x1700, Cycles 400 samples, `film_transparent = True` — confirmed true RGBA alpha
+  (`magick identify` reports `TrueColorAlpha`), so no square-frame/color-mismatch problem like the old sphere.
+- Files: raw render `design-references/finance-sculpture-raw.png`; editable source
+  `design-references/finance-sculpture.blend`; optimized web asset `assets/art/sphere-finance-v2.webp` (900x1093,
+  ~32KB, well under the 500KB limit).
+- `index.html` `.fin-sculpture` now points at `sphere-finance-v2.webp`; `styles.css` dropped the old
+  radial-gradient mask (no longer needed — background is genuinely transparent) and kept only the
+  ground-glow + drop-shadow for grounding. The original `sphere-finance.webp` is untouched and still used by
+  the unrelated homepage glass-sphere showcase card.
+
+### Impeccable audit (polish pass)
+- Manual audit against the craft floor (no Chrome available for the skill's own `shot` CLI, so verified
+  directly via the in-app browser at 1920/834/390). Typography, 4-up/2x2/2-col responsive grids, and the
+  glass-card recipe from the last round all read as solid — no further changes needed there.
+- One real fix applied: `.flow__step` (the "Count & enter → Bank → Reconcile → Check → Report" strip) could
+  stretch a lone wrapped item to the full row width at ~768–900px; added `max-width: 220px` so it wraps
+  compactly instead.
+
+### Archify: toolkit architecture / data-flow diagram
+- Native `dataflow` diagram tracing real repository evidence: `content.js` (`caseStudies[]` line 230,
+  `furtherWork[]` line 343) → `script.js` render functions (`#toolkit-list` render line 123, `#further`
+  render line 283, `selectFinTab()` line 178, `revealFinPanelForHash()` line 204, the Monte Carlo engine
+  lines 212–274) → the live DOM in `index.html`.
+- Delivered at `.archify/dataflow-finance-studio-20261216-103957/finance-studio.dataflow.html`; all
+  automated gates (validate/deliver/check/browser-check) passed, and it was read in the browser, not just
+  automation-checked.
+- `file:line` citations are informal tags on each node, not Archify's formal git-pinned `sources`/
+  `meta.repository` evidence (that step was skipped for time).
+
+### Currency conversion
+- Added an approximate USD line under the two KSh headline KPI tiles only ("Reconciled digital payments"
+  KSh 9.05M → ≈ $69.6K; "Annual expenditure budget" KSh 8.2M → ≈ $63.2K), computed from the real figures
+  (KSh 9,047,607 and KSh 8,217,625 respectively) at the Central Bank of Kenya's indicative rate of
+  KSh 130.02 per USD, dated 25 November 2026 (the most recent dated CBK figure found; CBK's own live daily
+  page could not be reached directly, so this is a WebSearch-sourced, dated figure, not a direct page read).
+  A dated/sourced footnote was added next to the section's existing "Figures as at 13 October 2026" line.
+  The original KSh figures are unchanged everywhere else in the section.
+
+### Text-to-CAD and Lemo-Opuscar — deliberately not used this round
+- Text-to-CAD: nothing in this round needed precision engineering modelling (STEP/STL, DFM, PCB, robot
+  sim) — the new asset is organic/artistic (glass + metal sculpture), not a mechanical part, so it was
+  correctly left out rather than forced in.
+- Lemo-Opuscar: not invoked. A WebSearch of its own community security audit (Agent Trust Hub, dated
+  2026-11-10) rates it MEDIUM risk / "Warn": its setup clones and runs code from an external GitHub repo,
+  downloads ~191MB of remote assets, and — most relevant here — has the agent follow instructions found in
+  two markdown files it downloads at runtime with no stated sanitization, a real indirect-prompt-injection
+  risk. Combined with the explicit instruction to defer cinematic video until this redesign is approved,
+  it was not used or installed this round.
+
+## Portfolio exhibition · 16 December 2026
+
+- AscentNight.blend and AscentNight.png hold the final local Cycles model and RGBA original. assets/art/ascent-night.webp is the transparent 930 px production file. EmeraldRise.blend and EmeraldRise.png retain the earlier lighting pass.
+- Financial toolkit library.png supplies individual case-art-1 through case-art-8 WebPs and hall materials. Kibuye Parish Finance Control Room.png supplies process-1 through process-4 and room materials. These are artwork details only. All functional labels, navigation, metrics and attribution are live HTML.
+- Five luminous credential sculptures.png supplies five alpha-masked credential-0 through credential-4 WebPs, ordered by CONTENT.credentialCategories. Only the selected asset is shown. No document scans were added.
+- The 10 October 2023 office doorway photograph is the authentic full-length portrait. Separate role photographs and all eight historical images remain available.
+- The conversion rate and its illustrative date are in CONTENT.displayRate. Production assets use relative paths under assets/art. No external generation or deployment was used.
