@@ -439,6 +439,42 @@ p { margin: 0 0 var(--s2); }
 .note-card small { font: 400 .7rem var(--mono); color: var(--gold); }
 .tracks { list-style: none; padding: 0; }
 
+/* ---------- Financial Intelligence Studio ---------- */
+.fin-studio__head { max-width: 46rem; margin-inline: auto; text-align: center; margin-bottom: var(--s4); }
+.fin-studio__eyebrow { display: flex; align-items: center; justify-content: center; gap: .9rem; }
+.fin-studio__eyebrow span { color: var(--emerald); filter: brightness(1.6); font-size: .7rem; }
+
+.fin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }
+.fin-stat { background: linear-gradient(160deg, rgba(46, 107, 79, .22), var(--glass-fill) 65%); border: 1px solid rgba(60, 150, 110, .4); border-radius: var(--radius); padding: var(--s3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 24px rgba(60, 150, 110, .1); }
+.fin-stat .ico { color: var(--emerald); filter: brightness(1.7); width: 1.6em; height: 1.6em; margin-bottom: .5rem; }
+.fin-stat b { display: block; font: 600 1.7rem var(--serif); color: var(--champagne); }
+.fin-stat span { font-size: .82rem; color: var(--muted); }
+
+.fin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid var(--line); padding-bottom: var(--s2); margin-bottom: var(--s3); }
+.fin-tabs button { font: 600 .82rem var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: .5rem 1.1rem; transition: color var(--fast), border-color var(--fast), background var(--fast); }
+.fin-tabs button:hover { color: var(--champagne); border-color: var(--glow); }
+.fin-tabs button[aria-selected="true"] { color: var(--espresso); background: linear-gradient(135deg, var(--champagne), var(--gold) 60%); border-color: transparent; }
+.fin-tabs button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+.fin-panel[hidden] { display: none; }
+.fin-note { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s2) var(--s3); font-size: .9rem; color: var(--muted); }
+.fin-note strong { color: var(--champagne); }
+.fin-inline-link { display: inline; color: var(--champagne); text-decoration: underline; text-underline-offset: 3px; background: none; border: none; padding: 0; font: inherit; cursor: pointer; }
+.dash-grid { display: grid; gap: var(--s3); }
+.dash-grid .dashboard { margin-bottom: 0; }
+
+.fin-sim__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }
+.fin-sim__field { display: grid; gap: .35rem; }
+.fin-sim__field label { font-size: .8rem; color: var(--muted); }
+.fin-sim__field input { background: var(--glass-fill); border: 1px solid var(--line-2); border-radius: 10px; padding: .6rem .8rem; color: var(--champagne); font: 500 .95rem var(--sans); }
+.fin-sim__field input:focus-visible { outline: 2px solid var(--glow); outline-offset: 1px; }
+.fin-sim__run { grid-column: 1 / -1; justify-self: start; }
+.fin-sim__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }
+.fin-sim__results .fin-note { margin-top: var(--s3); }
+.histogram { display: flex; align-items: flex-end; gap: 2px; height: 140px; margin-bottom: var(--s2); }
+.histogram i { flex: 1; background: linear-gradient(180deg, var(--emerald), rgba(46, 107, 79, .3)); border-radius: 3px 3px 0 0; min-height: 2px; }
+.histogram i.is-target { background: linear-gradient(180deg, var(--gold), rgba(233, 174, 72, .3)); }
+
 /* ---------- contact & footer ---------- */
 .contact { text-align: center; overflow: hidden; isolation: isolate; }
 .contact__sky { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--espresso) 4%, rgba(22, 14, 9, .45) 55%, rgba(22, 14, 9, .2)), url("assets/bg/hero-sunset.jpg?v=3") 85% bottom / cover no-repeat; }

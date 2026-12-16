@@ -347,3 +347,49 @@ for them in this pass.
 Send the files at the paths above (or tell me where they landed) and I'll wire each
 into the existing CSS selectors, screenshot the result at desktop + mobile, and bring
 it back for your visual approval before touching anything beyond the homepage.
+
+## Financial Intelligence Studio — Phase A/B verification, 2026-12-16
+
+Structural separation, the 8-tab dashboard, and the Monte Carlo simulator (see
+`FINANCIAL_INTELLIGENCE_STUDIO_PROPOSAL.md` for the approved plan) are built
+and verified:
+
+- **Nav split confirmed independent:** Finance → `#finance-studio`, Projects →
+  `#administration`. Scroll-spy tested directly — only the Finance nav link
+  activates on the Finance section, Projects does not (the pre-existing
+  collision this was meant to fix is gone).
+- **Backward-compat anchors tested, all pass:** `#finance`, `#toolkits`,
+  `#case-05`, `#mpesa` all still resolve; the hash-driven tab-reveal logic was
+  verified to correctly un-hide the right tab and scroll to the target even
+  when landing from a different tab than the one that's open.
+- **All 8 tabs verified with real content**, screenshotted: Overview,
+  Collections, Mission Account, PPC Account (shows the honest 68/159, 43%
+  note — not a fabricated standalone workbook), Budget v. Actual, Rental
+  Ledger, Simulation, Reports. Cross-tab inline link (PPC → Budget v. Actual)
+  tested and works.
+- **Monte Carlo simulator tested end-to-end:** ran with seed "42", got
+  median KSh 1,216,709 / 5th pct KSh 229,900 / 95th pct KSh 2,199,506 / 88.3%
+  probability of target — re-ran with the same seed, got identical numbers,
+  confirming the reproducible-seed option genuinely works. Histogram renders
+  correctly with the target bucket highlighted. Disclaimer text ("Illustrative
+  analytical demonstration — not a forecast of actual cathedral finances")
+  confirmed visible before and after running.
+- **Keyboard accessibility tested directly:** Arrow Right moves focus and
+  selection together and toggles the right panel; End jumps to the last tab.
+  Matches the ARIA APG manual-activation tab pattern.
+- **No console errors** at any point across this testing.
+- **Responsive, native-resolution screenshots** via Playwright at desktop
+  1920×1080, tablet 834×1194, and mobile 390×844 (including the tab row,
+  which wraps cleanly to two columns on mobile with no horizontal overflow).
+- **Reduced-motion tested:** tab switching still works correctly with
+  `prefers-reduced-motion: reduce` emulated (no animation was added that
+  needed gating in the first place).
+
+**Known, expected, not a defect:** the section still sits on the existing
+dark bead-pattern background shared with Administration, not a distinct
+architectural environment — that's Phase C, explicitly deferred pending your
+own reference image, per your instruction not to generate or purchase new
+image assets yet. The toolkit "books" are also still plain text/data, not
+the dimensional glass-book treatment — same reason, same deferral.
+
+No image-generation credits spent this phase.

@@ -146,7 +146,7 @@
   function showTip(el) {
     if (!tip || !el?.dataset.tip) return;
     tip.textContent = el.dataset.tip; tip.hidden = false;
-    const r = el.querySelector("i").getBoundingClientRect(), host = $("#toolkits").getBoundingClientRect();
+    const r = el.querySelector("i").getBoundingClientRect(), host = $("#finance-studio").getBoundingClientRect();
     tip.style.left = (r.left + r.width / 2 - host.left) + "px";
     tip.style.top = (r.top - host.top - 10) + "px";
   }
@@ -155,6 +155,124 @@
   $("#toolkit-list").addEventListener("pointerout", (e) => { if (e.target.closest(".bar")) hideTip(); });
   $("#toolkit-list").addEventListener("focusin", (e) => showTip(e.target.closest(".bar")));
   $("#toolkit-list").addEventListener("focusout", hideTip);
+
+  /* ----- Financial Intelligence Studio: per-tab dashboards (reusing real case-study data only) ----- */
+  html("#fin-collections", [
+    ["01", "Kibuye Parish Finance Toolkit — overall reconciliation"],
+    ["04", "Tithe Envelopes — Sunday collection"],
+    ["06", "Fundraising Appeal Trackers — channel breakdown"],
+  ].map(([code, label]) => `<div><h4 class="fin-sub">${esc(label)}</h4>${dashHTML(code)}</div>`).join(""));
+  html("#fin-mission", dashHTML("02"));
+  (() => {
+    const ppcLines = 68, budgetLines = 159;
+    html("#fin-ppc", `<div class="kpis" style="--k:2">
+      <div class="kpi"><b>${ppcLines} / ${budgetLines}</b><span>PPC lines of the combined budget</span></div>
+      <div class="kpi"><b>${Math.round((ppcLines / budgetLines) * 100)}%</b><span>share of the Cathedral Budget</span></div>
+    </div>`);
+  })();
+  html("#fin-budget", dashHTML("05"));
+  html("#fin-rental", dashHTML("03"));
+
+  /* ----- Financial Intelligence Studio: accessible tabs (ARIA APG manual-activation pattern) ----- */
+  const finTabs = [...document.querySelectorAll("#fin-tabs [role=tab]")];
+  function selectFinTab(tabId, opts) {
+    const tab = document.getElementById(tabId); if (!tab) return;
+    finTabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+    if (opts && opts.focus) tab.focus();
+  }
+  finTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectFinTab(tab.id));
+    tab.addEventListener("keydown", (e) => {
+      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : e.key === "Home" ? "home" : e.key === "End" ? "end" : null;
+      if (dir == null) return;
+      e.preventDefault();
+      const next = dir === "home" ? 0 : dir === "end" ? finTabs.length - 1 : (i + dir + finTabs.length) % finTabs.length;
+      selectFinTab(finTabs[next].id, { focus: true });
+    });
+  });
+  document.querySelectorAll("[data-fin-goto]").forEach((btn) => btn.addEventListener("click", () => selectFinTab(btn.dataset.finGoto)));
+  function revealFinPanelForHash() {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const el = document.getElementById(id);
+    const panel = el && el.closest(".fin-panel");
+    if (panel && panel.hidden) selectFinTab(panel.id.replace("fin-panel-", "fin-tab-"));
+    if (el) requestAnimationFrame(() => el.scrollIntoView());
+  }
+  window.addEventListener("hashchange", revealFinPanelForHash);
+  revealFinPanelForHash();
+
+  /* ----- Monte Carlo simulation: illustrative only, never real cathedral figures ----- */
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0; return h; }
+  function gaussianFactory(rng) {
+    let spare = null;
+    return function () {
+      if (spare != null) { const s = spare; spare = null; return s; }
+      let u, v, s;
+      do { u = rng() * 2 - 1; v = rng() * 2 - 1; s = u * u + v * v; } while (s === 0 || s >= 1);
+      const mul = Math.sqrt((-2 * Math.log(s)) / s);
+      spare = v * mul;
+      return u * mul;
+    };
+  }
+  const simForm = $("#fin-sim-form");
+  if (simForm) simForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const income = +$("#sim-income").value || 0;
+    const expenditure = +$("#sim-expenditure").value || 0;
+    const incomeVar = (+$("#sim-income-var").value || 0) / 100;
+    const expVar = (+$("#sim-exp-var").value || 0) / 100;
+    const months = Math.max(1, +$("#sim-period").value || 1);
+    const target = +$("#sim-target").value || 0;
+    const seedRaw = $("#sim-seed").value.trim();
+    const trials = 10000;
+    const rng = seedRaw ? mulberry32(Number(seedRaw) || hashStr(seedRaw)) : Math.random;
+    const gauss = gaussianFactory(rng);
+    const outcomes = new Array(trials);
+    for (let t = 0; t < trials; t++) {
+      let net = 0;
+      for (let m = 0; m < months; m++) {
+        const inc = Math.max(0, income + gauss() * income * incomeVar);
+        const exp = Math.max(0, expenditure + gauss() * expenditure * expVar);
+        net += inc - exp;
+      }
+      outcomes[t] = net;
+    }
+    outcomes.sort((a, b) => a - b);
+    const pctOf = (p) => outcomes[Math.min(trials - 1, Math.max(0, Math.round(p * (trials - 1))))];
+    const median = pctOf(0.5), p5 = pctOf(0.05), p95 = pctOf(0.95);
+    const prob = outcomes.filter((v) => v >= target).length / trials;
+    const money = (n) => "KSh " + Math.round(n).toLocaleString("en-US");
+    $("#sim-out-median").textContent = money(median);
+    $("#sim-out-p5").textContent = money(p5);
+    $("#sim-out-p95").textContent = money(p95);
+    $("#sim-out-prob").textContent = (prob * 100).toFixed(1) + "%";
+    const buckets = 24;
+    const lo = outcomes[0], hi = outcomes[trials - 1];
+    const span = Math.max(1, hi - lo);
+    const counts = new Array(buckets).fill(0);
+    outcomes.forEach((v) => { const b = Math.min(buckets - 1, Math.floor(((v - lo) / span) * buckets)); counts[b]++; });
+    const maxCount = Math.max(...counts);
+    const targetBucket = Math.min(buckets - 1, Math.max(0, Math.floor(((target - lo) / span) * buckets)));
+    const bars = counts.map((c, i) => `<i class="${i === targetBucket ? "is-target" : ""}" style="height:${Math.max(2, (c / maxCount) * 100)}%" title="${nf(c)} of ${nf(trials)} trials"></i>`).join("");
+    html("#fin-sim-histogram", `<div class="histogram" role="img" aria-label="Distribution of ${nf(trials)} simulated outcomes, from ${money(lo)} to ${money(hi)}">${bars}</div>`);
+    html("#sim-assumptions", `Assumptions: ${nf(months)} month(s), income KSh ${nf(income)} ± ${Math.round(incomeVar * 100)}%, expenditure KSh ${nf(expenditure)} ± ${Math.round(expVar * 100)}%, target net surplus ${money(target)}, ${nf(trials)} trials${seedRaw ? `, seed "${esc(seedRaw)}"` : ", unseeded (a new run each time)"}. Illustrative only — not a real financial forecast.`);
+    $("#fin-sim-results").hidden = false;
+  });
 
   /* ----- films: the screening room itself is built in interior.js ----- */
   if (!(C.films || []).length) { $("#films")?.remove(); $('a[href="#films"]')?.remove(); }
