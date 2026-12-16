@@ -393,3 +393,75 @@ image assets yet. The toolkit "books" are also still plain text/data, not
 the dimensional glass-book treatment — same reason, same deferral.
 
 No image-generation credits spent this phase.
+
+## Financial Intelligence Studio — Cinematic visual redesign, 2026-12-16
+
+Approved visual reference: `05-approved-finance-studio-reference.png`/`.webp`
+(the fully-rendered obsidian/emerald/gold mockup supplied this phase).
+
+### Image assets generated (Kling AI, model kling-image-v4_0)
+- `assets/bg/finance-studio-env.webp` (2400px wide, 16:9 source 2720x1536,
+  2k) — desktop background, pure architectural environment (obsidian floor,
+  carved Kenyan-heritage pillars, Lake Victoria twilight through panoramic
+  glass, emerald/gold lighting), no UI elements. Cost: 2 credits (verified:
+  balance 519 → 517).
+- `assets/bg/finance-studio-env-mobile.webp` (1000px wide, 9:16 source
+  1536x2720, 2k) — mobile/portrait variant of the same environment, same
+  materials and lighting, reframed so a pillar fills the left foreground.
+  Cost: 2 credits (verified: balance 517 → 515).
+- Total this phase: **4 credits** (519 → 515, independently confirmed via
+  `query_membership_and_credits` before and after each generation).
+- Both originals kept at full generated resolution in `design-references/`
+  (`finstudio-env-raw.png`, `finstudio-env-mobile-raw.png`); only the
+  optimized WebP derivatives above are referenced by the site.
+
+### Finance glass sculpture — resolved in favour of reuse
+The two specs received this phase disagreed: the visual-redesign spec said
+to reuse the approved homepage Finance sphere as a lit sculpture; the
+asset-generation spec asked for a new "Finance glass sculpture" render.
+**No new sphere was generated.** The existing `assets/art/sphere-finance.webp`
+(already approved for the homepage) is reused, placed beside the section
+header at `.fin-sculpture`, with a drop-shadow and emerald glow so it reads
+as a lit piece rather than a plain icon. This was the cheaper, already-
+approved option and is flagged here for confirmation rather than silently
+decided.
+
+### Scope of the redesign
+- New color tokens added, scoped to `#finance-studio` only: obsidian
+  `#080D10`, deep emerald `#064E3B`, glowing emerald `#00C98A`, champagne
+  gold `#E5C78B`, luminous gold `#FFD477`, platinum ivory `#F4F1E8`. The
+  rest of the site keeps its existing brown/champagne palette untouched.
+- The repetitive bead-pattern wallpaper was removed from Finance only
+  (`interior.css`'s `#finance-studio, #administration` rule split so
+  Administration keeps its bead background and Finance does not).
+- All KPI tiles, cards, controls, the simulation form and its histogram,
+  and the case-study ledger were restyled as smoked glass (soft
+  translucency, backdrop blur, fine gold edge, emerald glow on hover/open),
+  reusing the Phase A/B markup and JS unchanged — only CSS was touched for
+  the visual pass.
+- Every real figure, the Monte Carlo simulator (still 10,000 trials,
+  still seed-reproducible), and all accessibility behaviour (ARIA tabs,
+  keyboard nav, hash-deep-linking, reduced-motion) were re-verified intact
+  after the restyle — re-ran the simulation with seed "42" and got the
+  same KSh 1,216,709 median / 88.3% probability as the Phase A/B run.
+
+### Verification this phase
+- Console clean at every breakpoint (Playwright + Claude Browser pane).
+- All 8 tabs inspected; Overview, Collections, PPC, Budget v. Actual,
+  Simulation and Reports screenshotted directly.
+- Breakpoints captured: 1920×1080, 1440×900 (previously missing — captured
+  this round), 834×1194, 390×844 (plus a wrapped-tabs mobile shot).
+  Screenshots: `fin-redesign-desktop-1920.png`, `fin-redesign-laptop-1440.png`,
+  `fin-redesign-tablet-834.png`, `fin-redesign-mobile-390.png`,
+  `fin-redesign-mobile-390-tabs.png`.
+- One real bug found and fixed during this pass: the background rule was
+  being silently overridden by a same-specificity rule in `interior.css`
+  that still targeted `#finance-studio` for the old bead pattern — fixed by
+  removing `#finance-studio` from that rule. Caught by screenshot
+  comparison, not assumed from the code.
+- Not yet done, left for a future phase per your instruction to wait for
+  separate approved references: the dimensional glass toolkit "books" and
+  their opening animations.
+
+Credits this phase: 4 (environment ×2). Running total across the session's
+image generation: see earlier entries in this file.

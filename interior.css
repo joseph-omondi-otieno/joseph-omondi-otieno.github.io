@@ -5,7 +5,7 @@
 #media::before, #monument::before, .contact::before { height: 22px; opacity: .65; background: url("assets/bg/border-weave.jpg") center / auto 100% repeat-x; }
 .section::after { display: none; }
 #profile, #experience, #technology { background: url("assets/art/bead.svg") 0 0 / 96px 96px, radial-gradient(90% 55% at 100% 0, rgba(73, 48, 31, .55), transparent 70%), var(--espresso); }
-#finance-studio, #administration { background: url("assets/art/bead.svg") 0 0 / 140px 140px, linear-gradient(180deg, #2B1B12, var(--espresso) 55%); }
+#administration { background: url("assets/art/bead.svg") 0 0 / 140px 140px, linear-gradient(180deg, #2B1B12, var(--espresso) 55%); }
 #films { background: radial-gradient(70% 45% at 50% 18%, rgba(233, 174, 72, .1), transparent 70%), #100a06; }
 #photography { background: var(--espresso); }
 #media { background: url("assets/art/bead.svg") 0 0 / 120px 120px, radial-gradient(80% 30% at 0 0, rgba(73, 48, 31, .7), transparent 70%), #130c07; }
