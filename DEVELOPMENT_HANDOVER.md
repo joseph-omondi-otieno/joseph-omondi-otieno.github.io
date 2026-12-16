@@ -87,3 +87,20 @@ Reviewed Codex's `journal-handwriting-local` checkpoint (`346d319`) independentl
 - **Security/privacy finding — fixed:** three unreferenced raw photographic assets (`assets/art/writing-grip.webp`, `page-grip.webp`, `page-fingers.webp`) were committed to the public `assets/art/` path but never wired into any CSS/JS/HTML. `writing-grip.webp` showed a visible real pen brand name and more raw skin detail than the production-used cutouts. Since GitHub Pages serves every file in the repo regardless of whether code references it, these were directly fetchable once pushed, which conflicts with this project's own stated rule ("only stripped hand cutouts... no full source photo... in the repository or any public folder"). **Removed** (`git rm`) before this backup push; the three Blender-rendered poses actually used by the site (`author-down/-lift/-pinch/-rest`) are untouched and still wired exactly as before.
 - **Not changed, flagged for a future pass:** the journal hand's skin realism and exact pen/page contact remain approximate, as Codex already disclosed — no 3D rework was attempted this pass (Blender MCP isn't currently connected, and no render/credit spend was authorized for this verification step). Physical iOS/Android and screen-reader checks remain open, as previously noted.
 - **Outcome:** `journal-handwriting-local` pushed to the `development` remote for backup only, at the commit that includes the asset cleanup above. **Not merged into `main`, not deployed.** Joseph's visual approval is still required before any further step.
+
+## Production release · floor-reflection fix, 16 December 2026
+
+- Verified `main` was exactly 1 commit ahead of `origin/main` (`dbcbdde` only, the per-sculpture floor-reflection fix) and fast-forward-safe (`git merge-base --is-ancestor origin/main main`). Recovery tag `pre-v2-release-20261216` confirmed present both locally and on `origin`.
+- Pushed `main` to `origin` with a plain `git push` (no force). **Local and remote now match exactly:** `dbcbdde0d88af2f4a7e41a1acc0c2bd96e0390c3`.
+- Live-verified at `https://joseph-omondi-otieno.github.io/#education`: all 5 credential tabs (Overview, Maritime, Education, ICT, Compliance) checked directly — each shows its own correctly color-matched floor reflection/glow (emerald, ocean-blue, emerald, sapphire, champagne-gold respectively), zero console errors.
+- `development` remote re-confirmed unchanged by this step: `journal-handwriting-local` still at `d4131b5...` (matches local), journal/administration redesign still **not** merged into `main` and **not** deployed.
+
+### ⚠️ Open finding — raw hand-photo files are in pushed history on the `development` remote (private repo)
+
+The three unreferenced files removed earlier (`writing-grip.webp`, `page-grip.webp`, `page-fingers.webp`) were introduced in commit `86736a5`, *before* my cleanup commit (`3296363`). Removing them with `git rm` took them out of the current file tree, but **the commit `86736a5` itself — and its blobs — are still part of the history of both pushed branches**: `journal-handwriting-local` (which descends from it) and `journal-before-gallery-86736a5` (which points directly at it). Both branches, including those blobs, are now on the `portfolio-development` GitHub repo.
+
+Mitigating facts, checked directly:
+- `portfolio-development` is a **private** repository (confirmed via `gh repo view`).
+- The production repo (`joseph-omondi-otieno.github.io`, public) was never touched by this history — confirmed `86736a5` is not an ancestor of `origin/main`.
+
+This is not fully resolved: removing a file in a later commit does not erase it from git history, and these photos are still fetchable by anyone with access to the private repo via its commit history. Real remediation (purging the blobs with `git filter-repo`/BFG and re-pushing) would mean rewriting pushed history on `journal-handwriting-local` and `journal-before-gallery-86736a5`, which is a materially different operation from a plain push and needs explicit sign-off before it's done.
