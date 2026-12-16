@@ -54,3 +54,23 @@ See `IMPLEMENTATION.md`. In short: `assets/art/sphere-finance-v2.webp` and its
 `.blend` source are shipped but unused (safe to remove later); no CI; GitHub
 Pages classic deploy has no build step to fail loudly if something's wrong —
 always re-check the live URL after a push.
+
+## Production release · floor-reflection fix, 16 December 2026
+
+Independently verified and deployed `dbcbdde` (`fix(portfolio): per-sculpture
+floor reflections in Education & credentials`) — the only commit `main` had
+over `origin/main` at the time, confirmed fast-forward-safe before pushing.
+
+- `main` pushed to `origin` with a plain `git push` (no force). **Local and
+  remote now match exactly:** `dbcbdde0d88af2f4a7e41a1acc0c2bd96e0390c3`.
+- Recovery tag `pre-v2-release-20261216` confirmed still present on `origin`,
+  untouched by this release.
+- Live-verified at `https://joseph-omondi-otieno.github.io/#education`: all 5
+  credential tabs (Overview, Maritime, Education, ICT, Compliance) checked
+  directly — each shows its own correctly colour-matched floor
+  reflection/glow (emerald, ocean-blue, emerald, sapphire, champagne-gold
+  respectively), zero console errors.
+- A separate local checkpoint (the "My Story" journal hand animation and the
+  administration redesign, on branch `journal-handwriting-local`) exists on
+  the `development` remote only, pending Joseph's visual approval — **not**
+  part of this release, **not** on `main`.
