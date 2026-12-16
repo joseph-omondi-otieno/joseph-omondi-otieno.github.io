@@ -70,7 +70,32 @@ over `origin/main` at the time, confirmed fast-forward-safe before pushing.
   directly — each shows its own correctly colour-matched floor
   reflection/glow (emerald, ocean-blue, emerald, sapphire, champagne-gold
   respectively), zero console errors.
-- A separate local checkpoint (the "My Story" journal hand animation and the
-  administration redesign, on branch `journal-handwriting-local`) exists on
-  the `development` remote only, pending Joseph's visual approval — **not**
-  part of this release, **not** on `main`.
+
+## Production release · journal and administration redesign, 16 December 2026
+
+Joseph approved the "My Story" journal hand/pen animation and the
+administration ("the office behind the altar") gallery for production, after
+independent review against the approved references and a full local test
+pass. Merged `journal-handwriting-local` into `main` (merge commit
+`release: complete portfolio journal, administration gallery and visual
+refinements`), preserving the floor-reflection fix above.
+
+- What shipped: the animated journal on `#profile` (auto-advancing
+  ink/turn/rest cycle, pause/resume, replay, keyboard/touch/mouse control,
+  `prefers-reduced-motion` fallback to static pages) and the administration
+  gallery on `#administration` (parish correspondence/records/admin figures,
+  expandable detail rows). Both are built from stripped, non-identifying hand
+  cutouts and synthetic renders only — no original handwriting, signatures,
+  private footage or full source photos are in this repository.
+- A development-only review found three unused raw photographic assets
+  committed earlier in the branch's history that were never wired into the
+  site. They were removed from the working tree, and the commit history of
+  the two affected branches on the private `development` remote was
+  separately rewritten (with a verified backup taken first) to remove them
+  from history as well, before this merge. That cleanup is documented in full
+  on the `development` remote's copy of this file; it never touched `main` or
+  this production repo.
+- Known, previously disclosed limitation: the journal hand's skin realism and
+  exact pen/page contact are an approximation, not a photoreal render —
+  consistent with the project's privacy rule against using real handwriting
+  or photo footage.

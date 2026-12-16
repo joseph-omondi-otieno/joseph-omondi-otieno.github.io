@@ -43,14 +43,16 @@
   <link rel="stylesheet" href="player.css?v=20261212q" />
   <link rel="stylesheet" href="career.css?v=5">
   <link rel="stylesheet" href="exhibition.css?v=3">
-  <script defer blocking="render" src="content.js?v=20261216gallery3"></script>
+  <script defer blocking="render" src="content.js?v=studio5"></script>
   <script defer blocking="render" src="assets/docs/cv-list.js?v=20261212q"></script>
   <script defer blocking="render" src="versions.js?v=20261212q"></script>
   <script defer blocking="render" src="sections.js?v=20261212q"></script>
   <script defer blocking="render" src="interior.js?v=20261212q"></script>
   <script defer blocking="render" src="player.js?v=20261212q"></script>
-  <script defer blocking="render" src="script.js?v=20261216gallery3"></script>
+  <script defer blocking="render" src="script.js?v=studio5"></script>
   <script defer blocking="render" src="career.js?v=2"></script>
+  <link rel="stylesheet" href="journal.css?v=hand5">
+  <link rel="stylesheet" href="office.css?v=5">
 </head>
 <body id="top">
   <div class="progress" aria-hidden="true"><i id="progress"></i></div>
@@ -189,13 +191,17 @@
           <div class="story-composition">
             <figure id="about-photo"></figure>
             <div class="story-desk">
-              <div class="journal">
+              <div class="journal" role="group" aria-label="Story journal. Swipe or use the chapter buttons to change pages.">
                 <div class="paper-half"></div><div class="paper-half verso"></div>
                 <div class="journal-leaf">
                   <h3></h3>
                   <div id="about-text"></div>
                 </div>
-                <img class="story-pen" src="assets/art/journal-pen.webp" alt="">
+                <div class="journal-leaf previous-leaf"></div>
+                <canvas class="turn-sheet" hidden aria-hidden="true"></canvas>
+                <div class="author-hand" aria-hidden="true"><img loading="lazy" class="contact-pose" src="assets/art/author-down.webp?v=5" alt=""><img loading="lazy" class="lift-pose" src="assets/art/author-lift.webp?v=5" alt=""></div>
+                <img class="turn-grip" hidden alt="" src="assets/art/author-pinch.webp?v=5">
+                <img class="desk-pen" hidden alt="" src="assets/art/author-rest.webp?v=5">
               </div>
               <div class="story-actions">
                 <button type="button" aria-label="Previous chapter">←</button>
@@ -203,6 +209,7 @@
                 <button type="button" class="ink-toggle" aria-label="Pause writing">Ⅱ</button>
                 <button type="button" aria-label="Next chapter">→</button>
                 <button type="button" id="skip-ink">Skip animation</button>
+                <button type="button" id="story-spread"></button>
               </div>
             </div>
           </div>
@@ -324,7 +331,7 @@
     <!-- 03 ADMINISTRATION -->
     <section class="section office" id="administration">
       <div class="wrap">
-        <header class="office__head">
+        <div class="parish-gallery"><header class="office__head">
           <svg class="office__emblem" viewBox="0 0 64 80" aria-hidden="true">
             <path d="M6 78V32a26 26 0 0 1 52 0v46" fill="none" stroke="currentColor" stroke-width="2.2"/>
             <path d="M14 78V34a18 18 0 0 1 36 0v44" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
@@ -334,12 +341,11 @@
           <div>
             <p class="eyebrow"><span></span> Administration</p>
             <h2>The office <em>behind the altar</em></h2>
-            <p class="office__lede">Correspondence, registers, procurement and visitors: the quiet, careful work that keeps a busy parish in order. Counts are from 2026.</p>
+            <p class="office__lede"></p><time class="office-year"></time>
           </div>
-          <div class="seal" aria-hidden="true"><span>JO</span><small>Kibuye · Office</small></div>
         </header>
-        <ul class="admin" id="admin-list"></ul>
-        <div class="also" id="admin-also"></div>
+        <div id="admin-list"></div>
+        <div id="admin-also"></div></div>
         <div id="renovation"></div>
       </div>
     </section>
