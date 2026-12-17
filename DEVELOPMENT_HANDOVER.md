@@ -99,3 +99,81 @@ refinements`), preserving the floor-reflection fix above.
   exact pen/page contact are an approximation, not a photoreal render —
   consistent with the project's privacy rule against using real handwriting
   or photo footage.
+
+## Production release · Kisumu contact scene, blue-hour footer and scroll control, 17 December 2026
+
+Joseph approved Codex's Kisumu redesign for production: the Emerald Armillary
+contact section (`#contact`), the Kisumu Blue Hour cinematic footer
+(`#kisumu`), and the live Afrofuturist Emerald Core scroll-progress control
+(the return-to-top ring). Merged `feature/kisumu-contact-footer` (commit
+`01c4182`) into `main` (merge commit `e925b80`), preserving everything
+shipped before it (floor-reflection fix, journal/administration redesign).
+
+- **Recovery tag** `pre-kisumu-release-20261217` → `5c1e76b` (the exact
+  pre-release production state) pushed to `origin` before deploying.
+  Previous recovery tags (`pre-v2-release-20261216`, `pre-journal-release-20261216`) confirmed still present and untouched on `origin`.
+- **Private backup**: `feature/kisumu-contact-footer` and
+  `recovery/kisumu-5c1e76b` pushed to the `development` remote, hashes
+  confirmed identical to local (`01c4182`, `5c1e76b`). A verified local
+  bundle backup also exists at
+  `E:\07-BACKUPS\Kisumu-20261217\kisumu-01c4182-100501.bundle`. The final
+  merged production state (`e925b80`) was also pushed to `development` as a
+  `main` branch for an additional off-site copy.
+- **Assets**: six new WebP images in `assets/art/` (`k-band`, `k-core`,
+  `k-jo`, `k-lake`, `k-lit`, `k-sail`), largest 231,072 bytes (≈ 225.6 KB),
+  all within the project's ~500 KB limit. Provenance documented in
+  `design-references/ASSET_MANIFEST.md`: sourced from Joseph's own supplied
+  "Kisumu-Codex-Kit.zip", permission scoped to this project, originals kept
+  locally outside the repo.
+- **Tests**: `node --test tests/` — 19/19 pass, independently re-run.
+  All 9 CV PDFs independently confirmed to exist on disk and return
+  HTTP 200. Desktop/tablet/mobile (1920×1080 / 834×1194 / 390×844)
+  checked, zero console errors, zero horizontal overflow at any size.
+  `prefers-reduced-motion` confirmed to disable the armillary route/spark
+  animation (`animationName: none` under `reduce`, same CSS block also
+  gates the footer's firefly-dot animation).
+- **Independent investigation of the two outstanding manual-test
+  assertions** (`tests/browser-check.js`, not part of the automated 19):
+  both are confirmed **stale test expectations, not regressions**, and the
+  code paths they exercise are untouched by this branch's diff (verified
+  directly against the `feature/kisumu-contact-footer` vs `main` diff):
+  - `checkVersionPage()`'s hardcoded `ALL` section list still says
+    `"toolkits"`; the actual top-level section's id was renamed to
+    `finance-studio` at some earlier point, with `toolkits` kept only as an
+    internal `<span class="anchor">` for old deep links. The real section
+    renders correctly; the test file's list was never updated to match.
+  - `checkRoles()`'s media check expects each role's first `<img>` to be
+    that role's own photo, or (when a role has no photo) a `.role__facts`
+    element. By current, intentional design (`roleBody()` in `script.js`,
+    unchanged by this release), every role panel's main photo is always the
+    consistent "office portrait" (role 0's photo), with each role's own
+    distinct photo offered separately via a "View role photograph ↗"
+    button when one exists. No `.role__facts` class exists anywhere in the
+    current markup at all — it is leftover from an earlier design. Role 0
+    passes this check only by coincidence (role 0's photo *is* the office
+    portrait).
+  - Neither was weakened or forced to pass; both are left failing in
+    `tests/browser-check.js` as an accurate record. Recommend updating that
+    file in a future, separate pass to describe the current design, rather
+    than as part of this release.
+- **Security/privacy audit**: no names beyond Joseph himself, no ID/bank
+  numbers, no certificate scans, no secrets or tokens, no raw/unlicensed
+  stock imagery — all new assets traced to Joseph's own supplied source
+  material, scoped to this project only.
+- **Live-verified on production** (fresh browser session, after a hard
+  reload past GitHub's CDN cache): `#contact`, `#kisumu`, and `#education`
+  all render correctly at desktop and mobile widths, zero console errors;
+  the Kisumu local-time clock matched real `Africa/Nairobi` time to the
+  minute at the moment of checking.
+- **Known limitation, unchanged from the brief**: the contact-section globe
+  uses still artwork with animated highlights, not true geographic rotation
+  or precise map geometry — a decorative, intentionally non-literal piece,
+  as documented in `design-references/ASSET_MANIFEST.md`.
+
+### Rollback, if ever needed
+
+```
+git checkout main
+git reset --hard pre-kisumu-release-20261217
+git push origin main --force-with-lease
+```

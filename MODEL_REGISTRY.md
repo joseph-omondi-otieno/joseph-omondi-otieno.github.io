@@ -25,3 +25,14 @@ recorded; no live financial transactions were made or simulated.
 
 No generation credits were spent verifying or merging this release; no live financial
 transactions were made or simulated.
+
+## Kisumu contact/footer production release · 17 December 2026
+
+| Tool | Used for | Output in this repo |
+|---|---|---|
+| Codex / ChatGPT | The Emerald Armillary contact section, the Kisumu Blue Hour footer, and the live scroll-progress control (`kisumu.css`, the matching `index.html`/`script.js`/`content.js` diff) | `kisumu.css`, `assets/art/k-*.webp` (6 files), commit `01c4182` |
+| Claude (this session) | Independently verified the branch/commit/backup bundle existed before touching anything, re-ran all 19 tests and the manual QA checklist, investigated two failing manual-test assertions and confirmed they're stale (not regressions), pushed the private backup, merged to `main`, recovery tag, deploy, live production verification, documentation | this merge (`e925b80`), `DEVELOPMENT_HANDOVER.md` |
+
+No generation credits were spent on this release; no live financial transactions were
+made or simulated. All six new image assets trace to Joseph's own supplied source
+material (`Kisumu-Codex-Kit.zip`), scoped to this project only.

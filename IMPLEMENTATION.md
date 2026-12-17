@@ -75,3 +75,27 @@ refinements` merge, after an independent review against the approved
 references and a fresh pass of desktop/tablet/mobile checks and all 19
 automated tests. See `DEVELOPMENT_HANDOVER.md` for the release's commit
 hashes and the recovery tag taken before deploying it.
+
+## Kisumu contact scene, blue-hour footer and scroll control (17 December 2026)
+
+- `#contact` ("Emerald Armillary"): a decorative emerald-glass globe with a
+  gold armillary ring (`assets/art/k-lake.webp`), an SVG overlay
+  (`.contact__sky svg`) whose paths animate a gold "route" line and spark on
+  first scroll into view (`IntersectionObserver` adding `.lit`, gated by
+  `@media (prefers-reduced-motion: no-preference)`), email/phone/social
+  links, and a clipboard-copy button with a manual-select fallback when the
+  Clipboard API is unavailable.
+- `#kisumu` (footer): a cinematic "blue hour" panorama
+  (`assets/art/k-sail.webp`) behind a statement line, then a four-column
+  directory (brand/clock, Explore, My work, Connect). The Kisumu local-time
+  clock (`Africa/Nairobi`) ticks exactly on the minute boundary and
+  resyncs on tab visibility change, rather than polling.
+- Scroll-to-top control: a CSS custom property `--angle` (0–360deg, driven
+  by scroll fraction) paints the return-to-top ring's progress; an
+  `.ending` class marks the last ~100px of the page.
+- All of the above lives in the new `kisumu.css` stylesheet and the
+  corresponding `index.html`/`script.js`/`content.js` diff on commit
+  `01c4182`, merged into `main` as `e925b80`. See
+  `DEVELOPMENT_HANDOVER.md` for test results, the recovery tag, and the
+  investigation of two stale (pre-existing, unrelated) manual-test
+  assertions in `tests/browser-check.js`.
