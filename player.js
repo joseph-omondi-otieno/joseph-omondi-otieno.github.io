@@ -8,7 +8,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const room = $("#screening");
-  if (!room || !films.length) return;
+  const variant = window.Versions?.pickVersion(C, location.search);
+  if (!room || !films.length || (variant?.sections?.length && !variant.sections.includes("films"))) return;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
   const source = (f) => f.src || (local && f.file ? `/media/${f.file}` : "");

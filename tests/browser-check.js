@@ -5,10 +5,10 @@ async function checkVersionPage() {
   const id = (new URLSearchParams(location.search).get("for") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   const v = (C.versions || []).find((x) => x.id === id) || null;
   const ALL = ["profile", "toolkits", "administration", "media", "technology", "photography", "films", "experience"];
-  const shown = [...document.querySelectorAll("main > section[id]")].map((s) => s.id).filter((s) => ALL.includes(s));
+  const shown = [...document.querySelectorAll("main > section[id]")].map((s) => s.id === "finance-studio" && s.querySelector("#toolkits") ? "toolkits" : s.id).filter((s) => ALL.includes(s));
   const want = v ? v.sections : ["experience", ...ALL.filter((s) => s !== "experience")];
   if (JSON.stringify(shown) !== JSON.stringify(want)) problems.push(`sections ${shown} != ${want}`);
-  const nums = shown.map((s) => document.querySelector(`#${s} .eyebrow span:first-child`)?.textContent.trim());
+  const nums = shown.map((s) => document.querySelector(`#${s === "toolkits" ? "finance-studio" : s} .eyebrow span:first-child`)?.textContent.trim());
   if (nums.some((n, i) => i && +n <= +nums[i - 1])) problems.push(`eyebrow numbers out of order ${nums}`);
   for (const a of document.querySelectorAll('a[href^="#"]')) {
     const h = a.getAttribute("href");
@@ -75,7 +75,8 @@ async function checkRoles(w = window) {
     if (!box || box.offsetParent === null) { problems.push(`role ${i} panel/drawer not visible`); continue; }
     if (desktop && box.querySelector("h3")?.textContent !== xp[i].role) problems.push(`panel title ${i}`);
     const img = box.querySelector("img");
-    if (xp[i].photo ? !(img && img.getAttribute("src") === xp[i].photo) : !box.querySelector(".role__facts")) problems.push(`role ${i} media`);
+    // The dossier intentionally uses one office portrait across all roles.
+    if (!img || img.getAttribute("src") !== C.experience[0].photo || img.closest("button")?.dataset.src !== C.experience[0].photo || !box.querySelector(".role__meta")?.textContent.includes(xp[i].period)) problems.push(`role ${i} media`);
     if (!desktop && tapped) {
       const top = b.getBoundingClientRect().top;
       if (top < 0 || top > w.innerHeight) problems.push(`role ${i} scrolled off screen after tap (top ${Math.round(top)})`);

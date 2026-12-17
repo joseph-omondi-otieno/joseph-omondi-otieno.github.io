@@ -616,8 +616,8 @@
   if (V) {
     document.body.dataset.version = V.id;
     const main = $("#main"), contactSec = $("#contact");
-    const ALL = ["profile", "toolkits", "administration", "media", "technology", "photography", "films", "experience"];
-    const keep = Array.isArray(V.sections) && V.sections.length ? V.sections : ALL;  // a missing list shows everything, never a blank page
+    const ALL = ["profile", "finance-studio", "administration", "media", "technology", "photography", "films", "experience"];
+    const keep = Array.isArray(V.sections) && V.sections.length ? V.sections.map(id => id === "toolkits" ? "finance-studio" : id) : ALL;  // a missing list shows everything, never a blank page
     main.querySelectorAll(":scope > section[id]").forEach((s) => { if (ALL.includes(s.id) && !keep.includes(s.id)) s.remove(); });
     const after = $("#credentials") || contactSec;
     keep.forEach((id) => { const s = document.getElementById(id); if (s) main.insertBefore(s, after); });
