@@ -1,0 +1,119 @@
+body{--obsidian:#080a0f;--brass:#f5df9b;--pulse:#c026ff;--malachite:#063d29}
+.fast-view{margin-top:1em;color:var(--brass)}
+.fast-view summary{cursor:pointer;width:fit-content;padding:.5em 0}
+.fast-view nav{display:flex;flex-wrap:wrap;gap:.4em 1.4em}
+.fast-view a{padding:.6em 0}
+.house{background:var(--obsidian);color:#fff4dc;isolation:isolate;overflow:clip}
+.floor{position:relative;isolation:isolate;container-type:inline-size;min-height:44vw;display:grid;place-items:center;padding:4.8% 10%;background:#120c0b}
+.floor:before,.floor:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3}
+.floor:before{background:url(assets/art/house-column.webp) left center/9% 100% no-repeat,url(assets/art/house-column.webp) right center/9% 100% no-repeat}
+.floor:after{background:url(assets/art/house-beam.webp) center top/82% 5vw no-repeat}
+.floor:last-child{border-bottom:4px solid #81469e}
+.room,.enter{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.room{z-index:-1;background:linear-gradient(90deg,#110903,#2d1710)}
+.scenery,.room i{position:absolute;right:9%;top:10%;width:61%;height:90%;object-fit:fill;mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.room i{display:none;transition:transform .95s cubic-bezier(.3,.05,.15,1),filter .5s}
+.house button{border:none;background:none;color:inherit;cursor:pointer;padding:0}
+.house .enter{text-align:left;padding:4vw 0 0 11%;transition:opacity .25s}
+.floor-title{display:block;font:600 5.55vw/.94 var(--serif);text-shadow:0 2px 8px #180701}
+.floor-title em{display:block;color:#efb952;font-weight:500}
+.invitation{display:block;font:600 2.25vw var(--serif)}
+.invitation:before{content:"";display:block;width:9vw;height:2px;background:var(--brass);margin:3vw 0 2vw;transition:width .2s}
+.enter:is(:hover,:focus-visible) .invitation:before{width:15vw;box-shadow:0 0 10px gold}
+.house :focus-visible,.fast-view :focus-visible{outline:3px solid #fff091;outline-offset:3px}
+.enter:focus-visible .invitation{text-decoration:underline}
+.active .enter{opacity:0}
+.interior{width:94%;position:relative;text-align:center;opacity:0;transform:scale(.92);transition:opacity .25s,transform .6s;pointer-events:none}
+.active .interior{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
+.interior>a{display:inline-block;padding:.6em 1em;color:var(--brass);background:#0c0b09eb;border-radius:2em;font-size:clamp(16px,1.15vw,23px)}
+.house .exit{position:absolute;right:0;top:0;z-index:2;width:44px;height:44px;background:#0e0905;border:1px solid #e6b460;border-radius:50%;font-size:28px}
+.spread{display:grid;grid-template-columns:1fr 1fr;width:92%;margin:0 auto 1.3vw;border:5px solid var(--malachite);border-radius:6% 6% 3% 3%;box-shadow:0 6px 0 #d79b41,0 18px 22px black;color:#311f13;background:#efd0a2;perspective:1200px}
+.spread:before{content:"";background:url(assets/art/house-sketch.webp) center/cover;border-radius:8% 0 0 4%;box-shadow:inset -12px 0 20px #5b311866;transform-origin:right;transform:rotateY(155deg);transition:transform .85s}
+.active .spread:before{transform:none}
+.spread>div{padding:2.5vw;background:linear-gradient(90deg,#b8834d,#ffe3b9 9%,#edc998);border-radius:0 8% 4% 0}
+.interior h3{font:600 clamp(25px,2.6vw,56px) var(--serif);color:inherit}
+.spread p{font:500 clamp(19px,1.78vw,38px)/1.12 Caveat,cursive;text-align:left;margin:1em 0}
+.spread button{text-decoration:underline;min-height:44px}
+.vault .room i{display:block;background:url(assets/art/house-vault.webp) center/100% 100%;clip-path:polygon(26% 53%,50% 2%,59% 31%,52% 79%,28% 79%)}
+.vault .room .right{clip-path:polygon(50% 2%,66% 36%,63% 79%,52% 79%,59% 31%)}
+.vault.active .left{transform:translateX(-52%)}
+.vault.active .right{transform:translateX(27%)}
+.vault.active .room i{filter:brightness(1.65)}
+.vault .interior{width:78%;background:linear-gradient(125deg,#10291b,#080c08 60%,#132010);border:2px solid #efc662;padding:1vw;box-shadow:0 0 30px #000}
+.collection,.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:.7vw;margin:1vw 0}
+.collection img,.reels img{display:block;width:100%;height:auto}
+.collection button{font:600 clamp(15px,1.2vw,25px)/1.1 var(--serif)}
+.collection button:hover,.reels [aria-pressed=true]{box-shadow:0 0 0 2px gold}
+.cinema .interior{transform:translate(15%,-6%) scale(.35);transform-origin:65% 50%;background:black;border:2px solid #f9be5a;box-shadow:0 0 35px #000;padding:.6vw}
+.cinema.active .interior{transform:none;transition:transform .85s,opacity .35s}
+.cinema video{display:block;width:100%;height:25vw;object-fit:contain}
+.reels img{height:6vw;object-fit:cover}
+.compare{width:min(850px,92%);margin:2em auto;position:relative}
+.compare img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.compare img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+.compare input{width:100%;height:44px;accent-color:var(--brass);cursor:ew-resize}
+.compare figcaption{display:flex;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){
+.floor.active:before{animation:charge .85s}
+.floor.active:after{animation:charge .75s .18s}
+@keyframes charge{45%{filter:brightness(1.65) drop-shadow(0 0 14px var(--pulse))}}
+}
+@media(max-width:900px){
+.floor{min-height:70vw;padding:8vw 6vw 4vw}
+.floor:before{background-size:5% 100%}
+.floor:after{background-size:90% 6vw}
+.room .scenery,.room i{right:5%;width:90%;top:auto;bottom:0;height:56vw;mask-image:linear-gradient(transparent,black 15%)}
+.house .enter{display:flex;align-items:start;justify-content:space-between;padding:8vw 8% 0;background:linear-gradient(#100a05 0,transparent 38%)}
+.floor-title{font-size:7vw}
+.floor-title em{display:inline}
+.invitation{font-size:max(17px,3.7vw)}
+.invitation:before{display:none}
+.floor:not(.active) .interior{position:absolute;visibility:hidden}
+.vault .interior,.interior,.spread{width:100%}
+.collection{grid-template-columns:repeat(2,1fr);gap:12px}
+.collection img{height:15vw;object-fit:contain}
+.interior h3{padding:10px 44px}
+.spread>div{padding:16px}
+.cinema video{height:48vw}
+.reels img{height:12vw}
+}
+@media(max-width:580px){
+.floor{min-height:86vw}
+.house .enter{display:block;padding:10vw 9% 0;align-content:start}
+.floor-title{font-size:10vw}
+.invitation{margin-top:2vw;font-size:20px}
+.spread{display:block}
+.spread:before{display:block;height:40vw;background-size:contain;background-repeat:no-repeat}
+.spread h3{padding:0}
+.collection button{font:500 16px/1.2 var(--serif)}
+}
+@media(prefers-reduced-motion:reduce){.house *,.house *:before{transition:none!important;animation:none!important}}
+
+@media(min-width:901px){
+.desk.active .interior{transform:translateY(3vw)}
+.desk.active .scenery{mask-image:linear-gradient(#000 42%,transparent 62%)}
+.desk.active .room{background:url(assets/art/journal-wood.webp) bottom/100% 55% no-repeat,#160d0b}
+.vault.active .room:after{content:"";position:absolute;inset:11% 16% 8%;background:url(assets/art/house-wing.webp) left center/16% 100% no-repeat,url(assets/art/house-wing.webp) right center/16% 100% no-repeat;opacity:0;animation:rise-wing .35s .48s forwards}
+@keyframes rise-wing{to{opacity:1}}
+}
+.floor .room{pointer-events:none}
+.cinema.active .scenery{filter:brightness(.35)}
+.cinema .scenery{transition:filter .65s}
+.house .enter:focus-visible{outline-offset:-10px}
+.house .exit:focus-visible{outline-offset:-5px}
+.house .exit{z-index:4}
+@media(max-width:900px){.vault .interior h3{font-size:22px}.floor.active{padding-top:10vw}.floor.active .room{filter:brightness(.35)}}
+@media(prefers-reduced-motion:reduce){.vault.active .room:after{animation:none;opacity:1}}
+.house-pen{position:absolute;top:69%;left:55%;width:17%;opacity:0;transform:rotate(-17deg);transition:transform .8s,opacity .22s;filter:drop-shadow(0 5px 4px #110900)}
+.active .house-pen{opacity:1;transform:translate(150%,20%) rotate(67deg)}
+@media(max-width:900px){.house-pen{display:none}}
+@media(max-width:580px){
+.house .enter{display:flex;flex-direction:column;justify-content:flex-start;padding-top:9vw}
+.floor-title em{margin-left:.15em}
+.floor .room .scenery{mask-image:linear-gradient(transparent,black 8%)}
+}
+@media(min-width:901px){
+.desk.active .scenery{mask-image:linear-gradient(90deg,transparent,black 16%),linear-gradient(black 42%,transparent 62%);mask-composite:intersect}
+.vault .interior{width:72%}
+.vault.active .room:after{inset:11% 12% 9%}
+}

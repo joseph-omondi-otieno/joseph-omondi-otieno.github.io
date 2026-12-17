@@ -8,6 +8,17 @@
    ===================================================================== */
 
 const CONTENT = {
+  house: {
+    name: "The House of Omondi", quick: "Quick portfolio view", close: "Close exhibit",
+    floors: [
+      ["desk","My","Story","Read the journal","profile","Continue to the living journal"],
+      ["vault","Finance","Studio","Explore toolkits","finance-studio","Open financial dashboards"],
+      ["cinema","Media","Studio","View my work","films","Full film library"]
+    ],
+    shortcuts: [["experience","Experience"],["skills","Skills"],["administration","Projects"],["credentials","Credentials"],["downloads","CV library"],["contact","Contact"]],
+    library: "Financial toolkit library", preview: "Film preview", full: "Read my full story",
+    compare: "Compare stages of construction", before: "Before", after: "Later · 8 May 2025"
+  },
   /* ---------- 1. ABOUT YOU ---------- */
   name: "Joseph Omondi Otieno",
   initials: "JO",
