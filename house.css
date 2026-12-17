@@ -196,9 +196,22 @@ body{--obsidian:#080a0f;--brass:#f5df9b;--pulse:#c026ff;--malachite:#063d29}
 
 .house .exit{background:#100d09ed;border:1px solid #cdaa57;z-index:10}
 .house .active .exit:focus-visible{outline:3px solid #fff}
-.house .active .interior:has(.exit:focus-visible){opacity:1}
-.house .active.moving .interior:has(.exit:focus-visible){animation:none}
+@media(min-width:901px){
+  .desk .mounted .journal{width:min(66%,50vw)}
+  .desk .mounted .story-actions button{font-size:15px}
+  .desk .mounted:not(:empty) + a{display:none}
+  .desk .mounted .story-actions{margin-bottom:0}
+  .desk .interior{width:100%}
+}
+.floor.moving.active .interior{opacity:0;transition:none}
+.floor.moving.active .interior:has(:focus-visible:not(.exit)){opacity:1;animation:none}
+
 .house .floor .mounted .story-actions button{padding:.4em .8em}
 .house .floor .mounted .story-actions button[aria-label]{padding:0}
 .wings summary .shutter:after{content:none}
 @media(max-width:740px){.mounted .story-actions{display:flex;flex-wrap:wrap}}
+#floor-desk .mounted .story-desk{padding:0}
+#floor-desk .mounted .journal{margin:auto;width:min(68%,51vw)}
+#floor-desk .mounted .story-actions{margin:6px auto 0;width:100%;flex-wrap:wrap}
+#floor-desk .mounted .story-actions button{min-height:44px}
+@media(max-width:900px){#floor-desk .mounted .journal{width:94%}}

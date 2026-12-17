@@ -129,4 +129,3 @@ for obj,x in [(book,-6),(vault,0),(screen,6)]:obj.location.x=x
 scene.frame_set(1)
 b.ops.wm.save_as_mainfile(filepath=str(root/'design-references/House-II.blend'))
 b.ops.export_scene.gltf(filepath=str(root/'assets/art/house-II.glb'),export_format='GLB',export_animation_mode='SCENE',export_apply=True)
-
