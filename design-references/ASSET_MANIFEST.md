@@ -631,6 +631,44 @@ Fix:
 - Joseph supplied Emerald journal page-turning study.png and Afrofuturist Parish Office at Dusk.png as approved ChatGPT artwork for this project. Use is scoped to this portfolio. No public stock license is claimed. Journal-vista, journal-wood and journal-leaf come from the unlettered portions of the study. The office uses parish-room, parish-window, parish-timber, parish-marble, parish-exhibit and nine individual office-0 through office-8 icon WebPs. The office still life is part of the supplied scene. It has no separate mesh.
 - Older photographic grip assets are unused. Do not include raw handwriting footage or signature images in publication. All production filenames above are lowercase under assets/art/. Editable masters and original references stay local in the ignored design-references directory.
 
+## Genuine 3D Emerald Armillary globe · 17 December 2026
+
+`globe.js` replaces the flat baked sphere in `.contact__sky` with a real,
+interactive WebGL globe (Three.js `0.169.0`, loaded from the `unpkg` CDN at
+runtime — no build step, no bundled copy, same pattern this site already
+uses for Google Fonts). The approved pedestal, gold-ring base, and Lake
+Victoria sunset environment remain the original `k-lake.webp` photograph,
+unchanged; only the sphere and its gold ring are now true 3D geometry drawn
+over it, aligned to the photo's own globe position.
+
+**Geography, with real sources (Natural Earth, public domain):**
+- `assets/data/land-110m.json` (55 KB) — world-atlas's packaged 110m-scale
+  Natural Earth land/coastline TopoJSON (`unpkg.com/world-atlas@2`),
+  downloaded once and vendored here so continents load from this site, not
+  a third-party API, at runtime.
+- Kenya's own border and Lake Victoria's outline are shipped inline in
+  `globe.js` (37 and 19 points) — extracted once from `world-atlas`'s
+  `countries-110m.json` and from Natural Earth's `ne_110m_lakes` layer
+  respectively; both are tiny enough not to need their own fetch.
+- Kisumu is placed at the coordinates in the brief (−0.1022, 34.7617); the
+  four gold routes reach toward Western Europe, the Gulf, maritime
+  South-East Asia and North America — career-interest destinations, not a
+  record of past employment or travel, per the brief.
+
+**Honest limitations, not hidden:** the floor reflection beneath the live
+globe is a cheap live mirror-and-blur of the canvas (matches the globe's
+motion, but isn't a physically accurate reflection); the fine Kenyan
+geometric engraving visible on the pedestal band in the photo was not
+reproduced as a texture on the sphere itself; and the globe's screen
+position was aligned to the photograph empirically (by eye, iterating on
+screenshots), not from a pixel-measured mask, so it is worth one more look
+at extreme window sizes. The still photograph remains the fallback for
+`prefers-reduced-motion`, browsers without WebGL, or any load/runtime
+failure — the whole script only ever adds to the page; it never removes
+the original artwork until it has a working frame to show in its place.
+
+No image-generation credits spent; no new paid assets.
+
 ## Kisumu closing scenes
 Joseph supplied Kisumu-Codex-Kit.zip for this portfolio. Permission covers this project only. Originals remain in local Downloads. ImageMagick WebP exports in assets/art, measured in bytes:
 - Emerald Armillary, scenic crop 1017x760 at 735,0, k-lake 231072. Decorative still, unverified geography.

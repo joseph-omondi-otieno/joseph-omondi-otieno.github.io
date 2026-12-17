@@ -1,9 +1,14 @@
 #contact,#kisumu{background:#050b07;color:#fff3d5;padding:0;text-align:left;position:relative;isolation:isolate}
 #contact::before,#kisumu::before{display:none}
 #contact{min-height:51.2vw;display:flex;flex-direction:column}
-#contact .contact__sky{inset:0 0 auto auto;width:58.05%;background:url(assets/art/k-lake.webp?v=3) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 9%),linear-gradient(#000 92%,transparent);mask-composite:intersect}
-.contact__sky svg{display:block;width:100%;filter:drop-shadow(0 0 6px gold)}
+#contact .contact__sky{inset:0 0 auto auto;width:58.05%;aspect-ratio:1017/760;background:url(assets/art/k-lake.webp?v=3) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 9%),linear-gradient(#000 92%,transparent);mask-composite:intersect}
+.contact__sky svg{display:block;width:100%;filter:drop-shadow(0 0 6px gold);transition:opacity .4s}
 .contact__sky path{stroke-dasharray:25 360;stroke-dashoffset:50}
+.contact__sky.globe-live svg{opacity:0;pointer-events:none}
+.globe-gl{position:absolute;z-index:2;mask-image:radial-gradient(circle,#000 62%,transparent 88%)}
+.globe-gl:not(.globe-gl--reflection){cursor:grab}
+.globe-gl:not(.globe-gl--reflection):active{cursor:grabbing}
+.globe-gl--reflection{opacity:.22;filter:blur(7px);mask-image:linear-gradient(to bottom,#000,transparent 60%);pointer-events:none;z-index:1}
 @media(prefers-reduced-motion:no-preference){
 .lit .contact__sky path{animation:route 3s ease-out}
 .lit .contact__sky circle{animation:spark 1.6s 2}
