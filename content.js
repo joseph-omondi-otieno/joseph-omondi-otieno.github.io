@@ -398,6 +398,7 @@ const CONTENT = {
   /* ---------- CATHEDRAL RENOVATION: the administration case study ---------- */
   renovation: {
     title: "2025–2026 Cathedral Renovation",
+    location: "St. Theresa's Cathedral, Kibuye, Kisumu",
     summary: "The cathedral was rebuilt around daily parish life. My part was the paperwork and the money trail: every contractor quotation registered as it came in and followed to payment.",
     image: "assets/renovation/nave-renovated.jpg",
     figures: [["27", "contractor quotations registered"], ["395", "item lines recorded"], ["KSh 6,902,897", "quotation total"], ["Nil", "balance outstanding"]],
@@ -409,10 +410,10 @@ const CONTENT = {
     evidence: "The quotations workbook can be shown at interview, with names hidden.",
     evidenceLink: ["See the quotations system", "#case-07"],
     photos: [
-      { src: "assets/renovation/nave-renovated.jpg", caption: "The renovated nave" },
-      { src: "assets/renovation/grotto-after.jpg", caption: "The Shrine of the Blessed Virgin Mary during the works", camera: "Canon EOS R100", lens: "RF-S18-45mm F4.5-6.3 IS STM", settings: "f/9 · 1/160 s · ISO 100", taken: "8 May 2025" },
       { src: "assets/renovation/grotto-before.jpg", caption: "Construction under way: temporary timber props" },
       { src: "assets/renovation/hall-walkway.jpg", caption: "The walkway at the parish hall and arena during paving works" },
+      { src: "assets/renovation/grotto-after.jpg", caption: "The Shrine of the Blessed Virgin Mary during the works", camera: "Canon EOS R100", lens: "RF-S18-45mm F4.5-6.3 IS STM", settings: "f/9 · 1/160 s · ISO 100", taken: "8 May 2025" },
+      { src: "assets/renovation/nave-renovated.jpg", caption: "The renovated nave" },
     ],
   },
   /* Web & photography. Each photo may also have (all optional, only true details):

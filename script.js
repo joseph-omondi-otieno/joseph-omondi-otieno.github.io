@@ -389,6 +389,30 @@
     }).join("")}</section>`).join(""));
   html("#admin-also",`<em>${office.more}</em><ul>${C.adminAlso.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`);
 
+  /* ----- cathedral renovation case study ----- */
+  const ren=C.renovation;
+  html("#renovation",`<div class="renovation reveal">
+    <header class="ren__head">
+      <p class="eyebrow"><span></span> Case study</p>
+      <h3>${esc(ren.title)}</h3>
+      <p class="ren__loc">${esc(ren.location)}</p>
+      <p>${esc(ren.summary)}</p>
+    </header>
+    <dl class="study__figures ren__figures">${ren.figures.map(([v,l])=>`<div><dt>${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>
+    <div class="ren__blueprint reveal" aria-hidden="true"><svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="bp-line" d="M40,190 V90 Q40,30 90,30 Q140,30 140,90 Q140,30 190,30 Q240,30 240,90 V190" stroke="currentColor" stroke-width="1.1"/>
+      <path class="bp-line" d="M20,188 H260" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 5"/>
+      <path class="bp-line" d="M40,190 V197 M240,190 V197 M20,188 V194 M260,188 V194" stroke="currentColor" stroke-width=".6"/>
+    </svg></div>
+    <div class="flow ren__flow">${ren.work.map(([step,desc])=>`<div class="flow__step"><b>${esc(step)}</b>${esc(desc)}</div>`).join("")}</div>
+    <h4>In pictures</h4>
+    <ul class="ren__gallery">${ren.photos.map(p=>`<li><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" decoding="async"><figcaption>${esc(p.caption)}</figcaption></li>`).join("")}</ul>
+    <p class="ren__evidence">${esc(ren.evidence)} <a href="${esc(ren.evidenceLink[1])}">${esc(ren.evidenceLink[0])} →</a></p>
+  </div>`);
+  document.querySelectorAll("#renovation .study__figures dt").forEach(el=>{
+    const fx=secondaryCurrency(el.textContent);
+    if(fx)el.insertAdjacentHTML("beforeend",fx);
+  });
 
   /* ----- media ----- */
   const M = C.media || {};
