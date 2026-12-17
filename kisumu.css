@@ -1,0 +1,112 @@
+#contact,#kisumu{background:#050b07;color:#fff3d5;padding:0;text-align:left;position:relative;isolation:isolate}
+#contact::before,#kisumu::before{display:none}
+#contact{min-height:51.2vw;display:flex;flex-direction:column}
+#contact .contact__sky{inset:0 0 auto auto;width:58.05%;background:url(assets/art/k-lake.webp?v=3) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,#000 9%),linear-gradient(#000 92%,transparent);mask-composite:intersect}
+.contact__sky svg{display:block;width:100%;filter:drop-shadow(0 0 6px gold)}
+.contact__sky path{stroke-dasharray:25 360;stroke-dashoffset:50}
+@media(prefers-reduced-motion:no-preference){
+.lit .contact__sky path{animation:route 3s ease-out}
+.lit .contact__sky circle{animation:spark 1.6s 2}
+#kisumu.lit:after{animation:spark 2s}
+@keyframes route{to{stroke-dashoffset:-335}}
+@keyframes spark{50%{filter:brightness(1.6)}}}
+#contact .contact__inner{padding:4.25vw 0 3vw 6.2%;font-size:max(16px,1.58vw);width:46%;margin:0}
+.opening,.dusk>p:last-child{text-transform:uppercase;font-size:max(12px,.98vw);letter-spacing:.24em;font-weight:600;color:#ffcf61}
+.opening:before,#footer-clock:before{content:"";display:inline-block;width:.55em;height:.55em;background:greenyellow;box-shadow:0 0 12px #75ff00;border-radius:50%;margin-right:1.2em}
+#contact h2,#kisumu .footer__statement{font:600 7.6vw/.83 var(--serif);color:#fff3d5;text-transform:none;letter-spacing:0;margin:2.4vw 0 1.8vw}
+#contact em,#kisumu em{display:block;color:#efba50;font-weight:500}
+.address,.actions,#contact-links,.actions a{display:flex;align-items:center;gap:1.3vw}
+.address{position:relative;margin:2.35vw 0 3vw;gap:.6vw}
+.address output{position:absolute;top:100%;font-size:14px}
+#email-btn{font:700 2.65vw var(--serif);text-decoration:underline 2px;text-underline-offset:.23em}
+#copy-email{color:#efba50;background:none;border:0;width:44px;height:44px}
+.actions a{font-size:max(16px,1.35vw);border:2px solid #f6c45d;border-radius:5em;padding:.6vw 2vw;text-decoration:none;justify-content:center;min-height:46px}
+#send-mail{background:linear-gradient(#fff09c,#ecad33 68%,#be7e18);box-shadow:0 4px 24px #ffbf353d;color:#120d03;font-weight:600}
+#contact-links{padding:0;margin:2.55vw 0 0;list-style:none;flex-wrap:wrap;gap:1.8vw;font-size:max(16px,1.24vw);color:#ffd673}
+#contact-links a,#kisumu a{text-decoration:none;display:flex;align-items:center;gap:.75em;min-height:42px}
+:is(#contact-links,#footer-reach) a:before{color:#ffcb62;font-weight:800}
+:is(#contact-links,#footer-reach) a[href^="tel:"]:before{content:"☎"}
+:is(#contact-links,#footer-reach) a[href*="linkedin"]:before{content:"in";background:#ffcb62;color:black;padding:0 .15em;border-radius:3px;line-height:1.2}
+:is(#contact-links,#footer-reach) a[href*="youtube"]:before{content:"▶";font-size:.7em;background:#ffcb62;color:black;padding:0 .45em;border-radius:4px}
+.signature,#kisumu .footer__base{display:flex;justify-content:space-between;border-top:1px solid #eabc55;margin:auto 10% 0 4.4%;padding:1vw 0 2.5vw;color:#ffd775;font-size:max(16px,1.28vw)}
+[data-bind=location]:before{content:"♦";color:#ffcb62;margin-right:.65em}
+#kisumu{background:#001009;color:#fff6e8}
+.dusk{position:relative;padding:2.5vw 8%;border-bottom:2px solid #d8af44;background:linear-gradient(90deg,#001009 20%,#05171b 65%,#192635)}
+.dusk:before{content:"";position:absolute;inset:0;background:url(assets/art/k-sail.webp) right center/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent 60%,black 72%)}
+.dusk:after{content:"";position:absolute;bottom:-.7vw;left:49.3%;width:1.4vw;aspect-ratio:1;transform:rotate(45deg);background:conic-gradient(lime,#004315,#01bd20,#002817,lime);border:2px solid gold;box-shadow:inset 0 0 0 3px black}
+#kisumu .footer__statement{position:relative;margin:0 0 2.3vw;font-size:7.7vw}
+.dusk>p:last-child{position:relative;white-space:pre-wrap;color:#ffefc9}
+.directory{display:grid;grid-template-columns:28% 23% 26% 23%;margin:2.55vw 8%;font-size:max(16px,1.45vw);line-height:1.75}
+.directory>nav{border-left:1px solid #867039;padding-left:3.3vw}
+.directory strong{display:block;color:#ffcc63;font:700 2.5vw var(--serif);margin-bottom:.7vw}
+.directory img{width:8.5vw;display:block;margin-left:.8vw;mask-image:radial-gradient(ellipse,#000 65%,transparent 76%)}
+.directory div strong{font-size:2vw;color:inherit}
+.directory div>span{display:block}
+#kisumu .footer__base{margin:0 11% 0 6%;color:inherit;padding-bottom:2vw;align-items:baseline}
+#kisumu .footer__credits{margin:0;font-size:inherit;color:inherit;max-width:60%}
+#kisumu summary{color:#ffdf79}
+#kisumu:after{content:"";display:block;height:clamp(22px,3vw,55px);background:url(assets/art/k-band.webp) repeat-x center/auto 100%}
+#kisumu a:is(:hover,:focus-visible),#contact a:is(:hover,:focus-visible){color:#ffd375;text-decoration:underline;text-underline-offset:.22em}
+#contact #send-mail:hover{color:black;filter:brightness(1.1)}
+#to-top{width:56px;height:56px;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));visibility:hidden;background:#070907;border-radius:50%;box-shadow:0 4px 10px #000b}
+#to-top.is-shown{visibility:visible}
+#to-top.ending{bottom:max(64px,4vw)}
+body:has(dialog[open]) #to-top{visibility:hidden}
+#to-top svg{transform:scale(1.1);stroke-width:1.35}
+#to-top .to-top__track{fill:black;stroke:#555}
+#to-top-ring{stroke:url(#beam)}
+#to-top:before,#to-top:after{content:"";position:absolute;inset:7%;background:url(assets/art/k-core.webp) center/cover;border-radius:50%;z-index:1}
+#to-top:after{background-image:url(assets/art/k-lit.webp);opacity:0;transition:opacity .27s}
+#to-top:is(:hover,:focus-visible):after{opacity:1}
+#to-top:focus-visible{outline:2px solid gold;outline-offset:4px}
+#to-top i{position:absolute;inset:2%;transform:rotate(var(--angle))}
+#to-top i:before{content:"";position:absolute;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:#fff969;box-shadow:0 0 6px yellow}
+@media(max-width:1050px){
+.directory{grid-template-columns:1fr 1fr;gap:24px;margin:5%}
+.directory strong,.directory div strong{font-size:25px}
+.directory img{width:92px}
+.directory nav:nth-child(3){border:none;padding:0}
+#contact .contact__inner{width:49%}
+.dusk>p:last-child{width:62%}
+}
+@media(max-width:800px){
+#contact .contact__inner{padding:36px 5% 12px;width:100%}
+#contact h2{font-size:clamp(54px,14vw,86px);margin:28px 0 20px}
+#email-btn{font-size:clamp(19px,6.7vw,34px)}
+.address{margin:16px 0 28px}
+.actions{flex-wrap:wrap;gap:10px}
+.actions a{flex:auto;padding:8px 12px}
+#contact-links{gap:0 20px;margin-top:14px}
+#contact .contact__sky{position:relative;width:100%;mask-image:linear-gradient(transparent,black 8% 94%,transparent)}
+.signature,#kisumu .footer__base{margin:0 72px 0 5%;padding:16px 0;flex-wrap:wrap;gap:4px}
+.dusk{padding:28px 5% 40vw}
+.dusk:before{background-size:100% auto;background-position:bottom;mask-image:linear-gradient(transparent 49%,black 70%)}
+#kisumu .footer__statement{font-size:12vw;margin-bottom:20px}
+.dusk>p:last-child{width:auto;white-space:normal;letter-spacing:.12em}
+.dusk:after{width:16px;bottom:-9px}
+#kisumu .footer__credits{max-width:100%}
+#to-top{width:48px;height:48px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+#to-top.ending{bottom:36px}
+}
+@media(max-width:560px){.directory{grid-template-columns:1fr;margin:32px 6%}.directory>nav{border:none;padding:0}.directory a{width:fit-content}}
+@media(prefers-reduced-motion:reduce){#to-top:after{transition:none}}
+
+@media(min-width:1051px){
+.opening{font-size:.89vw;letter-spacing:.19em}
+#contact h2{margin-top:2vw}
+#kisumu .footer__statement{margin-bottom:1.35vw}
+.directory img{margin-top:-.3vw}
+}
+#contact .contact__sky{background-color:#050b07}
+#kisumu .directory img{mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+#kisumu .directory>div{background:radial-gradient(ellipse at 20% 20%,#001006,transparent 60%)}
+#kisumu .directory img{mix-blend-mode:lighten}
+#kisumu .directory{position:relative}
+#kisumu .directory:before{content:"";position:absolute;inset:-2vw -8vw;pointer-events:none;background:repeating-linear-gradient(45deg,#e4b84633 0 1px,transparent 1px 16px),repeating-linear-gradient(-45deg,#e4b84633 0 1px,transparent 1px 16px);mask-image:linear-gradient(90deg,#000,transparent 7% 93%,#000)}
+@media(max-width:560px){#kisumu .directory:before{inset:0}}
+
+#send-mail .ico{color:inherit}
+#contact .actions .ico,#footer-reach .ico{width:1.35em;height:1.35em}
+@media(min-width:801px) and (max-width:1050px){#contact .contact__inner{width:44%;padding-left:4%}#contact-links{gap:0 12px}}
+@media(max-width:1050px){#kisumu .directory:before{inset:0 -4vw}}
+@media(min-width:1051px){#contact h2{margin:1.65vw 0 1.05vw}#contact .actions a{padding-inline:2.45vw}.address{margin:2vw 0 2.8vw}}

@@ -630,3 +630,9 @@ Fix:
 - JournalDusk.blend is the local editable Blender source. JournalDusk-source/ contains the two data files, base.py, model.py and RGBA masters. The generator builds a custom pressure, release and pinch shape-key rig from the finger weights, a lathed pen, cuff and jacket, warm area lights and a keyed paper mesh. Blender 5.3 Cycles CPU, 1024 px, 22 samples. Files author-down, author-lift, author-pinch and author-rest are transparent WebPs totalling 164,038 bytes.
 - Joseph supplied Emerald journal page-turning study.png and Afrofuturist Parish Office at Dusk.png as approved ChatGPT artwork for this project. Use is scoped to this portfolio. No public stock license is claimed. Journal-vista, journal-wood and journal-leaf come from the unlettered portions of the study. The office uses parish-room, parish-window, parish-timber, parish-marble, parish-exhibit and nine individual office-0 through office-8 icon WebPs. The office still life is part of the supplied scene. It has no separate mesh.
 - Older photographic grip assets are unused. Do not include raw handwriting footage or signature images in publication. All production filenames above are lowercase under assets/art/. Editable masters and original references stay local in the ignored design-references directory.
+
+## Kisumu closing scenes
+Joseph supplied Kisumu-Codex-Kit.zip for this portfolio. Permission covers this project only. Originals remain in local Downloads. ImageMagick WebP exports in assets/art, measured in bytes:
+- Emerald Armillary, scenic crop 1017x760 at 735,0, k-lake 231072. Decorative still, unverified geography.
+- Blue hour footer, panorama 715x370 at 1059,0 k-sail 98558, monogram 151x120 at 157,418 k-jo 6318, ornament 120x52 at 0,816 k-band 4614.
+- Control triptych, 444px squares at 75,200 and 655,200 resized to 192px, k-core 18328 and k-lit 23496. CSS masks and live SVG progress.
