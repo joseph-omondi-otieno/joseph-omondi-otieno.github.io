@@ -690,3 +690,9 @@ Source is Joseph’s supplied 1536 × 1024 storyboard, Before and after_ Kenya�
 | wing | 104x226+861+386 | 12554 | Open vault sides |
 
 Existing journal-pen, four author sprites, case-art 1–8, four local film previews and posters, credential sculptures, card-projects, sphere-photography, grotto-before and grotto-after retain their existing provenance. No new GLB or Blender files. CSS transitions are reversible. House-demo.mp4 is a review-only 960 × 500 H.264 sequence of 69 Chromium captures at 8 fps, outside the public repository.
+
+## House II physical transition inventory
+
+tools/house_blender.py generates design-references/House-II.blend (151750 bytes, local editable master) and assets/art/house-II.glb (778048 bytes). Run with Blender 5.3 in a separate factory-startup background process. Preserve master edits under another name before regeneration. Meshes and Principled materials were authored locally for this portfolio. No purchased textures. The existing journal vista provides reflections. The first real film poster supplies the screen texture.
+
+Scene frames 1–49 at 30 fps. Codex has hinged cover, upper and lower page blocks, spine, seven curved leaves and a pen. Vault has two moving faceted carriages, bars and a fixed dais. Cinema has an expanding bezel and display. GLB exports applied modifiers and 13 animation clips. mechanics.js seeks these tracks over 1.55 s forward or 0.85 s reverse. CSS and HTML take over when settled. The demonstration is 96 captured browser frames encoded at 8 fps and does not measure runtime FPS.
