@@ -195,7 +195,7 @@
       else { renderedW = box.width; renderedH = renderedW / imageAR; offX = 0; offY = (box.height - renderedH) / 2; }
       const scale = renderedW / IMG_W;
       const cx = offX + GLOBE_CX * scale, cy = offY + GLOBE_CY * scale, r = GLOBE_R * scale;
-      const pad = 1.9, size = r * 2 * pad;
+      const pad = 1.51, size = r * 2 * pad;
       return { left: cx - size / 2, top: cy - size / 2, size };
     }
     function resize() {

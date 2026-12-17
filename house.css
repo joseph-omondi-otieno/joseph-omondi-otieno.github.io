@@ -117,3 +117,30 @@ body{--obsidian:#080a0f;--brass:#f5df9b;--pulse:#c026ff;--malachite:#063d29}
 .vault .interior{width:72%}
 .vault.active .room:after{inset:11% 12% 9%}
 }
+
+.wings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1vw;padding:5vw 6vw 3vw;background:url(assets/art/house-beam.webp) center top/100% 4vw no-repeat,linear-gradient(#160f1e,#090809)}
+.wings summary{list-style:none;cursor:pointer;display:grid;place-items:center;text-align:center;font:600 clamp(19px,1.65vw,40px) var(--serif);perspective:600px}
+.wings summary::-webkit-details-marker{display:none}
+.wings summary span:after{content:" ＋";font-size:.7em;color:var(--brass)}
+.wings [open] summary span:after{content:" −"}
+.wings img{width:100%;height:10vw;object-fit:contain;filter:drop-shadow(0 7px 8px #000)}
+.wings details div{border-top:1px solid #bf9142;margin-top:12px}
+.wings a{display:block;padding:12px 0;color:var(--brass);text-align:center}
+.house-trim{position:absolute;inset:0;pointer-events:none;z-index:2;background:url(assets/art/house-column.webp) left top/1.25vw auto repeat-y,url(assets/art/house-column.webp) right top/1.25vw auto repeat-y,url(assets/art/house-beam.webp) center top/100% 1.1vw no-repeat}
+@media(prefers-reduced-motion:no-preference){
+.wings img{transition:transform .5s,filter .45s,clip-path .65s;clip-path:circle(73%)}
+.wings summary:hover img,.wings [open] img{filter:drop-shadow(0 0 12px #bb71eb80) brightness(1.18)}
+.wings .iris[open] img{transform:rotate(22deg);clip-path:circle(41%)}
+.wings .laptop img{transform:rotateX(48deg);transform-origin:bottom}
+.wings .laptop[open] img{transform:rotateX(0)}
+.wings .timeline[open] img,.wings .core[open] img{transform:translateY(-7%) scale(1.08)}
+.wings .cabinet[open] img{transform:rotateY(-30deg)}
+}
+@media(max-width:900px){.wings{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:10vw}.wings img{height:25vw}.house-trim{background-size:4px auto,4px auto,100% 5px}}
+
+.homecards .hcard{height:100%;align-items:center;text-align:center;gap:.3rem;padding:10px 12px 16px}
+.homecards .hcard .ico{display:none}
+.homecards .hcard img{position:static;object-fit:contain;height:clamp(76px,7vw,132px);mask:none;opacity:1}
+.homecards .hcard span{color:#f7ecdb;font-size:.9rem}
+.homecards .hcard b{color:var(--brass)}
+@media(max-width:959px){.hcards li:last-child:nth-child(odd){grid-column:1/-1}}

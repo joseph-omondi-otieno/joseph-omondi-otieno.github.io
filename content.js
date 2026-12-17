@@ -15,6 +15,14 @@ const CONTENT = {
       ["vault","Finance","Studio","Explore toolkits","finance-studio","Open financial dashboards"],
       ["cinema","Media","Studio","View my work","films","Full film library"]
     ],
+    wings: [
+      ["experience","Career timeline","timeline","credential-1","professional","Professional experience"],
+      ["skills","Skills","core","credential-3","skill-panel","Skills and evidence"],
+      ["technology","Technology","laptop","card-projects","administration","Administration"],
+      ["photography","Photography","iris","sphere-photography","gallery","Photo gallery"],
+      ["credentials","Credentials","cabinet","credential-0","downloads","CV library"],
+      ["renovation","Cathedral renovation","cabinet","credential-4","administration","Parish administration"]
+    ],
     shortcuts: [["experience","Experience"],["skills","Skills"],["administration","Projects"],["credentials","Credentials"],["downloads","CV library"],["contact","Contact"]],
     library: "Financial toolkit library", preview: "Film preview", full: "Read my full story",
     compare: "Compare stages of construction", before: "Before", after: "Later · 8 May 2025"
