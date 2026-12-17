@@ -177,3 +177,14 @@ git checkout main
 git reset --hard pre-kisumu-release-20261217
 git push origin main --force-with-lease
 ```
+
+## House of Omondi · local review · 17 December 2026
+
+Branch feature/house-of-omondi starts at verified private tip 8f1b572. Recovery branch recovery/house-8f1b572. Public main was ba38a6f at fetch. Do not deploy this branch without fresh approval.
+
+- 1e7b213 adds the three interactive scenes, quick links and renovation comparison. 823effe adds secondary navigation, revised hero artwork sizing, globe framing and browser regression coverage.
+- house.js runs after the existing content and variant scripts. The journal preview reads the first biography passage. The full story button opens the original dialog. The continuation link leads to the original hand and chapter experience. The toolkit buttons delegate to the original cases. Native video controls play local previews and link to the full library. All original sections remain accessible without opening the previews.
+- The hand sprites have distinct pixel values for all six pairs. The rig was not rerendered. Preserve the existing keyed frame_set approach if rendering again. No new Blender sources or external generation. The renovation images are distinct stages and camera positions, not aligned final-condition evidence. Only the second has a recorded date.
+- node --test tests/*.test.js passed 19/19. Evaluate tests/house.browser.js in Playwright with checkHouse(page) after loading the full local site. Passed twice, including keyboard reversal, story and case dialogs, four advancing video clocks, slider, CV responses and width checks at 320/360/390/768/1024/1440/1920. Original tests/browser-check.js still flags the section vs #toolkits anchor and five career media expectations, as on production. Photo and statue checks pass. No assertions removed.
+- Local Chromium warm sample at 1440x900 before final hero and globe sizing gave LCP 360 ms, CLS 0 and one 112 ms interaction. No field INP or WCAG certification. Recheck on hardware with throttling. The globe reached globe-live and reduced motion retained k-lake. No console errors during the measured pass.
+- Review priorities are the reflected live sphere, mobile contact, tailored CV links, the six compact disclosure shortcuts and the perspective of the open journal. The additional depth is CSS and cropped art. A physically articulated book and new 3D rooms remain future work. Keep quick access visible so guest services, finance, AV and ICT recruiters can reach evidence without traversing the exhibits. No timed recruiter study was conducted.

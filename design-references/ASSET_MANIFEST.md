@@ -674,3 +674,19 @@ Joseph supplied Kisumu-Codex-Kit.zip for this portfolio. Permission covers this 
 - Emerald Armillary, scenic crop 1017x760 at 735,0, k-lake 231072. Decorative still, unverified geography.
 - Blue hour footer, panorama 715x370 at 1059,0 k-sail 98558, monogram 151x120 at 157,418 k-jo 6318, ornament 120x52 at 0,816 k-band 4614.
 - Control triptych, 444px squares at 75,200 and 655,200 resized to 192px, k-core 18328 and k-lit 23496. CSS masks and live SVG progress.
+
+## House of Omondi · 17 December 2026
+
+Source is Joseph’s supplied 1536 × 1024 storyboard, Before and after_ Kenya’s Afrofuturist portfolio.png in local Downloads, for this portfolio only. No third-party reuse rights asserted. ImageMagick WebP quality 94. Paths under assets/art/house-. Geometry gives source crop size and offset. CSS layers use gold, violet, emerald and obsidian in house.css. No generated performer or reference handwriting is used as portfolio evidence.
+
+| Asset | Geometry | Bytes | Purpose |
+|---|---|---:|---|
+| beam | 640x42+65+4 | 15208 | Slab and diamond |
+| column | 73x330+3+13 | 12540 | Side conduit |
+| desk | 477x300+224+44 | 63220 | Journal room |
+| sketch | 220x145+921+155 | 17134 | Illustrative cathedral |
+| cinema | 466x294+236+692 | 68528 | Camera room |
+| vault | 464x290+236+372 | 64526 | Crystal and room |
+| wing | 104x226+861+386 | 12554 | Open vault sides |
+
+Existing journal-pen, four author sprites, case-art 1–8, four local film previews and posters, credential sculptures, card-projects, sphere-photography, grotto-before and grotto-after retain their existing provenance. No new GLB or Blender files. CSS transitions are reversible. House-demo.mp4 is a review-only 960 × 500 H.264 sequence of 69 Chromium captures at 8 fps, outside the public repository.
