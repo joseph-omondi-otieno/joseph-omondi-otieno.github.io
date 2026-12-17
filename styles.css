@@ -248,8 +248,8 @@ body:has(#story-full[open]) {overflow:hidden}
  background:linear-gradient(180deg,#090e13a6,transparent 27%,#15130f29 50%,#04090999),url(assets/bg/hero-environment-v2.webp) center -12vh / 100% 76% no-repeat;
 }
 #profile .story-stage:after {background:linear-gradient(177deg,#42392c80,#171714ad 72%,#060705),url(assets/bg/finance-studio-env.webp) center bottom/100% 265%}
-#profile .journal {filter:drop-shadow(0 11px 6px #000c) brightness(1.085) saturate(1.16)}
-#profile .journal:after {content:"";position:absolute;inset:98% 3% -18%;background:url(assets/art/journal.webp) bottom/100% 550%;transform:scaleY(-1);opacity:.16;mask-image:linear-gradient(transparent,black);pointer-events:none;z-index:-1}
+:is(#profile,.mounted) .journal {filter:drop-shadow(0 11px 6px #000c) brightness(1.085) saturate(1.16)}
+:is(#profile,.mounted) .journal:after {content:"";position:absolute;inset:98% 3% -18%;background:url(assets/art/journal.webp) bottom/100% 550%;transform:scaleY(-1);opacity:.16;mask-image:linear-gradient(transparent,black);pointer-events:none;z-index:-1}
 @media (min-width:741px) and (max-width:1050px) {
  #profile .story-stage {min-height:min(84svh,90vw);background-size:auto,130% 82%;background-position:center,center -10vw}
  .story-index button {font-size:15px;line-height:1.35;padding-block:7px}
@@ -260,8 +260,8 @@ body:has(#story-full[open]) {overflow:hidden}
 @media(max-width:740px) {
  #profile .story-stage {background-size:auto,auto 65%;background-position:center,28% -12vh}
  #profile #about-photo {width:min(73%,270px)}
- #profile .story-desk {padding-top:12px}
- #profile .journal:after {display:none}
+ :is(#profile,.mounted) .story-desk {padding-top:12px}
+ :is(#profile,.mounted) .journal:after {display:none}
 }
 @media(prefers-reduced-motion:reduce){#profile .story-stage {position:relative;top:0!important}}
 @media(prefers-reduced-motion:no-preference) and (min-width:741px){
@@ -277,9 +277,9 @@ body:has(#story-full[open]) {overflow:hidden}
 
 }
 #profile.tracking .story-stage {position:sticky}
-#profile .journal {overflow:visible}
-#profile .paper-half.verso {transform-origin:center}
-@media(max-width:740px){#profile .journal {overflow:clip}}
+:is(#profile,.mounted) .journal {overflow:visible}
+:is(#profile,.mounted) .paper-half.verso {transform-origin:center}
+@media(max-width:740px){:is(#profile,.mounted) .journal {overflow:clip}}
 /* Materials sampled from the supplied My Story art. */
 #profile {--story-art:url(assets/art/story-reference.webp)}
 #profile .story-stage {background:linear-gradient(#070c10b8,transparent 31%),url(assets/bg/hero-environment-v2.webp) center -14vh/100% 80% no-repeat,#101611}
@@ -289,20 +289,20 @@ body:has(#story-full[open]) {overflow:hidden}
 #profile #about-photo {background:radial-gradient(ellipse at 29% 14%,#b497636b,transparent 45%),linear-gradient(110deg,#0e1914ec,#342d21ca,#070f0df5);backdrop-filter:none;box-shadow:inset 0 3px 2px #ffe1a5,inset 0 7px 14px #efaf4c56,0 -2px 3px #000,0 0 0 5px #100f0ac4,0 0 0 6px #e7b76272}
 #profile #about-photo img {filter:contrast(1.05) saturate(1.07) drop-shadow(-2px -1px 1px #ffc468aa) drop-shadow(-9px 0 12px #ffbd5a3b)}
 #profile #about-photo figcaption {background:linear-gradient(transparent,#16120ff2 24%,#0b120fef)}
-#profile .journal {isolation:isolate;filter:none;background:none}
-#profile .journal:before {inset:90% 1% 0;background:#070500;filter:blur(10px);mix-blend-mode:normal;z-index:-2}
-#profile .journal:after {inset:99% 1% -24%;background:var(--story-art) 81% 82.35% / 173% 1950%;transform:none;opacity:.82;mask-image:linear-gradient(black,transparent);z-index:-2}
+:is(#profile,.mounted) .journal {isolation:isolate;filter:none;background:none}
+:is(#profile,.mounted) .journal:before {inset:90% 1% 0;background:#070500;filter:blur(10px);mix-blend-mode:normal;z-index:-2}
+:is(#profile,.mounted) .journal:after {inset:99% 1% -24%;background:var(--story-art) 81% 82.35% / 173% 1950%;transform:none;opacity:.82;mask-image:linear-gradient(black,transparent);z-index:-2}
 .paper-half {position:absolute;inset:0 50% 0 0;background:var(--story-art) 47.63% 50.3% / 371.55% 178.4%;clip-path:polygon(0 96%,12.4% 7%,13.8% 4%,17% 3%,77% 0,88% .3%,95% 2%,100% 4%,100% 100%,3% 99%);z-index:-1;pointer-events:none}
 .paper-half.verso {left:49.9%;right:0;transform:scaleX(-1)}
-#profile .journal-leaf {left:54%;width:36.5%;top:10%}
+:is(#profile,.mounted) .journal-leaf {left:54%;width:36.5%;top:10%}
 #profile .story-pen {will-change:transform;left:0;top:0}
-#profile .story-actions {position:relative}
+:is(#profile,.mounted) .story-actions {position:relative}
 #story-full .story-index {grid-template-columns:1fr 1fr;border-block:1px solid #96754855;padding:.6em 0}
 #story-full .story-index button {font-size:16px}
 #story-full .story-index span {font-size:12px;margin-right:.6em}
 @media (max-width:740px){
- #profile .journal {overflow:clip;border-radius:3px 16px 10px 4px}
- #profile .journal-leaf {left:6%;width:76%}
+ :is(#profile,.mounted) .journal {overflow:clip;border-radius:3px 16px 10px 4px}
+ :is(#profile,.mounted) .journal-leaf {left:6%;width:76%}
  .paper-half:not(.verso){display:none}
  .paper-half.verso {left:0}
  #story-full .story-index {grid-template-columns:1fr}

@@ -21,7 +21,7 @@ const CONTENT = {
       ["technology","Technology","laptop","card-projects","administration","Administration"],
       ["photography","Photography","iris","sphere-photography","gallery","Photo gallery"],
       ["credentials","Credentials","cabinet","credential-0","downloads","CV library"],
-      ["renovation","Cathedral renovation","cabinet","credential-4","administration","Parish administration"]
+      ["renovation","Cathedral renovation","shrine","credential-4","administration","Parish administration"]
     ],
     shortcuts: [["experience","Experience"],["skills","Skills"],["administration","Projects"],["credentials","Credentials"],["downloads","CV library"],["contact","Contact"]],
     library: "Financial toolkit library", preview: "Film preview", full: "Read my full story",

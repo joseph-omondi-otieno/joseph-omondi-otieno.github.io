@@ -12,14 +12,19 @@ async function checkHouse(page) {
   }
   assert(await page.locator(".collection button").count()===await page.locator("#toolkit-list .display-case").count(),"inventory");
   await page.locator(".desk .enter").press("Enter");
-  await page.locator(".spread button").press("Enter");
+  await page.locator(".desk [aria-controls=story-full], .desk:not(:has(.mounted .journal)) .floor-spread button").press("Enter");
   assert(await page.locator("#story-full").isVisible(),"full story");
   await page.keyboard.press("Escape");
   await page.locator(".desk .exit").press("Enter");
   await page.locator(".vault .enter").press("Enter");
-  await page.locator(".collection button").first().press("Enter");
-  assert(await page.locator("#control-room").isVisible(),"case study");
-  await page.keyboard.press("Escape");
+  const cases = await page.locator(".collection button").all();
+  assert(cases.length === 8, "eight exhibits");
+  for (const button of cases) {
+    await button.press("Enter");
+    assert(await page.locator("#control-room").isVisible(),"case study");
+    assert((await page.locator("#room-name").innerText()).trim() === (await button.innerText()).trim(),"case title");
+    await page.keyboard.press("Escape");
+  }
   await page.locator(".vault .exit").press("Enter");
   await page.locator(".cinema .enter").press("Enter");
   for(const film of await page.locator(".reels button").all()){

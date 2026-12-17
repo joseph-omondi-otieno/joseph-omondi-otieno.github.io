@@ -803,7 +803,7 @@
     "1":"M1 6L7 0L5 16","9":"M11 5C10 -5 -2 3 3 9Q7 12 11 4Q10 13 3 17",
     ".":"M2 15l.3 1",",":"M3 15L1 19",";":"M3 8l.2 1M3 15L1 19","-":"M1 11L8 10"
   };
-  {
+  if ($("#profile")) {
   const profile = $("#profile");
   const journal = $(".journal");
   const pageText = $("#about-text");
@@ -1140,6 +1140,7 @@
   },{threshold:[0,.34]}).observe(journal);
   document.fonts.ready.then(layoutStory);
   window.addEventListener("resize",layoutStory);
+  journal.addEventListener("journal-layout",layoutStory);
   document.addEventListener("visibilitychange",schedule);
   reduced.addEventListener("change",layoutStory);
 

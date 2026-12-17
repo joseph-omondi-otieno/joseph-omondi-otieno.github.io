@@ -4,30 +4,30 @@
 #profile .story-stage:after{top:29%;background:url(assets/art/journal-wood.webp) center/cover;box-shadow:0 -4px 12px #1c0b0855;border-top:2px solid #562e1b}
 #profile .story-room{width:min(90vw,149svh,1770px);padding-block:1.3vw 2.2vw}
 #profile .story-composition{grid-template-columns:29fr 68fr;gap:3%}
-#profile .story-desk{padding-top:8cqw;isolation:isolate}
-#profile .journal{width:90%;aspect-ratio:1.62;touch-action:pan-y;cursor:grab;overflow:visible}
-#profile .journal:active{cursor:grabbing}
-#profile .journal:after{display:none}
-#profile .journal:before{inset:82% 2% -2%;background:#120602;filter:blur(9px)}
-#profile .paper-half{background:url(assets/art/journal-leaf.webp) center/100% 100%;clip-path:polygon(0 96%,8% 8%,10% 4%,16% 2%,75% 0,93% 1%,100% 4%,100% 99%,4% 100%);filter:drop-shadow(2px 5px 4px #100700b0)}
-#profile .journal-leaf{width:38%;top:10.7%;left:54%}
+:is(#profile,.mounted) .story-desk{padding-top:8cqw;isolation:isolate}
+:is(#profile,.mounted) .journal{width:90%;aspect-ratio:1.62;touch-action:pan-y;cursor:grab;overflow:visible}
+:is(#profile,.mounted) .journal:active{cursor:grabbing}
+:is(#profile,.mounted) .journal:after{display:none}
+:is(#profile,.mounted) .journal:before{inset:82% 2% -2%;background:#120602;filter:blur(9px)}
+:is(#profile,.mounted) .paper-half{background:url(assets/art/journal-leaf.webp) center/100% 100%;clip-path:polygon(0 96%,8% 8%,10% 4%,16% 2%,75% 0,93% 1%,100% 4%,100% 99%,4% 100%);filter:drop-shadow(2px 5px 4px #100700b0)}
+:is(#profile,.mounted) .journal-leaf{width:38%;top:10.7%;left:54%}
 #profile .written svg{color:#11213a}
-#profile .previous-leaf{left:8.5%}
+:is(#profile,.mounted) .previous-leaf{left:8.5%}
 .previous-leaf .written{display:block;position:relative;white-space:pre;color:transparent}
-#profile .journal-leaf h3{font-weight:600}
-#profile .story-actions{z-index:9;margin-top:3cqw;width:90%}
-#profile .story-actions button:disabled{opacity:.56;cursor:default}
-#profile .story-actions button{touch-action:manipulation}
-#profile .journal canvas,.author-hand,.turn-grip,.desk-pen{position:absolute;pointer-events:none;left:0;top:0;max-width:none}
-#profile .journal canvas{width:100%;height:130%;top:-20%;z-index:3;filter:drop-shadow(4px 9px 9px #3616075e)}
+:is(#profile,.mounted) .journal-leaf h3{font-weight:600}
+:is(#profile,.mounted) .story-actions{z-index:9;margin-top:3cqw;width:90%}
+:is(#profile,.mounted) .story-actions button:disabled{opacity:.56;cursor:default}
+:is(#profile,.mounted) .story-actions button{touch-action:manipulation}
+:is(#profile,.mounted) .journal canvas,.author-hand,.turn-grip,.desk-pen{position:absolute;pointer-events:none;left:0;top:0;max-width:none}
+:is(#profile,.mounted) .journal canvas{width:100%;height:130%;top:-20%;z-index:3;filter:drop-shadow(4px 9px 9px #3616075e)}
 .author-hand,.turn-grip,.desk-pen{width:65%;aspect-ratio:1;transform-origin:0 0;z-index:5;filter:drop-shadow(-3px 5px 3px #250d006b)}
 .author-hand img{display:block;width:100%;position:absolute;inset:0}
 .author-hand .lift-pose{opacity:0}
 .desk-pen{z-index:2}
-#profile .journal [hidden]{display:none}
+:is(#profile,.mounted) .journal [hidden]{display:none}
 @media(min-width:741px) and (max-width:1050px){
  #profile .story-room{width:94vw}
- #profile .journal{aspect-ratio:1.21}
+ :is(#profile,.mounted) .journal{aspect-ratio:1.21}
  #profile .story-stage{background-size:auto,78% 27%,100% 76%}
  #profile .story-stage:after{top:25%}
 }
@@ -35,31 +35,31 @@
  #profile .story-stage{background-size:auto,auto 37%,100% 70%;background-position:center,55% top,center bottom}
  #profile .story-stage:after{top:36%}
  #profile .story-room{width:92vw;padding-block:26px}
- #profile .story-desk{padding-top:22px}
- #profile .journal{width:95%;aspect-ratio:.8}
- #profile .journal-leaf{left:7%;width:77%}
- #profile .previous-leaf{display:none}
- #profile .author-hand,#profile .turn-grip,#profile .desk-pen{width:106%}
- #profile .story-actions{width:100%;padding-top:16px}
+ :is(#profile,.mounted) .story-desk{padding-top:22px}
+ :is(#profile,.mounted) .journal{width:95%;aspect-ratio:.8}
+ :is(#profile,.mounted) .journal-leaf{left:7%;width:77%}
+ :is(#profile,.mounted) .previous-leaf{display:none}
+ :is(#profile,.mounted) .author-hand,:is(#profile,.mounted) .turn-grip,:is(#profile,.mounted) .desk-pen{width:106%}
+ :is(#profile,.mounted) .story-actions{width:100%;padding-top:16px}
 }
-@media(prefers-reduced-motion:reduce){.author-hand,.turn-grip,#profile .journal canvas{display:none}}
+@media(prefers-reduced-motion:reduce){.author-hand,.turn-grip,:is(#profile,.mounted) .journal canvas{display:none}}
 
 #profile .story-stage:before{background:linear-gradient(90deg,#0e0b09 4%,#0e0b09ee 25%,transparent 43%);mask-image:none}
 #profile .story-stage:after{top:31%}
-#profile .story-desk{padding-top:10.5cqw}
-#profile .journal canvas{filter:drop-shadow(5px 11px 10px #3a1d0887)}
+:is(#profile,.mounted) .story-desk{padding-top:10.5cqw}
+:is(#profile,.mounted) .journal canvas{filter:drop-shadow(5px 11px 10px #3a1d0887)}
 @media(max-width:1050px){#profile .story-stage:after{top:26%}}
-@media(max-width:740px){#profile .story-stage:after{top:37%}#profile .story-stage:before{background:#13070022}#profile .story-desk{padding-top:22px}}
+@media(max-width:740px){#profile .story-stage:after{top:37%}#profile .story-stage:before{background:#13070022}:is(#profile,.mounted) .story-desk{padding-top:22px}}
 
 
 #story-spread{display:none}
 @media(max-width:740px){
  #story-spread{display:inline-block}
- #profile .journal.spread{aspect-ratio:1.35;border:0}
- #profile .journal.spread .previous-leaf,#profile .journal.spread .paper-half{display:block}
- #profile .journal.spread .journal-leaf{left:54%;width:38%}
- #profile .journal.spread .previous-leaf{left:8%}
- #profile .journal.spread .verso{left:49.9%}
- #profile .journal.spread h3{font-size:14px;margin-bottom:4px}
+ :is(#profile,.mounted) .journal.spread{aspect-ratio:1.35;border:0}
+ :is(#profile,.mounted) .journal.spread .previous-leaf,:is(#profile,.mounted) .journal.spread .paper-half{display:block}
+ :is(#profile,.mounted) .journal.spread .journal-leaf{left:54%;width:38%}
+ :is(#profile,.mounted) .journal.spread .previous-leaf{left:8%}
+ :is(#profile,.mounted) .journal.spread .verso{left:49.9%}
+ :is(#profile,.mounted) .journal.spread h3{font-size:14px;margin-bottom:4px}
  #profile .spread :is(.author-hand,.turn-grip,.desk-pen){width:65%}
 }

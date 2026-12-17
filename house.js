@@ -27,7 +27,7 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   function fill(panel, kind) {
     if (kind === "desk") {
-      const book = make("div", panel, "spread");
+      const book = make("div", panel, "floor-spread");
       const leaf = make("div",book);
       make("h3",leaf,"",raw.storyTitles[0]);
       make("p",leaf,"",data.about[0]);
@@ -74,6 +74,7 @@
     stage.id = "floor-"+kind;
     const card = document.querySelector('.hcard[href="#'+(kind==="cinema"?"media":id)+'"]');
     if (card) card.href = "#"+stage.id;
+    make("div",stage,"conduit").setAttribute("aria-hidden","true");
     const scene = make("div",stage,"room");
     const art = make("img",scene,"scenery");
     art.loading="lazy";
@@ -102,6 +103,7 @@
     let timer;
     function change(open) {
       clearTimeout(timer);
+      stage.dispatchEvent(new CustomEvent("mechanism",{detail:open}));
       stage.dataset.state=open?"opening":"closing";
       stage.classList.toggle("active",open);
       trigger.setAttribute("aria-expanded",String(open));
@@ -127,6 +129,11 @@
     object.alt="";
     object.loading="lazy";
     object.src="assets/art/"+asset+".webp";
+    if(style==="iris"){
+      const iris=make("span",summary,"shutter");
+      iris.setAttribute("aria-hidden","true");
+      for(let n=0;n<8;n++)make("i",iris).style.setProperty("--blade",n*45+"deg");
+    }
     make("span",summary,"",title);
     const links=make("div",door);
     link(links,id,title+" →");
