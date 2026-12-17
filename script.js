@@ -539,11 +539,19 @@
   const emailBtn = $("#email-btn");
   const copyBtn = $("#copy-email");
   if (k.email) {
-    emailBtn.href = `mailto:${k.email}`; emailBtn.textContent = k.email;
+    $("#send-mail").href = emailBtn.href = `mailto:${k.email}`; emailBtn.textContent = k.email;
     copyBtn?.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(k.email); copyBtn.textContent = "Copied ✓"; }
-      catch { copyBtn.textContent = k.email; }
-      setTimeout(() => (copyBtn.textContent = "Copy address"), 2200);
+      const note = $(".address output");
+      try { await navigator.clipboard.writeText(k.email); note.textContent = C.copied; }
+      catch {
+        const range = document.createRange();
+        range.selectNodeContents(emailBtn);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        note.textContent = C.manual;
+      }
+      setTimeout(() => note.textContent = "", 3000);
     });
   } else { emailBtn.remove(); copyBtn?.remove(); }
   const links = [
@@ -555,13 +563,18 @@
     C.cv && [C.cv, "CV (PDF)"],
     C.location && [null, C.location],
   ].filter(Boolean);
-  html("#contact-links", links.map(([href, text]) =>
+  html("#contact-links", links.filter(([h]) => h && h !== C.cv).map(([href, text]) =>
     href ? `<li><a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(text)}</a></li>` : `<li class="plain">${esc(text)}</li>`).join(""));
   $("#footer-reach")?.insertAdjacentHTML("beforeend", links.filter(([h]) => h && h !== C.cv).map(([href, text]) =>
     `<a href="${esc(href)}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(text)}</a>`).join(""));
   const fclock = $("#footer-clock");
   const tick = () => { if (fclock) fclock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Africa/Nairobi", hour: "2-digit", minute: "2-digit" }); };
-  tick(); setInterval(tick, 30000);
+  function minute() {
+    tick();
+    setTimeout(minute, 60000 - Date.now() % 60000);
+  }
+  minute();
+  document.addEventListener("visibilitychange", tick);
 
   const navEl = $(".nav");
   const onScroll = () => navEl?.classList.toggle("is-scrolled", scrollY > 40);
@@ -620,8 +633,10 @@
   let ticking = false;
   function onFrame() {
     ticking = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? scrollY / max : 0;
+    const max = document.scrollingElement.scrollHeight - document.scrollingElement.clientHeight;
+    const p = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
+    toTop.style.setProperty("--angle", (360*p)+"deg");
+    toTop.classList.toggle("ending", max-scrollY < 100);
     if (bar) bar.style.transform = `scaleX(${p})`;
     if (ring) ring.style.strokeDashoffset = RING * (1 - p);
     toTop?.classList.toggle("is-shown", scrollY > innerHeight * 0.8);
@@ -640,17 +655,19 @@
     addEventListener("pointerup", () => { if (!down) return; down = false; frTrack.classList.remove("is-dragging"); setTimeout(() => (window.__framesDragged = false), 0); });
   }
 
-  // 3D tilt + light on the contact card
-  const card = $("#contact-card");
-  if (card && !reduce && matchMedia("(pointer: fine)").matches) {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg)`;
-      card.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`); card.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
-    });
-    card.addEventListener("pointerleave", () => (card.style.transform = ""));
-  }
+  new ResizeObserver(req).observe(document.body);
+  addEventListener("pageshow", req);
+  addEventListener("load", req, true);
+  toTop.addEventListener("click", () => {
+    document.body.tabIndex = -1;
+    document.body.focus({preventScroll:true});
+    if (!reduce) toTop.animate([{filter:"brightness(2)"},{filter:"none"}], 280);
+  });
+  const scenes = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => {
+    if (isIntersecting) { target.classList.add("lit"); scenes.unobserve(target); }
+  }));
+  scenes.observe($("#contact"));
+  scenes.observe($("#kisumu"));
 
   // subtle tilt + moving reflection on the homepage glass showcase cards
   if (!reduce && matchMedia("(pointer: fine)").matches) {

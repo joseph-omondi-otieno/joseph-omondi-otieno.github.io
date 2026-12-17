@@ -37,6 +37,11 @@ const CONTENT = {
   storyDisciplines: "Administration · Finance · ICT · Audiovisual Production",
   storySpread: ["Two pages","Single page"],
   storyTitles: ["Where It Began", "Behind the Control Room", "Beyond the Numbers", "Building for Tomorrow"],
+  invite: "Let’s work", together: "together.", fields: "Finance, administration, ICT and media",
+  sendMail: "Email me", copied: "Copied ✓", manual: "Select and copy manually",
+  experienceLine: "Experience", borders: "without borders.",
+  disciplines: "Operations   •   Administration   •   Finance   •   ICT   •   Audiovisual",
+  explore: "Explore", workLabel: "My work", connectLabel: "Connect",
   availability: "Open to International & Shipboard Opportunities",
 
   /* Headline numbers (hero) */
